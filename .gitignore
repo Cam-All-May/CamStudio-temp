@@ -12,6 +12,16 @@ dist
 dist-ssr
 *.local
 
+# Environment files — never commit secrets; set values in Cloudflare dashboard
+.env
+.env.*
+!.env.example
+
+# Bun lockfile — project uses npm (package-lock.json). Remove bun.lock to
+# prevent Cloudflare detecting Bun as the package manager.
+bun.lock
+bun.lockb
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
