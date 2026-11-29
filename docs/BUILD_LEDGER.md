@@ -1,4 +1,23 @@
-# CAM Studio — initial local release build ledger
+# CAM Studio — build ledger
+
+## Phase 2 continuation: baseline audit, 29 November 2026
+
+The existing application and original media are preserved. See [PHASE_2_AUDIT.md](PHASE_2_AUDIT.md) for the current operation-by-operation ledger, exact inspected modules, backend inventory, static defects, permission/configuration blockers and additive SQL approval proposal.
+
+Current workspace metadata identifies Supabase project `adglpnjjavgohrriieme` as ACTIVE_HEALTHY. This supersedes the historical workspace-disconnected statement below, but does **not** establish application credentials, authenticated access, cloud sync or tested RLS/Storage. No client variables are listed in the supplied inventory; no Supabase client/auth code exists. Package source inspection was refused by the file tool. Preview network diagnostics returned no requests. No executable test environment, Auth-settings inspector, authorized test account, Actions runner or deployment tool is available.
+
+| ID | Feature | Status | Files changed | Test performed | Result | Evidence | Blocker/next action |
+|---|---|---|---|---|---|---|---|
+| P2-00 | Existing-workspace baseline | IMPLEMENTED — NOT VERIFIED | docs/PHASE_2_AUDIT.md; this ledger | Workspace source and authorized metadata audit only | NOT RUN | Exact source/inventory findings documented; no application mutation | Functional tests still require execution |
+| P2-01 | Local project switch preservation | FAIL | None yet; defect recorded | Static review of Home/open/save/debounce interaction | NOT RUN | Home opens another project without awaiting the current save | Repair and run rapid-edit/switch/reload regression before cloud sync |
+| P2-02 | Additive CAM cloud schema/private bucket | BLOCKED | Proposal only | No SQL executed | BLOCKED | Reuses existing CAM projects/profiles; adds CAM-only revisions/assets/user presets/private media | User SQL review and application feedback required |
+| P2-03 | Client/Auth/cloud queue/verified media | NOT STARTED | None yet | No authenticated request | NOT RUN | Cloud source search finds no implementation | Public client variables, approved schema, real auth/media/security tests |
+| P2-04 | Vocal preset quality evidence | IMPLEMENTED — NOT VERIFIED | None yet | Source review of 52 immutable chains and existing tests | NOT RUN | Numerical and three-condition vocal listening results absent | Expand reproducible documentation/fixtures, then run tests; never label untested presets well-tested |
+| P2-05 | CI/Cloudflare delivery | BLOCKED | No workflow changes yet | Existing CI/Vite source review | NOT RUN | npx vite build; default dist; no deployment target or execution access | Confirm Pages project/deploy branch; secret existence owner-reported only |
+
+No historical failure or NOT RUN result has been erased. The following initial-release sections are retained as dated history; their disconnected-backend statements describe the earlier release, not the current workspace connection.
+
+## Historical initial local release
 
 Date: 29 November 2026. Build: 0.1. Project format: v1. This is an implemented local-first initial release, **not full master-spec completion or a production-readiness certification**.
 
