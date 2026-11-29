@@ -1,50 +1,190 @@
-name: CAM Studio checks
+# CAM Studio — CI / CD
+#
+# Every push and PR runs the full check suite (typecheck → lint → tests → build).
+# On a push to main that passes all checks, the built dist/ is deployed to
+# Cloudflare Pages via Wrangler. No terminal access required: this workflow
+# is the only way anything reaches production.
+#
+# Required GitHub Actions secrets (repo Settings → Secrets → Actions):
+#   CLOUDFLARE_API_TOKEN   — CF API token with Pages:Edit permission
+#   CLOUDFLARE_ACCOUNT_ID  — your CF account ID
+#
+# Required GitHub Actions variables (repo Settings → Variables → Actions):
+#   CF_PAGES_PROJECT       — your Cloudflare Pages project name
+#
+# Required Cloudflare Pages environment variables (CF dashboard):
+#   VITE_SUPABASE_URL
+#   VITE_SUPABASE_ANON_KEY
+
+name: CAM Studio CI/CD
+
 on:
   push:
+    branches: [main]
   pull_request:
+    branches: [main]
   workflow_dispatch:
+
 permissions:
-  contents: write
+  contents: write   # needed to commit generated package-lock.json
+
 jobs:
-  local-release-checks:
+  # ─────────────────────────────────────────────────────────────────────────
+  # BOOTSTRAP: Generate package-lock.json if it does not exist in the repo.
+  # Runs on main push only. PRs must already have a lockfile (or they fail
+  # the install step intentionally — force the author to run npm install).
+  # ─────────────────────────────────────────────────────────────────────────
+  bootstrap-lockfile:
+    name: Bootstrap lockfile
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Generate package-lock.json when the repo has none
+
+      # Remove any bun lockfile that slips in — it causes CF to detect Bun
+      # and break the native-binary install chain.
+      - name: Remove bun lockfiles
+        run: |
+          set -euo pipefail
+          removed=0
+          for f in bun.lock bun.lockb; do
+            if [ -f "$f" ]; then
+              git rm --cached "$f" 2>/dev/null || true
+              rm -f "$f"
+              removed=1
+            fi
+          done
+          if [ "$removed" = "1" ]; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: remove bun lockfile [skip ci]" || true
+            git push origin HEAD:main
+          fi
+
+      - name: Generate package-lock.json (first run only)
         run: |
           set -euo pipefail
           if [ -f package-lock.json ]; then
-            echo "Lockfile already present."
+            echo "Lockfile present — nothing to do."
             exit 0
           fi
+          # --ignore-scripts prevents postinstall hooks running during generation.
+          # --package-lock-only does not write node_modules.
           npm install --package-lock-only --ignore-scripts
           test -f package-lock.json
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            echo "Pull request: lockfile created for this job only."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
+          git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add package-lock.json
-          git commit -m "chore: generate package-lock.json on CI"
+          git commit -m "chore: generate package-lock.json [skip ci]"
           git push origin HEAD:main
-      - name: Install from lockfile
+          echo "Lockfile committed. The next push will run the full pipeline."
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # CHECKS: typecheck → lint → unit tests → production build
+  # Runs on every push and PR. Depends on bootstrap finishing first (push
+  # only); PRs skip bootstrap and go straight to checks.
+  # ─────────────────────────────────────────────────────────────────────────
+  checks:
+    name: Typecheck / Lint / Test / Build
+    needs: [bootstrap-lockfile]
+    # On PRs bootstrap-lockfile is skipped, so we can't use `needs` there.
+    # Use always() + a condition so the job runs on both PRs and main pushes
+    # as long as bootstrap didn't explicitly fail.
+    if: |
+      always() &&
+      (needs.bootstrap-lockfile.result == 'success' ||
+       needs.bootstrap-lockfile.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Pull the latest commit (bootstrap may have just pushed one)
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # Cache node_modules keyed on the lockfile hash.
+      # On a cache hit npm ci is skipped entirely — saves ~40 s per run.
+      - name: Restore node_modules cache
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: node-modules-${{ runner.os }}-
+
+      - name: Install dependencies
+        if: steps.cache.outputs.cache-hit != 'true'
+        # npm ci requires package-lock.json. If the lock is missing on a PR
+        # the step fails here with a clear error.
         run: npm ci
-      - name: Install check tools without changing project package source
-        run: npm install --no-save eslint@9 typescript-eslint@8
-      - name: Type check
+
+      # ── 1. Type check ────────────────────────────────────────────────────
+      - name: Typecheck (tsc)
         run: npx tsc -p cam.typecheck.json
-      - name: Lint application and test source
+
+      # ── 2. Lint ──────────────────────────────────────────────────────────
+      - name: Lint (eslint)
+        # typescript-eslint is already in devDependencies; no extra install needed.
         run: npx eslint src tests --config eslint.config.mjs
-      - name: Domain and encoder unit tests
+
+      # ── 3. Unit tests ────────────────────────────────────────────────────
+      - name: Unit tests (node:test + vite loader)
         run: node --test scripts/run-tests.mjs
-      - name: Production bundle
+
+      # ── 4. Production build ──────────────────────────────────────────────
+      - name: Vite production build
+        # Inject placeholder env vars so Vite does not bail on missing VITE_*.
+        # Real values live in Cloudflare Pages environment variables and are
+        # not needed to produce a valid build artefact.
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || 'https://placeholder.supabase.co' }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || 'placeholder-anon-key' }}
         run: npx vite build
-# Cloudflare Pages should use: npm ci && npx vite build, output directory dist.
-# Microphone, audible playback, real browser storage and cross-browser tests remain manual.
+
+      # Keep the built dist/ for the deploy job.
+      - name: Upload dist artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 1
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # DEPLOY: Push dist/ to Cloudflare Pages (main branch only, after checks pass)
+  # ─────────────────────────────────────────────────────────────────────────
+  deploy:
+    name: Deploy to Cloudflare Pages
+    needs: [checks]
+    if: github.event_name != 'pull_request' && needs.checks.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download dist artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.CF_PAGES_PROJECT }} --commit-dirty=true
