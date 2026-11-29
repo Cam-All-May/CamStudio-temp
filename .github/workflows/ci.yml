@@ -1,0 +1,31 @@
+name: CAM Studio checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-release-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install application dependencies from exported lockfile
+        run: npm ci
+      - name: Install check tools without changing project package source
+        run: npm install --no-save eslint@9 typescript-eslint@8
+      - name: Type check
+        run: npx tsc -p cam.typecheck.json
+      - name: Lint application and test source
+        run: npx eslint src tests --config eslint.config.mjs
+      - name: Domain and encoder unit tests
+        run: node --test scripts/run-tests.mjs
+      - name: Production bundle
+        run: npx vite build
+# No deployment target is configured. No secrets or external backend access required.
+# Microphone, audible playback, real browser storage and cross-browser tests remain manual.

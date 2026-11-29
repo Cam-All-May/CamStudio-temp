@@ -1,0 +1,4 @@
+import { Component,type ReactNode } from 'react';
+interface Props {children:ReactNode}
+interface State {error:string|null}
+export default class ErrorBoundary extends Component<Props,State>{state:State={error:null};static getDerivedStateFromError(e:Error){return{error:e.message};}componentDidCatch(e:Error){console.error('CAM workspace error',e);}render(){if(this.state.error)return <main className="flex h-screen flex-col items-center justify-center gap-4 bg-background p-8"><h1 className="text-xl font-semibold">Workspace interrupted</h1><p className="max-w-lg text-sm text-subtle">{this.state.error}</p><p className="max-w-lg text-sm text-subtle">Local committed sources remain in IndexedDB. Reload to reopen the last saved project. Do not clear browser data.</p><button className="btn" onClick={()=>{this.setState({error:null});}}>Reopen workspace</button></main>;return this.props.children;}}

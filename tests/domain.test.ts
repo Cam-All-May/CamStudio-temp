@@ -1,0 +1,66 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import { makeProject, DEFAULT_CHAIN } from '@/constants/defaults';
+import { FACTORY_PRESETS } from '@/constants/presets';
+import { chainSchema, presetSchema, projectSchema } from '@/lib/validations';
+import { dbToGain, safeName } from '@/lib/utils';
+import { encodeWav } from '@/lib/audio/wav';
+
+describe('CAM project and preset contracts', () => {
+  it('validates all factory presets and distinct chains', () => {
+    assert.equal(FACTORY_PRESETS.length, 52);
+    assert.equal(new Set(FACTORY_PRESETS.map(p => p.id)).size, 52);
+    assert.equal(new Set(FACTORY_PRESETS.map(p => JSON.stringify(p.chain))).size, 52);
+    FACTORY_PRESETS.forEach(p => assert.equal(presetSchema.safeParse(p).success, true));
+  });
+
+  it('factory data is immutable and a copy is editable', () => {
+    assert.equal(Object.isFrozen(FACTORY_PRESETS[0].chain), true);
+    const copy = structuredClone(FACTORY_PRESETS[0]);
+    copy.chain.threshold = -40;
+    assert.notEqual(FACTORY_PRESETS[0].chain.threshold, -40);
+  });
+
+  it('rejects non-finite values and unsafe bounds', () => {
+    for (const value of [NaN, Infinity, -101, 1]) {
+      assert.equal(chainSchema.safeParse({ ...DEFAULT_CHAIN, threshold: value }).success, false);
+    }
+    assert.equal(chainSchema.safeParse({ ...DEFAULT_CHAIN, feedback: .71 }).success, false);
+  });
+
+  it('versioned project round-trips and rejects unsupported versions', () => {
+    const project = makeProject('Fixture');
+    assert.deepEqual(projectSchema.parse(JSON.parse(JSON.stringify(project))), project);
+    assert.equal(projectSchema.safeParse({ ...project, version: 2 }).success, false);
+  });
+
+  it('dB conversion is finite and has unity at zero', () => {
+    assert.equal(dbToGain(0), 1);
+    assert.ok(Math.abs(dbToGain(-6) - .501187) < .000005);
+  });
+
+  it('sanitizes export filenames', () => {
+    assert.equal(safeName('<script>/voice.wav').includes('/'), false);
+  });
+});
+
+describe('actual PCM encoding', () => {
+  for (const bits of [16, 24] as const) {
+    it(`encodes a ${bits}-bit stereo header and exact frame size`, async () => {
+      const samples = [new Float32Array([-.5, 0, .5]), new Float32Array([0, .25, 0])];
+      const buffer = {
+        numberOfChannels: 2,
+        length: 3,
+        sampleRate: 48000,
+        getChannelData: (channel: number) => samples[channel],
+      } as unknown as AudioBuffer;
+      const blob = encodeWav(buffer, bits);
+      const view = new DataView(await blob.arrayBuffer());
+      assert.equal(blob.size, 44 + 3 * 2 * bits / 8);
+      assert.equal(view.getUint16(34, true), bits);
+      assert.equal(view.getUint16(22, true), 2);
+      assert.equal(view.getUint32(24, true), 48000);
+      assert.equal(view.getUint32(40, true), 3 * 2 * bits / 8);
+    });
+  }
+});

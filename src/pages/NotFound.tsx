@@ -1,0 +1,2 @@
+import { Link } from 'react-router-dom';
+export default function NotFound(){return <div className="flex h-full flex-col items-center justify-center gap-4 p-8"><p className="eyebrow">Workspace not found</p><h1 className="text-2xl font-semibold">Return to your session.</h1><p className="text-sm text-subtle">This address does not map to a CAM Studio workspace. Saved projects are unaffected.</p><Link to="/studio" className="btn">Open studio</Link></div>;}

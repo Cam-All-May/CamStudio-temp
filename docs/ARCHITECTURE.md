@@ -1,0 +1,111 @@
+# CAM Studio handover
+
+## 1. Product and architecture
+
+Creator-owned local browser studio for recording, arrangement, non-destructive editing, native vocal processing and portable delivery. React/Vite/TypeScript UI; Tailwind 3 with HSL semantic tokens; browser Web Audio and IndexedDB. No mandatory backend, sample pack, model or GPU. Advanced pages are route-lazy-loaded. All recordings/imports are user-initiated. This initial release is not full v5 master-spec completion; see BUILD_LEDGER.md.
+
+Directory boundaries: `types/project.ts` domain; `constants` factory data; `lib/storage` durable local records; `lib/audio` engine/DSP/recording/render/encoding; `hooks/useSession` application history and persistence; `components/features` editor/processor controls; `components/layout` shell; `pages` workspace routes; `tests` unit contracts; `docs` handover. Read-only UI/package files were not changed.
+
+## 2. Workspace / navigation map
+
+- Home: current session, project search/filter/pin/rename/copy/archive/restore, editable track templates.
+- Studio / Edit: shared multitrack timeline, selection, clip move/split/duplicate/lock, numeric source slip/trim/gain/fades, markers, loop, inspector.
+- Record: input enumeration, explicit permission/capture, real input meter, independent take tracks and basic three-region comp builder.
+- Vocals: actual waveform, six-band EQ and native response/spectrum, compressor/reduction, insert ordering/bypass, soft saturation, filtered delay, original synthetic reverb, dry/processed toggle.
+- Mixer: actual track fader/pan/mute/solo/arm, insert navigation and real sample-peak output. Track-to-master routing only.
+- FX: 52 factory presets, user copies, category/name search, favorites, schema-validated JSON import/export; truthful native registry and unavailable effects list.
+- Library: current-project originals, takes, demo and renders; raw preview/download, label rename, timeline reference, checksum verification.
+- Bridge: user-controlled CAMX backup/restore and actual local transfer history; cloud explicitly not configured.
+- Settings: six themes, spacing, low-power display, storage/persistence, recording recovery, secure diagnostics and executable numerical self-tests.
+
+Topbar: project menu, save state, undo/redo, command search and local/audio states. Bottom transport remains visible. Ctrl/Cmd+K is executable command search; selection-dependent operations validate or explain their prerequisite. Shortcuts ignore text fields and dialogs. Mobile is review/quick-capture oriented, not presented as full precision DAW.
+
+## 3. Design tokens
+
+Material metaphor: matte layered console. Fine borders, charcoal depth and compact numeric hierarchy; INK signature gold and restrained track identity. All surfaces use HSL custom properties: `--background`, `--panel`, `--raised`, `--foreground`, `--subtle`, `--border`, `--primary`, `--primary-foreground`, `--danger`, `--signal`, `--track-a` through `--track-d`. Lucide outline icons only. No external font/image/sample download.
+
+INK is default; MIDNIGHT cool dark; GRAPHITE neutral; PAPER warm light; GOLDLINE gold `#D4AF37` represented in HSL; ROYAL uses `#002395`-equivalent active background with lighter accessible text/focus accent. `data-theme` updates immediately; localStorage persists before any sign-in. Preview tiles inherit each theme. `data-density` changes work-surface spacing. Reduced motion follows browser preference; optional low-power display throttles meters/playhead/EQ visuals, never the audio clock.
+
+## 4. Audio engine lifecycle and graph
+
+One lazily created `AudioContext`, resumed after a user action. Engine owns cached decoded buffers, track graphs, playback sources, generation token, timeline anchor, state and scheduled keys. `AudioContext.currentTime` is authoritative. UI playhead and meters use throttled rAF. Scheduler uses an 80 ms pump with a 300 ms AudioContext-time horizon; loop cycles map shared project-time regions. Stop cancels pending scheduling and active source nodes; generation tokens prevent stale asynchronous prepares from restarting stopped playback. Background playback pauses deliberately; hidden recording is stopped/committed.
+
+Signal: source → clip GainNode / linear fades → ordered insert graph → track GainNode → StereoPannerNode → track AnalyserNode → master AnalyserNode → default output. Mute/solo govern actual track gain. Meter reads are sample peak; FFT overlay is post-chain/post-fader. No buses, sends, master insert graph or automation in v1.
+
+Real-time and offline share `graph.ts`. Native EQ coefficients are calculated by the actual filter node for the UI response. Non-fader parameter commits rebuild/reschedule playback; this is not continuous sample-accurate automation. Cache caps are conservative; pinned session assets are never silently evicted to make playback appear complete. Oversized sessions fail with a shorter-stem instruction.
+
+Recording: `getUserMedia` requested after Record with processing requested off → dry stream to MediaRecorder. Supported codec selected at runtime, actual MIME disclosed. Separate input analyser and optional explicit headphone monitoring. Capture chunks journal every second in separate IndexedDB; Stop waits for final data, decoded source validation, verified blob persistence and project save before deleting journal. MediaStream tracks/nodes are stopped/disconnected. Every take gets a new role=`take` track; older take tracks muted. Background/permission/device interruption recovery requires manual tests. No claim of PCM, zero latency or sample-accurate recording placement.
+
+## 5. Project schema / migrations
+
+`format: cam-studio`, `version: 1`, UUID id, name/timestamps, BPM/signature, render-rate preference, tracks, clips, asset references, markers, loop region, notes and archive flag. A track has id/name/role/identity/gain/pan/mute/solo/arm/native chain. A clip stores source asset ID, track ID, timeline start, source offset, duration, gain, linear fades and lock. Audio assets store immutable source Blob, original/label name, MIME, size, SHA-256, decoded duration/rate/channels, origin and persisted stereo min/max peaks.
+
+Trim/slip/move modify metadata only. Duplicate clip references the same source. Original recordings stay separate from rendered assets. Schema bounds reject non-finite/invalid parameters. Unknown top-level and chain fields and unsupported versions are rejected, not migrated silently. No v2 migration exists; future formats must back up first and supply tested migrations. No source or user credential is embedded in project JSON.
+
+## 6. Persistence and recovery
+
+`cam-studio` IndexedDB stores projects, separate recovery manifests, assets and transfers. Metadata saves are serialized; project and media writes wait for transaction completion and read-back verification. Structural autosave debounces 650 ms, does not repeatedly write source audio. Explicit save reuses the queue. `cam-recording-recovery` holds incomplete compressed take journals. Settings recovery only restores into an owning project, verifies a new source, saves references before removing the journal and retains failed journals.
+
+Browser quota/eviction still applies; `navigator.storage.estimate` and optional `persist` are reported honestly. Archived manifests are recoverable. Permanent project removal keeps source blobs; no automatic orphan cleanup. External CAMX backups are required for important work. LocalStorage stores themes, density, preferred input, monitor preference, favorites, pins, user preset JSON and actual test reports—not passwords or tokens.
+
+## 7. Effect registry / parameters
+
+`constants/effects.ts` is the source of registry metadata: ID, name, category, version, native implementation, processor, parameter bounds, real-time/offline support, channel behavior, automation=false, source/license and CPU=not profiled.
+
+- EQ: six native BiquadFilterNodes; supported standard shapes; 20–20,000 Hz UI, clamped below Nyquist; ±18 dB; Q .1–20; per-band enable, reset and numeric/graph controls; native HP/LP slope 12 dB/octave.
+- Compressor: DynamicsCompressorNode, threshold -100–0 dB data bounds, ratio 1–20, attack 0–1 s, release .001–1 s, knee 0–40 dB; makeup GainNode. No sidechain/parallel wet-dry.
+- Saturation: original normalized tanh WaveShaper curve, drive 1–8, actual 2× oversampling. Not a tape/tube emulation or limiter.
+- Delay: DelayNode, low-pass repeat filter and feedback GainNode; .01–2 s; feedback/mix ≤.7. Stereo-preserving, not ping-pong/tempo-synced.
+- Reverb: ConvolverNode with original deterministic two-channel noise/decay impulse, .1–4 s, wet mix ≤.7. No copyrighted IR, unsupported early-reflection/pre-delay controls or external assets.
+
+Gate, dynamic de-esser, lookahead limiter, pitch/formant, restoration, modulation and mid-side width are unavailable—not active plugins. Every chain uses schema-bound, versioned JSON. CPU and latency cost were not profiled.
+
+## 8. Preset catalogue and templates
+
+`constants/presets.ts` contains all 52 authored rows and the complete parameter mapping. Stable IDs cam-factory-001…052, v1, descriptions, tags, category, ordered immutable chains. Different HPF, low-mid/presence/air settings, band centers, threshold/ratio/timing, saturation, delay, IR decay and ordering create reproducible native chains. Loading/duplication clones immutable factory data. Save chain creates user data and downloads JSON.
+
+Catalogue:
+- Clean 01–10: Clean Lead, Warm Natural, Intimate Close Mic, Bright Presence, Soft Air, Radio Clean, Smooth Low Register, Clear High Register, Spoken Word, Natural Double.
+- Rap 11–20: Modern Rap Lead, Tight Dry Rap, Aggressive Rap, Dark Trap Lead, Melodic Rap, Wide Hook Ambience, Doubled Rap, Ad-lib Throw, Gritty Verse, Clean Punch.
+- Pop 21–28: Pop Lead, Airy Pop, Glossy Pop, Soft Emotional Lead, Big Chorus, Bright Topline, Intimate Verse, Layered Pop Stack.
+- R&B 29–36: Warm R&B, Silky R&B, Soulful Lead, Falsetto Support, Late-night Vocal, Close Harmony, Velvet Double, Gentle Soul Bus (single-track chain; no actual bus).
+- Dark 37–44: Dark Atmosphere, Emo Trap Lead, Haunted Double, Distant Memory, Broken Radio, Dreamy Washed Vocal, Shadow Verse, Glassy Melancholy.
+- Creative 45–52: Telephone, Vintage Tape, Lo-fi Bandwidth, Wide Whisper Ambience, Megaphone, Slapback Throw, Distorted Backing, Clean Vocal Bus (single-track chain; no actual bus).
+
+These are honest native adaptations, not the exact 60 advanced specification chains. Names refer to intended starting tone, not emulation, pitch correction, generated doubles or unimplemented de-essing. Subjective validation on clean/dark/sibilant vocals is NOT RUN. Synthetic numerical differentiation test is executable, not pre-passed. Fourteen project template choices create actual editable audio tracks; many share structural defaults. Complete routing/stack/bus/layout/export template depth is deferred.
+
+## 9. Export formats / limitations
+
+Actual interleaved RIFF/WAVE PCM encoder supports 16 and 24 bits at 44.1/48 kHz. Current render output is stereo only; internally float32. Full mix, selected wet/dry track and loop range use OfflineAudioContext with the shared insert graph. Source files are downloaded unchanged from Library; wet render can be committed as a new asset. No destructive source replacement.
+
+Output report contains actual size/header, channels, rate, depth, duration, sample peak/RMS-derived measurement and non-finite count. No normalization, dither, true-peak limiting, integrated loudness or compliance claims. Over-range samples are clamped in PCM and warned before download; lower levels and re-render. Render progress is indeterminate; cancellation unavailable once native rendering begins. Render range up to ten minutes; no batch stem/MIDI/mono export.
+
+## 10. CAMX specification
+
+ZIP container with stored, unencrypted entries only: `manifest.json`, `checksums.json`, `audio/<UUID>`. JSON fields: package_format=camx, package_version=1, created_at, strict native project object, asset entries (id, canonical relative path, filename, MIME, size, SHA-256, optional origin). Complete v1 chains/clip references/notes live inside native project metadata. No fake credits, source ownership or artist information.
+
+Import preflights central/local ZIP bounds, method/encryption, duplicate/unsafe paths, count and cumulative expansion, then validates schema/IDs/size/checksums/clip references. Maximum 150 MB expanded and 300 entries; per source 40 MB. Unsupported compressed/encrypted/future-version packages fail clearly. Sources are decoded/verified and copied to new asset IDs; a new project ID/name prevents replacement. Metadata validation/decode failures may retain harmless unreferenced originals rather than risk cleanup of user data. No imported script or HTML is executed. Download receipt on the user's disk cannot be proved by browser code.
+
+## 11. Supabase plan and environment
+
+See SUPABASE_PLAN.md. No authorized/connected backend exists. `.env.example` provides placeholder names only: VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY. Neither is needed for local mode. No client integration, schema mutation, service-role exposure, remote storage, sync claim or AI service was implemented.
+
+## 12. Test report / safe fixtures
+
+See BUILD_LEDGER.md. Node's built-in test runner covers schema versions/bounds/NaN/Infinity, factory uniqueness/immutability, dB conversion and actual PCM header/frame sizes. Run `node --test scripts/run-tests.mjs` on Node 22; the existing Vite loader transforms TypeScript and resolves aliases without a separate test-framework dependency. Settings self-tests use deterministic silence, 100/1,000 Hz stereo sine, impulse and noise through supported processors, real OfflineAudioContext output, bypass identity, finite sample/channel/duration checks, unique factory output signatures and IndexedDB metadata verification. No third-party recordings. Three vocal source-condition tests require authorized user recordings; they remain NOT RUN. Speaker, recording, package, stress, accessibility, CI and deployment are NOT RUN.
+
+## 13. Backup / restore guide
+
+Save first. Bridge → Export current project. Check actual archive was downloaded to disk; duplicate it to external storage. Never clear browser data until a restored copy has been opened and listened to. Bridge → Import CAMX creates a new project after validation/confirmation. Inspect tracks/notes/media, compare SHA-256 and audition. Failed import must leave old project unchanged. Interrupted recording: reopen owning project → Settings → recovery journal → Recover captured audio → audition → export backup. Compressed partial streams may fail; journals stay available for later investigation.
+
+## 14. Deployment / export guide
+
+OnSpace toolbar Download exports the code package; GitHub access is not required. Run the check commands in BUILD_LEDGER.md in the exported Vite environment. Publish with OnSpace only after testing, using HTTPS for microphone/storage capabilities. No custom deployment target or hosting credentials were supplied. Vite's SPA routes require index.html fallback on other static hosts. No backend variables are required. Production bundle/deployment were not executed or verified here.
+
+## 15. CI workflow scope
+
+Only `.github/workflows/ci.yml` is supplied: read-only repository permission, Node 22, npm ci, development check tools, explicit typecheck/lint/unit test/build commands. No GitHub access was requested, no run initiated, no workflow result/URL fabricated, no deployment workflow without a target. Required secrets: none for local checks. Validate exported lockfile/package availability before running CI; editor could not inspect or run the protected package files.
+
+## 16. Known limitations and next validation gate
+
+Data preservation and honest scope take priority over decorative plugin count. The first gate is listening to an imported source, capture/reopen of a real microphone take, unchanged source checksum after editing, externally opened WAV and a downloaded/restored CAMX round-trip on the target laptop. Then complete automated build checks and performance/accessibility/device failure regressions. Further engineering is needed for the deferred master-spec processors, buses/sends, precision comp/crossfades, PCM capture, migrations, append-only journaling, larger streaming sessions and authorized optional Supabase sync. None is silently called complete.
