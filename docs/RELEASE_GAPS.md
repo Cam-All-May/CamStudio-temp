@@ -25,11 +25,16 @@ CAM Studio is a functional local-first browser studio foundation. It is not yet 
 
 ### Audio capture and timing
 - MediaRecorder captures a browser-selected compressed codec, not PCM.
-- Count-in and accompaniment playback while recording are not implemented.
+- Timeline accompaniment playback during microphone capture is implemented in the recording room; exact device latency and take alignment still require real-device validation.
+- Count-in is not implemented.
 - Browser/device monitoring latency is not guaranteed or zero.
 - Background tab behavior is intentionally conservative; real device interruption needs testing.
 
-### Editing and arrangement
+### Presets and vocal workflow
+- Factory vocal chains and quick EQ curves are starting points, not artist voice clones or validated final mixes.
+- User-created full-chain presets can be saved, updated from a track, imported and exported locally. Dedicated user EQ-curve save/update is not yet implemented.
+
+## Editing and arrangement
 - No MIDI piano roll or MIDI file import/export.
 - No sample-accurate automation lanes.
 - Comping is a basic region selection workflow, not a full take-lane crossfade system.
@@ -49,7 +54,7 @@ CAM Studio is a functional local-first browser studio foundation. It is not yet 
 
 ### Cloud
 - Auth and manual cloud snapshot code is implemented but not live-tested.
-- User preset synchronization is not implemented; the existing cloud preset table is not yet used by the UI.
+- User preset synchronization is not implemented; the existing cloud preset table is not yet used by the UI. Factory and custom presets remain local to this browser until export/import or a future cloud preset sync.
 - Cloud sync is not automatic. Local autosave is the source of truth until the user explicitly saves to cloud.
 - Cloud manifest size is capped by the existing database constraint.
 - A conflict requires restoring the cloud copy as a separate project and manually reconciling; no merge UI exists.

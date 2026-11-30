@@ -36,6 +36,10 @@ For every test, record UTC time, commit SHA, browser/version, OS, exact steps, o
 | AUD-05 | Export 16/24-bit WAV at 44.1/48 kHz | Correct RIFF metadata and independently playable audio | NOT RUN |
 | AUD-06 | Full CAMX export/import round-trip | Separate project, correct clip references, matching SHA-256 | NOT RUN |
 | AUD-07 | Corrupt/oversized/path traversal CAMX | Rejected safely; active project unchanged | NOT RUN |
+| AUD-08 | Play imported lead/beat while recording a new take | Playback continues during capture; take starts at actual timeline position; source tracks remain unchanged | NOT RUN |
+| AUD-09 | Record backing vocals against selected reference tracks | Reference waveforms visible; mute/solo selects guide material; new take lands on its own track | NOT RUN |
+| PRE-01 | Apply genre vocal and quick EQ presets | Correct track chain changes; source audio remains unchanged; EQ bands update visibly | NOT RUN |
+| PRE-02 | Save current chain, update user preset, reload and export/import | User preset persists in browser and validates after round-trip | NOT RUN |
 
 ## Supabase Auth and cloud
 

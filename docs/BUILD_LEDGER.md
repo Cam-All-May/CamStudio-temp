@@ -11,9 +11,9 @@ This ledger supersedes earlier statements that the Supabase project was disconne
 | React/Vite studio shell and six themes | Implemented | Build must be rerun after this update |
 | Local project metadata / IndexedDB source storage | Implemented | Browser quota and reload tests still required |
 | Multitrack import, playback, clip editing, undo/redo | Implemented with documented limitations | Manual playback/edit regression NOT RUN |
-| Microphone capture | Browser MediaRecorder; actual codec disclosed | Microphone/device-loss tests NOT RUN |
+| Microphone capture | Browser MediaRecorder; actual codec disclosed; timeline overdub playback and reference-track monitor controls | Microphone/device-loss and overdub alignment tests NOT RUN |
 | Vocal processing | Native six-band EQ, compressor, saturation, delay and synthetic reverb | Subjective vocal tests NOT RUN |
-| Factory/user presets | 52 authored native starting chains | Human listening validation NOT RUN |
+| Factory/user presets | 72 authored native starting chains across Clean, Rap, Hip-Hop, Trap, Drill, Pop, R&B, Afro and Female Rap categories; custom save/update/import/export | Human listening validation NOT RUN |
 | Mixer | Track gain/pan/mute/solo and master sample-peak meter | No buses/sends/automation/master inserts |
 | WAV export | Offline stereo PCM 16/24-bit encoder | External DAW/player validation NOT RUN |
 | CAMX | Local ZIP backup/restore with path/schema/checksum checks | Full browser round-trip NOT RUN |
