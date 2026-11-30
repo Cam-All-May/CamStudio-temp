@@ -32,7 +32,7 @@ https://notelab.uwon.workers.dev/**
 https://camstudio.uwon.workers.dev/**
 ```
 
-Retain both the exact root entries and these origin-scoped wildcard entries; they are not a wildcard for all `workers.dev` sites. They allow nested callback routes on the three approved applications while excluding CAM OS and unrelated Workers sites. Supabase supports `**` as a globstar matching nested path segments. For stricter deployment-specific control, replace each pattern with the exact callback paths used by that app after inspecting its implementation.
+Retain both the exact root entries and these origin-scoped wildcard entries; they are not a wildcard for all `workers.dev` sites. They allow nested callback routes on the two currently approved applications while excluding LANES (until migration), CAM OS and unrelated Workers sites. Supabase supports `**` as a globstar matching nested path segments. For stricter deployment-specific control, replace each pattern with the exact callback paths used by that app after inspecting its implementation.
 
 Do not add `https://camos.uwon.workers.dev/**` to this shared project unless the user deliberately changes the identity boundary and completes a separate security review.
 
@@ -41,11 +41,11 @@ Local development: add only the exact localhost origin and port each app actuall
 ## Dashboard procedure
 
 1. Open Supabase project `adglpnjjavgohrriieme` → Authentication → URL Configuration.
-2. Change Site URL from `https://camos.uwon.workers.dev` to `https://lanes.uwon.workers.dev`.
-3. Keep/add the three production Redirect URL entries above.
+2. Change Site URL from `https://camos.uwon.workers.dev` to `https://camstudio.uwon.workers.dev`.
+3. Keep/add the two current production Redirect URL entries above.
 4. Remove the CAM OS origin if it appears in this shared project's redirect allow-list.
 5. Save changes.
-6. Test sign-up confirmation, password recovery and sign-in independently from LANES, NoteLab and CAM Studio.
+6. Test sign-up confirmation, password recovery and sign-in independently from NoteLab2 and CAM Studio. LANES requires a separate auth migration first.
 
 This repository update documents the correct configuration; it does not change the Supabase dashboard. The connected Supabase tools available for this task can inspect database resources but do not expose an Auth URL Configuration write action.
 
@@ -62,7 +62,7 @@ The shared Supabase project's Site URL is a fallback, not a way to identify whic
 
 ## Identity and data isolation
 
-Sharing the Auth project means one Supabase Auth user identity can be recognized by LANES, NoteLab and CAM Studio. It does NOT mean the applications should share unrestricted access to each other's data.
+Sharing the Auth project means one Supabase Auth user identity can be recognized by NoteLab2 and CAM Studio. It does NOT mean the applications should share unrestricted access to each other's data.
 
 - Keep application data in app-specific tables and schemas.
 - Enforce ownership and app-specific authorization with RLS.
