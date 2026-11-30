@@ -143,8 +143,8 @@ jobs:
       # ── 4. Production build ──────────────────────────────────────────────
       - name: Vite production build
         # Inject placeholder env vars so Vite does not bail on missing VITE_*.
-        # Real values live in Cloudflare Pages environment variables and are
-        # not needed to produce a valid build artefact.
+        # Placeholder values are only for deterministic builds until real public
+        # Supabase client configuration is supplied to the build environment.
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || 'https://placeholder.supabase.co' }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || 'placeholder-anon-key' }}
@@ -163,7 +163,7 @@ jobs:
   # DEPLOY: Publish dist/ as Static Assets on the camstudio Worker
   # ─────────────────────────────────────────────────────────────────────────
   deploy:
-    name: Deploy to Cloudflare Pages
+    name: Deploy to Cloudflare Workers
     needs: [checks]
     if: github.event_name != 'pull_request' && needs.checks.result == 'success'
     runs-on: ubuntu-latest
