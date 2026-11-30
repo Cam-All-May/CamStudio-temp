@@ -8,7 +8,7 @@ The shared Supabase project is `adglpnjjavgohrriieme` (`Lanes-NoteLab-CamOS-CamS
 
 | Application | Production origin | Identity boundary |
 |---|---|---|
-| LANES | https://lanes.uwon.workers.dev | Shared Supabase Auth |
+| LANES | https://lanes.uwon.workers.dev | Separate Better Auth today; planned migration to shared Supabase Auth |
 | NoteLab | https://notelab.uwon.workers.dev | Shared Supabase Auth |
 | CAM Studio | https://camstudio.uwon.workers.dev | Shared Supabase Auth |
 | CAM OS | https://camos.uwon.workers.dev | Separate authentication / central operating system |
@@ -19,16 +19,15 @@ Cam Leinad's artist site/backend is also a separate application/backend and is n
 
 ## Shared Auth URL Configuration
 
-The shared Auth project should have a Site URL that belongs to one of the three shared-identity apps, not CAM OS. Recommended fallback Site URL:
+The shared Auth project currently serves NoteLab2 and CAM Studio. LANES still uses Better Auth and is not yet a member of this Supabase identity boundary. The Site URL should be a current shared-auth app, not CAM OS or LANES. Recommended fallback Site URL:
 
-`https://lanes.uwon.workers.dev`
+`https://camstudio.uwon.workers.dev`
 
 The Site URL is only the fallback when an auth request does not supply a redirect target. Each application must explicitly set its own redirect target during sign-up, recovery and OAuth/passwordless flows.
 
-Keep the three exact root origins already shown in the dashboard, and add these path patterns for nested auth callback routes:
+Keep the NoteLab2 and CAM Studio exact root origins already shown in the dashboard, and add these path patterns for nested auth callback routes. Remove LANES from this Supabase allow-list until its authentication migration is complete:
 
 ```text
-https://lanes.uwon.workers.dev/**
 https://notelab.uwon.workers.dev/**
 https://camstudio.uwon.workers.dev/**
 ```
@@ -52,8 +51,8 @@ This repository update documents the correct configuration; it does not change t
 
 ## Required app behavior
 
-Every shared-auth app must pass its own origin explicitly as the redirect target for:
-- Email sign-up confirmation (`emailRedirectTo`). CAM Studio now uses `window.location.origin` for its email confirmation redirect.
+Every app using this Supabase Auth project must pass its own origin explicitly as the redirect target for:
+- Email sign-up confirmation (`emailRedirectTo`). CAM Studio now uses `window.location.origin` for its email confirmation redirect. NoteLab2 has also been updated to do this.
 - Password recovery (`redirectTo`).
 - OAuth or magic-link flows (`redirectTo`).
 
@@ -90,3 +89,8 @@ No separate `VITE_LANES_*`, `VITE_NOTELAB_*`, or `VITE_CAMOS_*` variable is curr
 - Supabase Auth Site URL / Redirect URL dashboard changes: NOT performed by this repository update.
 - Live cross-app sign-in and redirect tests: NOT RUN.
 - Cross-app data sharing: not implied by shared authentication; requires explicit APIs/storage contracts and authorization checks.
+
+
+## Corrected implementation reality
+
+The original three-app shared-auth recommendation was premature. Repository inspection on 2026-11-30 established that LANES uses its own Better Auth server and brokered identity, while NoteLab2 and CAM Studio use Supabase Auth project `adglpnjjavgohrriieme`. Until LANES is migrated and its data/session ownership is reviewed, do not include its origin in this Supabase project's Redirect URLs or claim it has the same Supabase login. The current active shared-auth pair is NoteLab2 + CAM Studio. CAM OS remains separate.
