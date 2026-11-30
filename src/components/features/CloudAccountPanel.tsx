@@ -6,6 +6,12 @@ import { useSession } from '@/hooks/useSession';
 import { supabase, supabaseConfigured } from '@/lib/supabase';
 import { listCloudProjects, restoreCloudProject, saveCloudProject, type CloudProjectRow } from '@/lib/cloud';
 
+function formatTransferSize(bytes: number): string {
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  if (bytes < 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+}
+
 export default function CloudAccountPanel() {
   const s = useSession();
   const [session, setSession] = useState<SupabaseSession | null>(null);
@@ -69,6 +75,8 @@ export default function CloudAccountPanel() {
 
   const saveCloud = async () => {
     if (!session?.user || busy || s.recording || s.busy) return;
+    const estimatedBytes = [...s.assets.values()].reduce((total, asset) => total + Math.max(0, asset.size), 0);
+    if (estimatedBytes > 0 && !window.confirm(`Save “${s.project.name}” to private cloud storage? Up to ${formatTransferSize(estimatedBytes)} of original audio may upload. This uses your internet data and Supabase storage quota.`)) return;
     setBusy(true);
     try {
       await s.save();
@@ -112,7 +120,7 @@ export default function CloudAccountPanel() {
   return <section className="surface p-6">
     <div className="mb-3 flex flex-wrap items-center justify-between gap-3"><div className="flex items-center gap-2"><Cloud size={18} className="text-primary"/><h2 className="text-base font-semibold">Private cloud</h2></div><button className="btn min-h-[36px]" disabled={busy} onClick={()=>{if(!supabase)return;void supabase.auth.signOut().then(({error})=>error?toast.error(error.message):toast.success('Signed out. Local projects remain on this device.'));}}><LogOut size={13}/>Sign out</button></div>
     <div className="mb-4 flex items-center gap-2 text-xs text-subtle"><ShieldCheck size={14} className="text-signal"/>Signed in as {session.user.email}</div>
-    <p className="mb-4 text-xs leading-relaxed text-subtle">Cloud saving is manual. Original media is uploaded to a private bucket and verified by SHA-256. Local copies are retained. A revision conflict stops the overwrite and protects both copies.</p>
+    <p className="mb-4 text-xs leading-relaxed text-subtle">Cloud saving is manual. Original media is uploaded to the shared private creative asset library and verified by SHA-256. Local copies are retained. A revision conflict stops the overwrite and protects both copies.</p>
     <div className="mb-5 flex flex-wrap gap-2"><button className="btn-primary" disabled={busy||s.busy||s.recording} onClick={()=>void saveCloud()}><CloudUpload size={14}/>{busy?'Working…':'Save current project to cloud'}</button><button className="btn" disabled={busy} onClick={()=>void refresh()}><RefreshCw size={14}/>Refresh</button></div>
     <div className="border-t pt-4"><div className="mb-3 flex items-center justify-between"><h3 className="text-sm font-semibold">Your cloud projects</h3><span className="text-[10px] text-subtle">{projects.length} snapshots</span></div>
       {projects.length?projects.map(row=><div key={row.id} className="mb-2 flex flex-wrap items-center gap-3 rounded border p-3"><div className="min-w-0 flex-1"><p className="truncate text-xs font-medium">{row.project_name}</p><p className="mt-1 text-[10px] text-subtle">Revision {row.revision} · {new Date(row.updated_at).toLocaleString()}</p></div><button className="btn min-h-[36px] px-3 text-xs" disabled={busy||s.busy||s.recording} onClick={()=>void restore(row)}><CloudDownload size={13}/>Restore copy</button></div>):<p className="text-xs text-subtle">No cloud projects found. Save the current project to create your first snapshot.</p>}
