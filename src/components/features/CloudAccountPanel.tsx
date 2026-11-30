@@ -105,7 +105,7 @@ export default function CloudAccountPanel() {
   if (!supabaseConfigured || !supabase) return <section className="surface p-6">
     <div className="mb-3 flex items-center gap-2"><Cloud size={18} className="text-subtle"/><h2 className="text-base font-semibold">Optional cloud account</h2></div>
     <span className="tag">NOT CONFIGURED</span>
-    <p className="mt-4 text-xs leading-relaxed text-subtle">Local recording, editing and CAMX backups work without an account. To enable sign-in and private cloud snapshots, configure VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in the build environment, then rebuild. Only the public publishable/anon key belongs in this browser application.</p>
+    <p className="mt-4 text-xs leading-relaxed text-subtle">Local recording, editing and CAMX backups work without an account. To enable sign-in and private cloud snapshots, configure VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY (or legacy VITE_SUPABASE_ANON_KEY) in the build environment, then rebuild. Only the public publishable/anon key belongs in this browser application.</p>
   </section>;
 
   if (!session?.user) return <section className="surface p-6">
@@ -125,6 +125,7 @@ export default function CloudAccountPanel() {
     <div className="border-t pt-4"><div className="mb-3 flex items-center justify-between"><h3 className="text-sm font-semibold">Your cloud projects</h3><span className="text-[10px] text-subtle">{projects.length} snapshots</span></div>
       {projects.length?projects.map(row=><div key={row.id} className="mb-2 flex flex-wrap items-center gap-3 rounded border p-3"><div className="min-w-0 flex-1"><p className="truncate text-xs font-medium">{row.project_name}</p><p className="mt-1 text-[10px] text-subtle">Revision {row.revision} · {new Date(row.updated_at).toLocaleString()}</p></div><button className="btn min-h-[36px] px-3 text-xs" disabled={busy||s.busy||s.recording} onClick={()=>void restore(row)}><CloudDownload size={13}/>Restore copy</button></div>):<p className="text-xs text-subtle">No cloud projects found. Save the current project to create your first snapshot.</p>}
     </div>
+    <SharedAssetLibraryPanel />
     <p className="mt-4 text-[10px] leading-relaxed text-subtle">Cloud storage is not a replacement for an external CAMX backup. Sign-out stops cloud access but does not delete local data or revoke already downloaded copies.</p>
   </section>;
 }
