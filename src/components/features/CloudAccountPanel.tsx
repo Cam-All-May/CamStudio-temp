@@ -5,6 +5,7 @@ import { Cloud, CloudDownload, CloudUpload, LogIn, LogOut, RefreshCw, ShieldChec
 import { useSession } from '@/hooks/useSession';
 import { supabase, supabaseConfigured } from '@/lib/supabase';
 import { listCloudProjects, restoreCloudProject, saveCloudProject, type CloudProjectRow } from '@/lib/cloud';
+import { SharedAssetLibraryPanel } from './SharedAssetLibraryPanel';
 
 function formatTransferSize(bytes: number): string {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
