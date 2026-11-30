@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import type { Session as SupabaseSession } from '@supabase/supabase-js';
 import { toast } from 'sonner';
 import { Cloud, CloudDownload, CloudUpload, LogIn, LogOut, RefreshCw, ShieldCheck, UserPlus } from 'lucide-react';
 import { useSession } from '@/hooks/useSession';
@@ -7,7 +8,7 @@ import { listCloudProjects, restoreCloudProject, saveCloudProject, type CloudPro
 
 export default function CloudAccountPanel() {
   const s = useSession();
-  const [session, setSession] = useState<any>(null);
+  const [session, setSession] = useState<SupabaseSession | null>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);

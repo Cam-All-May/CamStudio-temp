@@ -16,6 +16,8 @@ function client() {
 function manifestSize(project: Project) {
   return new TextEncoder().encode(JSON.stringify(project)).byteLength;
 }
+type RemoteAssetRow = { asset_id: string; storage_path: string; original_filename: string; mime_type: string; byte_size: number; checksum: string; origin: Asset['origin'] };
+
 export interface CloudProjectRow {
   id: string; project_name: string; project_format_version: number;
   manifest: Project; revision: number; updated_at: string;
@@ -118,6 +120,7 @@ export async function restoreCloudProject(row: CloudProjectRow, userId: string) 
   const db = client();
   if (row.project_format_version !== 1) throw new Error('This cloud project uses an unsupported project format.');
   const manifest = projectSchema.parse(row.manifest);
+  if (manifest.id !== row.id) throw new Error('Cloud project identity does not match its manifest.');
   const trackIds = new Set(manifest.tracks.map(track => track.id));
   const assetIds = new Set(manifest.assetIds);
   if (trackIds.size !== manifest.tracks.length || assetIds.size !== manifest.assetIds.length || manifest.clips.some(clip => !trackIds.has(clip.trackId) || !assetIds.has(clip.assetId))) throw new Error('Cloud project contains invalid or duplicate references.');
@@ -125,13 +128,15 @@ export async function restoreCloudProject(row: CloudProjectRow, userId: string) 
     .select('asset_id,storage_path,original_filename,mime_type,byte_size,checksum,origin')
     .eq('user_id', userId).eq('project_id', row.id).eq('status', 'complete');
   if (error) throw error;
-  const byId = new Map((remoteAssets || []).map((a: any) => [a.asset_id, a]));
+  const typedAssets = (remoteAssets || []) as RemoteAssetRow[];
+  const byId = new Map<string, RemoteAssetRow>(typedAssets.map(asset => [asset.asset_id, asset]));
   const required = manifest.assetIds;
   for (const id of required) if (!byId.has(id)) throw new Error(`Cloud source is missing or incomplete: ${id}`);
 
   const remap = new Map<string, string>();
   for (const oldId of required) {
-    const item: any = byId.get(oldId);
+    const item = byId.get(oldId);
+    if (!item) throw new Error(`Cloud source is missing: ${oldId}`);
     const { data: blob, error: downloadError } = await db.storage.from(BUCKET).download(item.storage_path);
     if (downloadError || !blob) throw downloadError || new Error(`Could not download ${item.original_filename}`);
     if (blob.size !== Number(item.byte_size) || await hash(blob) !== item.checksum) throw new Error(`Cloud source verification failed: ${item.original_filename}. No project was activated.`);
