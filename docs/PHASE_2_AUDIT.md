@@ -60,6 +60,6 @@ These are database-level findings, not requirements for the CAM Studio client. T
 
 ## What has not been proven
 
-The new code still needs a passing GitHub Actions run and a successful Cloudflare deployment. A real user must test sign-up, email confirmation (if enabled), sign-in, owner-only row access, cross-account denial, private upload/download, checksum validation, interrupted retry, revision conflicts and restore. Microphone, playback, WAV, CAMX, mobile, accessibility and target-device performance tests remain NOT RUN.
+The GitHub Actions run [46359588971](https://github.com/Classic4440/CAMStudio/actions/runs/46359588971) passed TypeScript, ESLint, unit tests and the Vite production build on commit `894aca7`. The runner's `npm ci` reported 9 dependency vulnerabilities (5 moderate, 3 high, 1 critical); dependency remediation remains open. A successful Cloudflare deployment is not yet confirmed. A real user must test sign-up, email confirmation (if enabled), sign-in, owner-only row access, cross-account denial, private upload/download, checksum validation, interrupted retry, revision conflicts and restore. Microphone, playback, WAV, CAMX, mobile, accessibility and target-device performance tests remain NOT RUN.
 
 The cloud UI must not be described as production-ready until those tests pass. Local-first projects and CAMX backups remain available independently of cloud configuration.

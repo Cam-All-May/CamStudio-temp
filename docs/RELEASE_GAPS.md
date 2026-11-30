@@ -49,6 +49,7 @@ CAM Studio is a functional local-first browser studio foundation. It is not yet 
 
 ### Cloud
 - Auth and manual cloud snapshot code is implemented but not live-tested.
+- User preset synchronization is not implemented; the existing cloud preset table is not yet used by the UI.
 - Cloud sync is not automatic. Local autosave is the source of truth until the user explicitly saves to cloud.
 - Cloud manifest size is capped by the existing database constraint.
 - A conflict requires restoring the cloud copy as a separate project and manually reconciling; no merge UI exists.

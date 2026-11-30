@@ -19,7 +19,7 @@ This ledger supersedes earlier statements that the Supabase project was disconne
 | CAMX | Local ZIP backup/restore with path/schema/checksum checks | Full browser round-trip NOT RUN |
 | Supabase Auth | Optional email/password client and Settings UI added | Live sign-up/sign-in NOT RUN |
 | Supabase cloud snapshots | Manual project metadata + private source upload/download added | Live RLS/storage/revision tests NOT RUN |
-| GitHub CI | Typecheck, lint, Node tests and Vite build workflow | New commit run pending |
+| GitHub CI | Typecheck, lint, Node tests and Vite build workflow | PASS on commit 894aca7 (Actions run 46359588971) |
 | Cloudflare | Explicit `wrangler.jsonc` static-asset/SPA configuration | Deployment must be confirmed from Cloudflare run |
 
 ### Important correctness repairs in this update
@@ -52,7 +52,7 @@ Cloudflare currently builds and deploys directly from the repository using:
 - Deploy command: `npx wrangler deploy`
 - Wrangler configuration: `wrangler.jsonc`
 
-GitHub Actions is the verification pipeline, not a second deployment path. The Cloudflare API token and account ID are not required by the CI-only workflow. The Vite build requires public Supabase values if cloud features are to be active in the deployed bundle.
+GitHub Actions is the verification pipeline, not a second deployment path. The Cloudflare API token and account ID are not required by the CI-only workflow. The Vite build used placeholders because public Supabase variables have not yet been confirmed in GitHub/Cloudflare build settings. The CI result therefore verifies local-first build compatibility, not live cloud connectivity. `npm ci` also reported 9 dependency vulnerabilities (5 moderate, 3 high, 1 critical); no automatic dependency upgrade was applied because compatibility needs review.
 
 ### Outstanding verification gates
 

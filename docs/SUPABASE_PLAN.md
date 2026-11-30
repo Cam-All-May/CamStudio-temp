@@ -43,7 +43,7 @@ When either variable is absent, CAM Studio stays in local-first mode and does no
 
 - Email/password sign-up and sign-in are available in Settings.
 - Sign-up supplies a generated, constraint-safe profile username to the existing profile trigger.
-- Email confirmation behavior follows the project's Auth settings. If confirmation is enabled, the user must confirm before signing in.
+- Email confirmation behavior follows the project's Auth settings. If confirmation is enabled, the user must confirm before signing in. The deployed site URL and Auth redirect allow-list must include the actual production domain.
 - Auth sessions are managed by the official Supabase JS client and its persisted browser session.
 - Sign-out does not delete local projects, local recordings, downloaded files or external CAMX backups.
 - No service-role key or custom privileged function is used by the browser.
@@ -62,7 +62,7 @@ Cloud sync is intentionally manual; local autosave remains primary.
 8. Mark the asset complete; the database trigger verifies object existence and byte size.
 9. On restore, download each complete asset, verify size and SHA-256, import as new local assets, remap clip references and save as a separate local project.
 
-Cloud restore never overwrites the current local project. Local sources remain available after sign-out or a failed upload. CAMX remains the portable external backup format.
+Cloud restore never overwrites the current local project. Local sources remain available after sign-out or a failed upload. User preset synchronization is not implemented yet even though the owner-scoped preset table exists. CAMX remains the portable external backup format.
 
 ## Security and verification
 

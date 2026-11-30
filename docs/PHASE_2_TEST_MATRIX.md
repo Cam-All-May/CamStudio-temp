@@ -1,6 +1,6 @@
 # CAM Studio — Phase 2 acceptance test matrix
 
-Baseline: 30 November 2026. This matrix records required execution evidence. Tests are NOT RUN until a result is recorded against the deployed commit.
+Baseline: 30 November 2026. GitHub Actions run [46359588971](https://github.com/Classic4440/CAMStudio/actions/runs/46359588971) passed typecheck, ESLint, unit tests and Vite build on commit `894aca7`. All browser, Auth, cloud security, media transfer and Cloudflare deployment tests remain NOT RUN.
 
 For every test, record UTC time, commit SHA, browser/version, OS, exact steps, observed result and sanitized evidence. Never record credentials, tokens or private audio.
 
@@ -8,10 +8,10 @@ For every test, record UTC time, commit SHA, browser/version, OS, exact steps, o
 
 | ID | Check | Command | Current result |
 |---|---|---|---|
-| CI-01 | TypeScript | `npx tsc -p cam.typecheck.json` | NOT RUN on this commit |
-| CI-02 | ESLint | `npx eslint src tests --config eslint.config.mjs` | NOT RUN on this commit |
-| CI-03 | Unit tests | `node --test scripts/run-tests.mjs` | NOT RUN on this commit |
-| CI-04 | Production build | `npx vite build` | NOT RUN on this commit |
+| CI-01 | TypeScript | `npx tsc -p cam.typecheck.json` | PASS — Actions run 46359588971, commit 894aca7 |
+| CI-02 | ESLint | `npx eslint src tests --config eslint.config.mjs` | PASS — Actions run 46359588971, commit 894aca7 |
+| CI-03 | Unit tests | `node --test scripts/run-tests.mjs` | PASS — Actions run 46359588971, commit 894aca7 |
+| CI-04 | Production build | `npx vite build` | PASS — Actions run 46359588971, commit 894aca7 |
 | CI-05 | Wrangler config validation/deploy | `npx wrangler deploy --dry-run --config wrangler.jsonc` then Cloudflare deploy | NOT RUN |
 
 ## Local project safety

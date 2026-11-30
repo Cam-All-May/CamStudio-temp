@@ -15,8 +15,8 @@ Directory boundaries: `types/project.ts` domain; `constants` factory data; `lib/
 - Mixer: actual track fader/pan/mute/solo/arm, insert navigation and real sample-peak output. Track-to-master routing only.
 - FX: 52 factory presets, user copies, category/name search, favorites, schema-validated JSON import/export; truthful native registry and unavailable effects list.
 - Library: current-project originals, takes, demo and renders; raw preview/download, label rename, timeline reference, checksum verification.
-- Bridge: user-controlled CAMX backup/restore and actual local transfer history; cloud explicitly not configured.
-- Settings: six themes, spacing, low-power display, storage/persistence, recording recovery, secure diagnostics and executable numerical self-tests.
+- Bridge: user-controlled CAMX backup/restore and local transfer history; Settings provides optional private cloud snapshots.
+- Settings: six themes, spacing, low-power display, storage/persistence, optional Supabase Auth/cloud snapshots, recording recovery, diagnostics and executable numerical self-tests.
 
 Topbar: project menu, save state, undo/redo, command search and local/audio states. Bottom transport remains visible. Ctrl/Cmd+K is executable command search; selection-dependent operations validate or explain their prerequisite. Shortcuts ignore text fields and dialogs. Mobile is review/quick-capture oriented, not presented as full precision DAW.
 
@@ -126,4 +126,4 @@ A workflow file is not proof of execution. The latest commit's Actions result an
 
 ## 16. Known limitations and next validation gate
 
-Data preservation and honest scope take priority over decorative plugin count. The first gate is listening to an imported source, capture/reopen of a real microphone take, unchanged source checksum after editing, externally opened WAV and a downloaded/restored CAMX round-trip on the target laptop. Then complete automated build checks and performance/accessibility/device failure regressions. Further engineering is needed for the deferred master-spec processors, buses/sends, precision comp/crossfades, PCM capture, migrations, append-only journaling, larger streaming sessions and authorized optional Supabase sync. None is silently called complete.
+Data preservation and honest scope take priority over decorative plugin count. The first gate is listening to an imported source, capture/reopen of a real microphone take, unchanged source checksum after editing, externally opened WAV and a downloaded/restored CAMX round-trip on the target laptop. Then complete automated build checks and performance/accessibility/device failure regressions. Further engineering is needed for the deferred master-spec processors, buses/sends, precision comp/crossfades, PCM capture, cloud preset sync, larger streaming sessions and deeper conflict/offline queue handling. None is silently called complete.
