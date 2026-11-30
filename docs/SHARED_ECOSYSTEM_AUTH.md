@@ -101,3 +101,6 @@ The owner desk may orchestrate app links and file hand-offs only through explici
 ## Shared database security maintenance
 
 The shared Supabase project has applied and versioned migrations for internal SECURITY DEFINER function execution restrictions, LANES owner-policy optimization, and consolidation of duplicate/inefficient RLS policies across the creative-app tables. The latest advisor scan reports no warning-level RLS-init-plan or duplicate-policy findings. One dashboard-level warning remains: leaked-password protection is disabled; enable it under Authentication → Settings → Password Security.
+
+
+For confirmation and password-recovery email templates, use Supabase's `{{ .RedirectTo }}` value for the destination instead of hardcoding `{{ .SiteURL }}`. The applications explicitly supply `emailRedirectTo` / `redirectTo` for their own origin; the dashboard allow-list must permit each origin. Verify the rendered links before considering the redirect setup complete.
