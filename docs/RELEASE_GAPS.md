@@ -32,6 +32,8 @@ CAM Studio is a functional local-first browser studio foundation. It is not yet 
 
 ### Presets and vocal workflow
 - Factory vocal chains and quick EQ curves are starting points, not artist voice clones or validated final mixes.
+- The recording room now provides searchable/category-filtered factory and local user presets. Applying one updates the armed track chain.
+- Optional processed headphone monitoring routes the live mic through the armed track chain; the captured source remains dry. Real-device latency/feedback and listening validation remain outstanding.
 - User-created full-chain presets can be saved, updated from a track, imported and exported locally. Dedicated user EQ-curve save/update is not yet implemented.
 
 ## Editing and arrangement

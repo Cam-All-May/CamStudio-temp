@@ -40,6 +40,8 @@ For every test, record UTC time, commit SHA, browser/version, OS, exact steps, o
 | AUD-09 | Record backing vocals against selected reference tracks | Reference waveforms visible; mute/solo selects guide material; new take lands on its own track | NOT RUN |
 | PRE-01 | Apply genre vocal and quick EQ presets | Correct track chain changes; source audio remains unchanged; EQ bands update visibly | NOT RUN |
 | PRE-02 | Save current chain, update user preset, reload and export/import | User preset persists in browser and validates after round-trip | NOT RUN |
+| PRE-03 | Search/filter presets in the Record page and apply one to the armed track | Selected chain updates; source audio is untouched; user presets are visible | NOT RUN |
+| AUD-10 | Enable processed monitoring and record through an armed preset chain | Headphones hear the armed track chain; saved MediaRecorder take remains dry; no feedback at safe headphone level | NOT RUN |
 
 ## Supabase Auth and cloud
 

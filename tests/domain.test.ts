@@ -8,8 +8,11 @@ import { encodeWav } from '@/lib/audio/wav';
 
 describe('CAM project and preset contracts', () => {
   it('validates all factory presets and distinct chains', () => {
-    assert.ok(FACTORY_PRESETS.length >= 70, 'factory preset library must contain at least 72 entries');
+    assert.ok(FACTORY_PRESETS.length >= 70, 'factory preset library must contain at least 70 entries');
     assert.equal(new Set(FACTORY_PRESETS.map(p => p.id)).size, FACTORY_PRESETS.length);
+    for (const category of ['Clean','Rap','Hip-Hop','Trap','Drill','Pop','R&B','Afro','Female Rap']) {
+      assert.ok(FACTORY_PRESETS.some(p => p.category === category), `missing ${category} vocal preset category`);
+    }
     assert.equal(new Set(FACTORY_PRESETS.map(p => JSON.stringify(p.chain))).size, FACTORY_PRESETS.length);
     FACTORY_PRESETS.forEach(p => assert.equal(presetSchema.safeParse(p).success, true));
   });

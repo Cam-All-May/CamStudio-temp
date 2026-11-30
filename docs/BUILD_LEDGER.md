@@ -11,9 +11,9 @@ This ledger supersedes earlier statements that the Supabase project was disconne
 | React/Vite studio shell and six themes | Implemented | Build must be rerun after this update |
 | Local project metadata / IndexedDB source storage | Implemented | Browser quota and reload tests still required |
 | Multitrack import, playback, clip editing, undo/redo | Implemented with documented limitations | Manual playback/edit regression NOT RUN |
-| Microphone capture | Browser MediaRecorder; actual codec disclosed; timeline overdub playback and reference-track monitor controls | Microphone/device-loss and overdub alignment tests NOT RUN |
-| Vocal processing | Native six-band EQ, compressor, saturation, delay and synthetic reverb | Subjective vocal tests NOT RUN |
-| Factory/user presets | 72 authored native starting chains across Clean, Rap, Hip-Hop, Trap, Drill, Pop, R&B, Afro and Female Rap categories; custom save/update/import/export | Human listening validation NOT RUN |
+| Microphone capture | Browser MediaRecorder dry source; optional processed headphone monitoring through the armed track’s native vocal chain; timeline overdub playback and reference-track monitor controls | Microphone/device-loss and overdub alignment tests NOT RUN |
+| Vocal processing | Native six-band EQ, compressor, saturation, delay and synthetic reverb | Live monitor routing and subjective vocal tests NOT RUN |
+| Factory/user presets | 71 authored native starting chains across Clean, Rap, Hip-Hop, Trap, Drill, Pop, R&B, Afro and Female Rap categories; custom save/update/import/export | Human listening validation NOT RUN |
 | Mixer | Track gain/pan/mute/solo and master sample-peak meter | No buses/sends/automation/master inserts |
 | WAV export | Offline stereo PCM 16/24-bit encoder | External DAW/player validation NOT RUN |
 | CAMX | Local ZIP backup/restore with path/schema/checksum checks | Full browser round-trip NOT RUN |
@@ -70,3 +70,10 @@ The new code must not be described as production-verified until:
 These are not silently represented as complete: PCM microphone capture, MIDI authoring/editing, count-in, sample-accurate automation, comp crossfades, buses/sends/returns, master insert chain, pitch/formant correction, dynamic de-esser, gate/expander, noise restoration, lookahead limiter, true-peak/integrated-loudness metering, large streaming projects and fully featured mobile editing. They require separate engineering and validation phases.
 
 No test result is changed from NOT RUN to PASS without a recorded execution result.
+
+### Recording-room vocal preset browser — implementation update
+
+- The Record page now exposes the same factory and locally saved user preset library used by Vocal Palette, with category filtering and search.
+- Applying a preset replaces the armed track's insert chain using the existing undoable track-update path.
+- Optional microphone monitoring now routes through that track's native chain. MediaRecorder still records the untouched microphone stream, preserving a dry source for later editing.
+- This is processed headphone monitoring, not destructive wet capture. Monitoring latency, subjective preset quality and real-device feedback behavior remain to be tested.
