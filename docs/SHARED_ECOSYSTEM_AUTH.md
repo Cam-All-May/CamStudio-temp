@@ -57,7 +57,7 @@ NoteLab2 and CAM Studio also use their public Supabase URL and publishable/legac
 - Password recovery also redirects to the current origin.
 - Project ownership helpers use the verified Supabase Auth user ID.
 - The Better Auth/Grok integration remains for platform gate identity and connector access; it is not the shared creative-app identity.
-- The DAW controller still uses IndexedDB persistence. The existing `lanes_projects` Supabase helper is not yet wired into controller autosave, and audio asset cloud transfer remains unfinished.
+- The DAW controller now syncs metadata-only snapshots to `lanes_projects` with optimistic revisions and a 15-second idle debounce plus explicit manual sync. Audio blobs and waveform caches remain in IndexedDB; cloud-only snapshots need audio relinking on another device. Full private audio-asset transfer remains unfinished.
 
 ### NoteLab2
 - New sign-ups use a real email plus a separate username.
