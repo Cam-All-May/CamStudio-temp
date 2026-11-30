@@ -82,7 +82,7 @@ The owner desk may orchestrate app links and file hand-offs only through explici
 
 - Shared Supabase Auth does not grant cross-app access to tables, Storage objects or APIs.
 - Every exposed table must retain RLS and per-user ownership policies.
-- Private audio buckets remain private.
+- Private audio buckets remain private. New CAM Studio cloud media is stored in the shared private `creative-shared-assets` bucket and indexed in `creative_shared_assets`; legacy `cam-studio-media` objects are migrated on the next explicit cloud save.
 - Cross-app file transfer must use explicit scoped APIs or signed URLs, not copied browser tokens.
 - Do not use user-editable `user_metadata` for authorization decisions; use `auth.uid()`, RLS ownership, or trusted server-side authorization.
 
