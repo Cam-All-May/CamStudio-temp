@@ -9,6 +9,7 @@ import { projectSchema } from '@/lib/validations';
 const BUCKET = 'cam-studio-media';
 const SHARED_BUCKET = 'creative-shared-assets';
 const MAX_MANIFEST_BYTES = 100 * 1024;
+const MAX_SHARED_ASSET_BYTES = 150 * 1024 * 1024;
 
 function client() {
   if (!supabase) throw new Error('Cloud is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, then rebuild.');
@@ -42,6 +43,7 @@ async function registerSharedAsset(user: User, projectId: string, asset: Asset, 
 
 async function uploadAsset(user: User, projectId: string, asset: Asset) {
   const db = client();
+  if (asset.size > MAX_SHARED_ASSET_BYTES) throw new Error('This source exceeds the 150 MB shared media limit: ' + asset.name);
   const checksum = await hash(asset.blob);
   if (checksum !== asset.checksum || asset.size !== asset.blob.size) throw new Error('Local source verification failed: ' + asset.name);
   const storagePath = user.id + '/' + projectId + '/' + asset.id + '/' + checksum;
