@@ -91,3 +91,6 @@ The repository changes document the configuration but do not mutate Supabase Aut
 - LANES migration to Supabase Auth: not implemented.
 - NoteLab username/email identity unification: not implemented.
 - Live cross-app sign-in verification: not run.
+
+
+A shared Supabase user identity means the same credentials can authenticate against both NoteLab2 and CAM Studio. It does not automatically create a browser-wide SSO session across separate origins; each app maintains its own browser session and may require a separate sign-in. Legacy NoteLab synthetic-email accounts are excluded from the new-account compatibility until migrated.
