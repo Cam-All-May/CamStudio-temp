@@ -78,9 +78,11 @@ A source change, workflow file or successful compile is not equivalent to a pass
 
 | ID | Acceptance test | Automated status | Manual status |
 |---|---|---|---|
-| UX-TR-01 | Transport identifies workspace, playback context, project and active clip names | Source updated; build pending | NOT RUN |
-| UX-TR-02 | Record reference playback and global transport share one engine/context | Source updated; build pending | NOT RUN |
-| UX-TR-03 | Play is disabled while audio buffers are preparing | Source updated; build pending | NOT RUN |
-| UX-ED-01 | New session is persisted before dialog close/navigation | Source updated; build pending | NOT RUN |
-| UX-ED-02 | Failed project persistence prevents project switch | Source updated; build pending | NOT RUN |
-| UX-ED-03 | Edit workspace exposes save and return-to-Studio actions | Source updated; build pending | NOT RUN |
+| UX-TR-01 | Transport identifies workspace, playback context, project and active clip names | PASS — GitHub Actions run 46368358727 | NOT RUN |
+| UX-TR-02 | Record reference playback and global transport share one engine/context | PASS — GitHub Actions run 46368358727 | NOT RUN |
+| UX-TR-03 | Play is disabled while audio buffers are preparing | PASS — GitHub Actions run 46368358727 | NOT RUN |
+| UX-ED-01 | New session is persisted before dialog close/navigation | PASS — GitHub Actions run 46368358727 | NOT RUN |
+| UX-ED-02 | Failed project persistence prevents project switch | PASS — GitHub Actions run 46368358727 | NOT RUN |
+| UX-ED-03 | Edit workspace exposes save and return-to-Studio actions | PASS — GitHub Actions run 46368358727 | NOT RUN |
+
+Cloudflare deployment confirmation for this commit: NOT VERIFIED. Browser playback, recording-device and screen-reader tests: NOT RUN.

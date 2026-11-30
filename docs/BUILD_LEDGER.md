@@ -87,3 +87,5 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - New-session creation now awaits the project-open transaction before closing the dialog or navigating. Failures are surfaced to the user.
 - Edit workspace now has an explicit return-to-Studio action and a direct save action. Timeline editing remains non-destructive and shares the same project model.
 - Automated browser/audio-device regression and human listening checks remain NOT RUN until executed on a real browser/device.
+
+- GitHub Actions verification for commit `5c860e5de7fea5d67fdf5c3794396409e617c729` passed: TypeScript, ESLint, unit tests and production Vite build (run `46368358727`). Cloudflare deployment for this commit was not independently observable from the connected deployment tools and is not marked verified.
