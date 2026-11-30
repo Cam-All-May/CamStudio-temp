@@ -108,4 +108,4 @@ For confirmation and password-recovery email templates, use Supabase's `{{ .Redi
 
 ## Cross-app file storage foundation
 
-The shared project now has a private `creative-shared-assets` bucket (150 MiB/object) and owner-scoped `creative_shared_assets` metadata table. Storage object paths are rooted under the Supabase Auth user UUID; RLS applies to both metadata and object operations. This is a common storage foundation for LANES, NoteLab2 and CAM Studio. App-specific upload/download and file-picker integrations are not yet complete. CAM OS remains excluded.
+The shared project now has a private `creative-shared-assets` bucket (150 MiB/object) and owner-scoped `creative_shared_assets` metadata table. Storage object paths are rooted under the Supabase Auth user UUID; RLS applies to both metadata and object operations. This is a common storage foundation for LANES, NoteLab2 and CAM Studio. LANES now uploads and restores its project audio through this bucket and records asset metadata. NoteLab2 and CAM Studio still need their own library browsing/import UI before cross-app transfer is complete. CAM OS remains excluded.
