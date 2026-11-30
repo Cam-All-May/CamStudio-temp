@@ -65,3 +65,14 @@ CAM Studio is a functional local-first browser studio foundation. It is not yet 
 ## Product principle
 
 Never mark a capability complete because a control exists or a build compiles. A feature is complete only when its real operation, failure handling, data preservation and acceptance tests are verified.
+
+
+### Transport and session editing — updated 30 November 2026
+
+- [x] Add explicit playback context to the shared engine and global transport.
+- [x] Identify workspace, active clip(s) and project in the transport status line.
+- [x] Make the recording-room reference control identify its playback source while using the same engine.
+- [x] Await and persist new-session/project activation before dialog close/navigation.
+- [x] Add explicit Save session and return-to-Studio actions in Edit.
+- [ ] Verify keyboard shortcuts, screen-reader announcements, route changes during playback and rapid project switching in a real browser.
+- [ ] Verify audio output, pause/resume position, active clip display and recording-room overdub on target devices.

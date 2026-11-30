@@ -77,3 +77,13 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - Applying a preset replaces the armed track's insert chain using the existing undoable track-update path.
 - Optional microphone monitoring now routes through that track's native chain. MediaRecorder still records the untouched microphone stream, preserving a dry source for later editing.
 - This is processed headphone monitoring, not destructive wet capture. Monitoring latency, subjective preset quality and real-device feedback behavior remain to be tested.
+
+
+### Global transport and session-edit reliability pass — 30 November 2026
+
+- Global transport now records a human-readable playback context (session playback, edit-session playback or recording-room reference) and displays the current workspace, active clip names and project name. The Record-page reference control uses the same explicit playback context as the global transport.
+- Playback controls expose session-specific accessible labels and prevent a second Play action while the engine is preparing audio.
+- Opening a project now persists and reads back the incoming project before activating it; a failed write prevents the switch and leaves the current project active.
+- New-session creation now awaits the project-open transaction before closing the dialog or navigating. Failures are surfaced to the user.
+- Edit workspace now has an explicit return-to-Studio action and a direct save action. Timeline editing remains non-destructive and shares the same project model.
+- Automated browser/audio-device regression and human listening checks remain NOT RUN until executed on a real browser/device.

@@ -72,3 +72,15 @@ For every test, record UTC time, commit SHA, browser/version, OS, exact steps, o
 ## Release rule
 
 A source change, workflow file or successful compile is not equivalent to a passed functional test. Do not mark any item PASS without the corresponding execution evidence. Local-first mode must remain usable when Supabase variables, network or Auth are unavailable.
+
+
+## Transport and session editing regression — 30 November 2026
+
+| ID | Acceptance test | Automated status | Manual status |
+|---|---|---|---|
+| UX-TR-01 | Transport identifies workspace, playback context, project and active clip names | Source updated; build pending | NOT RUN |
+| UX-TR-02 | Record reference playback and global transport share one engine/context | Source updated; build pending | NOT RUN |
+| UX-TR-03 | Play is disabled while audio buffers are preparing | Source updated; build pending | NOT RUN |
+| UX-ED-01 | New session is persisted before dialog close/navigation | Source updated; build pending | NOT RUN |
+| UX-ED-02 | Failed project persistence prevents project switch | Source updated; build pending | NOT RUN |
+| UX-ED-03 | Edit workspace exposes save and return-to-Studio actions | Source updated; build pending | NOT RUN |
