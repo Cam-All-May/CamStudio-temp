@@ -8,9 +8,9 @@ import { encodeWav } from '@/lib/audio/wav';
 
 describe('CAM project and preset contracts', () => {
   it('validates all factory presets and distinct chains', () => {
-    assert.equal(FACTORY_PRESETS.length, 52);
-    assert.equal(new Set(FACTORY_PRESETS.map(p => p.id)).size, 52);
-    assert.equal(new Set(FACTORY_PRESETS.map(p => JSON.stringify(p.chain))).size, 52);
+    assert.ok(FACTORY_PRESETS.length >= 72, 'factory preset library must contain at least 72 entries');
+    assert.equal(new Set(FACTORY_PRESETS.map(p => p.id)).size, FACTORY_PRESETS.length);
+    assert.equal(new Set(FACTORY_PRESETS.map(p => JSON.stringify(p.chain))).size, FACTORY_PRESETS.length);
     FACTORY_PRESETS.forEach(p => assert.equal(presetSchema.safeParse(p).success, true));
   });
 
