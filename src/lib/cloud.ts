@@ -7,6 +7,7 @@ import { uid } from '@/lib/utils';
 import { projectSchema } from '@/lib/validations';
 
 const BUCKET = 'cam-studio-media';
+const SHARED_BUCKET = 'creative-shared-assets';
 const MAX_MANIFEST_BYTES = 100 * 1024;
 
 function client() {
@@ -16,7 +17,7 @@ function client() {
 function manifestSize(project: Project) {
   return new TextEncoder().encode(JSON.stringify(project)).byteLength;
 }
-type RemoteAssetRow = { asset_id: string; storage_path: string; original_filename: string; mime_type: string; byte_size: number; checksum: string; origin: Asset['origin'] };
+type RemoteAssetRow = { asset_id: string; storage_path: string; storage_bucket?: string; original_filename: string; mime_type: string; byte_size: number; checksum: string; origin: Asset['origin'] };
 
 export interface CloudProjectRow {
   id: string; project_name: string; project_format_version: number;
@@ -29,21 +30,34 @@ export async function listCloudProjects() {
   if (error) throw error;
   return (data || []) as CloudProjectRow[];
 }
+async function registerSharedAsset(user: User, projectId: string, asset: Asset, storagePath: string, safeMime: string, checksum: string) {
+  const { error } = await client().from('creative_shared_assets').upsert({
+    owner_id: user.id, source_app: 'camstudio', project_id: projectId, storage_path: storagePath,
+    file_name: asset.name.slice(0, 255), mime_type: safeMime.slice(0, 160), byte_size: asset.size, sha256: checksum,
+    metadata: { asset_id: asset.id, duration: asset.duration, sample_rate: asset.sampleRate, channels: asset.channels, origin: asset.origin },
+    updated_at: new Date().toISOString(),
+  }, { onConflict: 'owner_id,storage_path' });
+  if (error) throw error;
+}
+
 async function uploadAsset(user: User, projectId: string, asset: Asset) {
   const db = client();
   const checksum = await hash(asset.blob);
-  if (checksum !== asset.checksum || asset.size !== asset.blob.size) throw new Error(`Local source verification failed: ${asset.name}`);
-  const storagePath = `${user.id}/${projectId}/${asset.id}/${checksum}`;
+  if (checksum !== asset.checksum || asset.size !== asset.blob.size) throw new Error('Local source verification failed: ' + asset.name);
+  const storagePath = user.id + '/' + projectId + '/' + asset.id + '/' + checksum;
   const safeMime = (asset.mime || 'application/octet-stream').split(';')[0].trim().toLowerCase();
   const { data: existing, error: lookupError } = await db.from('cam_studio_assets')
-    .select('id,checksum,status,storage_path')
+    .select('id,checksum,status,storage_path,storage_bucket')
     .eq('user_id', user.id).eq('project_id', projectId).eq('asset_id', asset.id).maybeSingle();
   if (lookupError) throw lookupError;
-  if (existing?.checksum && existing.checksum !== checksum) throw new Error(`Cloud source identity mismatch: ${asset.name}. Original media is unchanged.`);
-  if (existing?.status === 'complete') return;
+  if (existing?.checksum && existing.checksum !== checksum) throw new Error('Cloud source identity mismatch: ' + asset.name + '. Original media is unchanged.');
+  if (existing?.status === 'complete' && existing.storage_bucket === SHARED_BUCKET) {
+    await registerSharedAsset(user, projectId, asset, existing.storage_path, safeMime, checksum);
+    return;
+  }
 
   const metadata = {
-    user_id: user.id, project_id: projectId, asset_id: asset.id, storage_path: storagePath,
+    user_id: user.id, project_id: projectId, asset_id: asset.id, storage_path: storagePath, storage_bucket: SHARED_BUCKET,
     original_filename: asset.name.slice(0, 100), mime_type: safeMime.slice(0, 100),
     byte_size: asset.size, checksum, duration: asset.duration, sample_rate: asset.sampleRate,
     channels: asset.channels, origin: asset.origin, status: 'pending', last_error: null,
@@ -56,21 +70,27 @@ async function uploadAsset(user: User, projectId: string, asset: Asset) {
     if (error) throw error;
   }
 
-  const { error: uploadError } = await db.storage.from(BUCKET).upload(storagePath, asset.blob, {
+  const { error: uploadError } = await db.storage.from(SHARED_BUCKET).upload(storagePath, asset.blob, {
     contentType: safeMime, cacheControl: '0', upsert: false,
   });
   if (uploadError) {
-    const { data: recovered, error: downloadError } = await db.storage.from(BUCKET).download(storagePath);
+    const { data: recovered, error: downloadError } = await db.storage.from(SHARED_BUCKET).download(storagePath);
     if (downloadError || !recovered || await hash(recovered) !== checksum) {
       await db.from('cam_studio_assets').update({ status: 'failed', last_error: uploadError.message })
         .eq('user_id', user.id).eq('project_id', projectId).eq('asset_id', asset.id);
       throw uploadError;
     }
   }
+  await registerSharedAsset(user, projectId, asset, storagePath, safeMime, checksum);
   const { error: completeError } = await db.from('cam_studio_assets')
-    .update({ status: 'complete', last_error: null })
+    .update({ status: 'complete', storage_bucket: SHARED_BUCKET, last_error: null })
     .eq('user_id', user.id).eq('project_id', projectId).eq('asset_id', asset.id);
   if (completeError) throw completeError;
+
+  if (existing?.status === 'complete' && existing.storage_bucket !== SHARED_BUCKET) {
+    const { error: legacyDeleteError } = await db.storage.from(BUCKET).remove([existing.storage_path]);
+    if (legacyDeleteError) console.warn('Legacy CAM Studio media cleanup deferred', legacyDeleteError.message);
+  }
 }
 
 export async function saveCloudProject(user: User, project: Project, assets: Map<string, Asset>) {
@@ -125,7 +145,7 @@ export async function restoreCloudProject(row: CloudProjectRow, userId: string) 
   const assetIds = new Set(manifest.assetIds);
   if (trackIds.size !== manifest.tracks.length || assetIds.size !== manifest.assetIds.length || manifest.clips.some(clip => !trackIds.has(clip.trackId) || !assetIds.has(clip.assetId))) throw new Error('Cloud project contains invalid or duplicate references.');
   const { data: remoteAssets, error } = await db.from('cam_studio_assets')
-    .select('asset_id,storage_path,original_filename,mime_type,byte_size,checksum,origin')
+    .select('asset_id,storage_path,storage_bucket,original_filename,mime_type,byte_size,checksum,origin')
     .eq('user_id', userId).eq('project_id', row.id).eq('status', 'complete');
   if (error) throw error;
   const typedAssets = (remoteAssets || []) as RemoteAssetRow[];
@@ -137,7 +157,7 @@ export async function restoreCloudProject(row: CloudProjectRow, userId: string) 
   for (const oldId of required) {
     const item = byId.get(oldId);
     if (!item) throw new Error(`Cloud source is missing: ${oldId}`);
-    const { data: blob, error: downloadError } = await db.storage.from(BUCKET).download(item.storage_path);
+    const { data: blob, error: downloadError } = await db.storage.from(item.storage_bucket || BUCKET).download(item.storage_path);
     if (downloadError || !blob) throw downloadError || new Error(`Could not download ${item.original_filename}`);
     if (blob.size !== Number(item.byte_size) || await hash(blob) !== item.checksum) throw new Error(`Cloud source verification failed: ${item.original_filename}. No project was activated.`);
     const local = await importAudio(blob, item.original_filename, item.origin || 'imported');
