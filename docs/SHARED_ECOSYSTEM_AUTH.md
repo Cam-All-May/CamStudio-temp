@@ -45,7 +45,7 @@ All three creative applications use the same Supabase project URL:
 
 LANES requires these Cloudflare build variables:
 - `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_ANON_KEY`
+- `VITE_SUPABASE_PUBLISHABLE_KEY` (preferred) or `VITE_SUPABASE_ANON_KEY` (legacy fallback)
 
 NoteLab2 and CAM Studio also use their public Supabase URL and publishable/legacy anon key. Never put a service-role key, secret API key, database password, OAuth client secret, or privileged credential in a `VITE_*` variable.
 
@@ -57,7 +57,7 @@ NoteLab2 and CAM Studio also use their public Supabase URL and publishable/legac
 - Password recovery also redirects to the current origin.
 - Project ownership helpers use the verified Supabase Auth user ID.
 - The Better Auth/Grok integration remains for platform gate identity and connector access; it is not the shared creative-app identity.
-- The DAW controller now syncs metadata-only snapshots to `lanes_projects` with optimistic revisions and a 15-second idle debounce plus explicit manual sync. Audio blobs and waveform caches remain in IndexedDB; cloud-only snapshots need audio relinking on another device. Full private audio-asset transfer remains unfinished.
+- The DAW controller syncs versioned project manifests to `lanes_projects` with optimistic revisions and a 15-second idle debounce plus explicit manual sync. Original audio remains local by default; users can explicitly upload/download audio through the private `creative-shared-assets` bucket and `creative_shared_assets` table, with a transfer-size confirmation.
 
 ### NoteLab2
 - New sign-ups use a real email plus a separate username.
@@ -90,12 +90,12 @@ The owner desk may orchestrate app links and file hand-offs only through explici
 
 - Repository account-control changes: pushed to LANES main.
 - NoteLab2 and CAM Studio latest CI runs: passed.
-- LANES new CI workflow: added; first run must complete.
+- LANES required typecheck/lint/build workflow: current verification run pending.
 - Supabase project: active and database schema inspected.
 - Two public SECURITY DEFINER functions: execution revoked from anon/authenticated and verified.
 - Supabase Auth URL dashboard: still needs LANES redirect restored and live confirmation tested.
 - Shared sign-in across the three apps: code path is implemented for LANES + existing NoteLab2/CAM Studio, but live cross-app credential verification has not yet been performed.
-- Cloud project sync in LANES: not yet wired to the DAW controller.
+- LANES project manifest sync and explicit audio transfer are wired to the DAW controller; live browser/device verification remains outstanding.
 
 
 ## Shared database security maintenance
@@ -108,4 +108,4 @@ For confirmation and password-recovery email templates, use Supabase's `{{ .Redi
 
 ## Cross-app file storage foundation
 
-The shared project now has a private `creative-shared-assets` bucket (150 MiB/object) and owner-scoped `creative_shared_assets` metadata table. Storage object paths are rooted under the Supabase Auth user UUID; RLS applies to both metadata and object operations. This is a common storage foundation for LANES, NoteLab2 and CAM Studio. LANES now uploads and restores its project audio through this bucket and records asset metadata. NoteLab2 and CAM Studio still need their own library browsing/import UI before cross-app transfer is complete. CAM OS remains excluded.
+The shared project now has a private `creative-shared-assets` bucket (150 MiB/object) and owner-scoped `creative_shared_assets` metadata table. Storage object paths are rooted under the Supabase Auth user UUID; RLS applies to both metadata and object operations. This is a common storage foundation for LANES, NoteLab2 and CAM Studio. LANES now uploads and restores its project audio through this bucket and records asset metadata. NoteLab2 and CAM Studio still need adapters that register their own exports/media in the shared library, plus shared-library browsing/import UI, before cross-app transfer is complete. CAM OS remains excluded.
