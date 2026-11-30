@@ -86,9 +86,17 @@ ZIP container with stored, unencrypted entries only: `manifest.json`, `checksums
 
 Import preflights central/local ZIP bounds, method/encryption, duplicate/unsafe paths, count and cumulative expansion, then validates schema/IDs/size/checksums/clip references. Maximum 150 MB expanded and 300 entries; per source 40 MB. Unsupported compressed/encrypted/future-version packages fail clearly. Sources are decoded/verified and copied to new asset IDs; a new project ID/name prevents replacement. Metadata validation/decode failures may retain harmless unreferenced originals rather than risk cleanup of user data. No imported script or HTML is executed. Download receipt on the user's disk cannot be proved by browser code.
 
-## 11. Supabase plan and environment
+## 11. Supabase Auth, cloud snapshots and environment
 
-See SUPABASE_PLAN.md. No authorized/connected backend exists. `.env.example` provides placeholder names only: VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY. Neither is needed for local mode. No client integration, schema mutation, service-role exposure, remote storage, sync claim or AI service was implemented.
+The application includes an optional browser Supabase client in `src/lib/supabase.ts`, enabled only when both `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are present at build time. Local-first mode remains active without them. Only a public publishable/anon key is permitted in the client bundle.
+
+Settings exposes email/password sign-up, sign-in and sign-out. Cloud project snapshots are manual. The client targets the existing CAM Studio tables and private `cam-studio-media` bucket; no schema or Storage mutation is performed by the app.
+
+Cloud manifests contain project metadata only and must remain under the existing 100 KiB database limit. Source assets are uploaded separately to the private bucket using the database-constrained path `<user>/<project>/<asset>/<sha256>`. The client verifies local bytes, creates pending metadata, uploads without overwrite, checks interrupted existing objects by download/hash and marks complete only after the object is present. Restore verifies byte size and SHA-256, creates new local asset IDs, remaps clips and saves as a separate project.
+
+Updates use the server revision and a per-browser known revision as an optimistic concurrency guard. A missing or stale known revision stops the write; no automatic last-write-wins merge is attempted. Local autosave and CAMX backup remain independent and are never disabled by cloud errors.
+
+The database inventory, RLS/Storage contract, security warnings and remaining live tests are documented in SUPABASE_PLAN.md. Auth, owner isolation, private transfer, conflict and restore behavior remain NOT RUN against a real browser/account.
 
 ## 12. Test report / safe fixtures
 
@@ -100,11 +108,21 @@ Save first. Bridge → Export current project. Check actual archive was download
 
 ## 14. Deployment / export guide
 
-OnSpace toolbar Download exports the code package; GitHub access is not required. Run the check commands in BUILD_LEDGER.md in the exported Vite environment. Publish with OnSpace only after testing, using HTTPS for microphone/storage capabilities. No custom deployment target or hosting credentials were supplied. Vite's SPA routes require index.html fallback on other static hosts. No backend variables are required. Production bundle/deployment were not executed or verified here.
+The current Cloudflare build is configured as Vite: `npm run build`, output `dist`, deploy `npx wrangler deploy`. The repository includes `wrangler.jsonc` with Worker name `camstudio`, static assets directory `./dist` and SPA fallback. This explicit configuration avoids Wrangler's Vite auto-configuration path that rejected the old Vite 5 project.
+
+Cloudflare currently builds/deploys directly from the repository. GitHub Actions runs verification; it is not a second deployment pipeline. The actual Cloudflare production deployment must be confirmed from the Cloudflare dashboard/logs.
+
+For optional cloud functionality, set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as build-time variables in Cloudflare and GitHub. A Vite `VITE_*` value is embedded in the browser bundle and must contain only public configuration. Never supply service-role/secret keys or database passwords. Rebuild after changing variables. If absent, local mode remains available.
+
+Use HTTPS for microphone, Auth redirects and browser storage features. Deep SPA routes require the configured fallback. See README.md and SUPABASE_PLAN.md.
 
 ## 15. CI workflow scope
 
-Only `.github/workflows/ci.yml` is supplied: read-only repository permission, Node 22, npm ci, development check tools, explicit typecheck/lint/unit test/build commands. No GitHub access was requested, no run initiated, no workflow result/URL fabricated, no deployment workflow without a target. Required secrets: none for local checks. Validate exported lockfile/package availability before running CI; editor could not inspect or run the protected package files.
+`.github/workflows/ci.yml` runs Node 22 typecheck, lint, built-in Node tests and Vite production build. Cloudflare direct deployment is separate. The CI build reads `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from GitHub Repository Variables, falling back to placeholders so local-first builds can still run without cloud configuration.
+
+Existing `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` repository secrets are not needed by this CI-only workflow. They are only needed if a separate authorized workflow deploys through the Cloudflare API. No secret values belong in source or logs.
+
+A workflow file is not proof of execution. The latest commit's Actions result and the Cloudflare deployment result must be checked separately.
 
 ## 16. Known limitations and next validation gate
 

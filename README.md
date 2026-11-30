@@ -2,11 +2,11 @@
 
 A local-first React/Vite browser studio for real source import, dry compressed microphone capture, non-destructive multitrack editing, native vocal effects, 52 authored starting chains, stereo PCM WAV rendering and portable CAMX backup/restore.
 
-**Initial release 0.1, not full master-spec completion.** No Supabase backend is connected. Build, microphone, speaker and browser regression tests were not executable by the editor and remain NOT RUN until actual evidence is recorded.
+**Initial release 0.1, not full master-spec completion.** Supabase client integration is now implemented as optional manual cloud snapshots against the existing CAM Studio tables and private media bucket. It is not considered production-verified until the build, Auth, RLS, private upload/download and conflict tests pass. Local mode remains the default when build-time Supabase variables are absent.
 
 ## Start
 
-Open Studio → import a short supported audio source → Play. Record → arm one track → Record → Stop & keep dry take. Vocals → select track → enable Audio for native EQ response → edit or load a preset. Save writes metadata locally. Bridge exports a verified-source CAMX archive; save it outside browser storage and test restore.
+Open Studio → import a short supported audio source → Play. Record → arm one track → Record → Stop & keep dry take. Vocals → select track → enable Audio for native EQ response → edit or load a preset. Save writes metadata locally. Settings provides optional email authentication and manual cloud snapshots when configured. Bridge exports a verified-source CAMX archive; save it outside browser storage and test restore.
 
 ## Checks in an exported workspace
 
@@ -22,6 +22,7 @@ Use the platform-generated package/lockfile; no protected package source was edi
 
 - [Architecture, workflow, tokens, audio graph, schema, full preset catalogue, export/backup/deployment guides](docs/ARCHITECTURE.md)
 - [Build ledger, acceptance evidence, unrun tests and known limitations](docs/BUILD_LEDGER.md)
-- [Optional Supabase authorization / schema / RLS / private Storage proposal](docs/SUPABASE_PLAN.md)
+- [Supabase configuration, existing schema contract, Auth/cloud sync and security notes](docs/SUPABASE_PLAN.md)
+- [Known gaps and verification gate](docs/RELEASE_GAPS.md)
 
 No external samples, artist presets, mandatory models, automatic audio uploads, paid AI dependency or fabricated cloud state. Unimplemented processors and routing are marked unavailable rather than exposed as fake controls.

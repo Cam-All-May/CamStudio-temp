@@ -1,41 +1,82 @@
-# Proposed optional Supabase integration — not applied
+# Supabase integration — CAM Studio
 
-Status: **BLOCKED / NOT CONFIGURED**. No connection, authorization, schema inspection, auth, SQL, bucket, policy, upload or database operation has been performed. Local production uses IndexedDB and ordinary downloads independently.
+## Current integration status
 
-## Approval gates
+The application now has an optional browser Supabase client, email/password authentication, manual project snapshots, private source-media upload/download, SHA-256 verification and optimistic revision checks.
 
-1. User explicitly authorizes the intended Supabase project through the OnSpace connection control; do not guess identifiers or create a replacement backend.
-2. Inspect only that authorized project and document existing tables, policies, grants, buckets and limits without mutation.
-3. Present an additive, versioned migration/RLS/private-storage proposal and retention behavior. Obtain explicit approval before SQL, policies, buckets or data changes.
-4. Use the official Supabase client with browser publishable/anon key only. Secure configuration names: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`. Never store service-role keys, passwords or access tokens in manifests, source, logs or diagnostics.
-5. Test owner read/write and cross-account denial before enabling any connected/synced label. Do not bypass RLS or make unreleased audio public.
+The intended existing project is the connected CAM Studio database. The inspected project is healthy and already contains the CAM Studio-specific schema and private Storage bucket. **No database migration, table creation, policy change, bucket change or destructive SQL was performed during this code update.**
 
-## Additive schema proposal
+## Existing database contract inspected
 
-- `profiles`: UUID id linked to auth.users, display_name, created_at, updated_at.
-- `studio_projects`: UUID id, owner_id FK, name, description, project_format_version, manifest JSONB, revision bigint, timestamps, archived_at nullable. Owner/revision indexes; avoid destructive audio cascades.
-- `studio_assets`: UUID id, owner_id, project_id, storage_path, original_filename, media_kind, MIME, byte_size, checksum, decoded duration/rate/channels, optional bit depth/source_asset_id, lifecycle status pending/complete/failed, timestamps. Unique owner/path and stable asset ID. Retention explicit before deletion.
-- `studio_presets`: UUID id, nullable owner for approved factory assets, name/category/version, preset_json, is_factory, timestamps. Factory user writes denied; imported/user preset copies owned by user.
-- `studio_project_revisions`: UUID id, owner_id, project_id, revision_number bigint, manifest JSONB, created_at; unique project/revision; recoverable revision retention policy approved separately.
+Project tables:
+- `public.cam_studio_projects`: UUID project ID, owner `user_id`, project name, format version 1, JSON manifest, server-managed revision and timestamps. The manifest limit is 102,400 bytes.
+- `public.cam_studio_project_revisions`: append-only snapshots populated by the database trigger. Browser inserts/updates/deletes are denied.
+- `public.cam_studio_assets`: owner/project/local asset mapping, immutable checksum and storage path, source metadata, pending/complete/failed state.
+- `public.cam_studio_presets`: user-owned preset copies. Factory presets remain immutable application data.
+- `public.profiles`: Auth user profile row referenced by CAM Studio tables.
 
-Constraints, grants, indexes, RLS and foreign-key deletion behavior must be proposed against the real existing database, not blindly applied from this document.
+Private bucket:
+- `cam-studio-media`
+- Private (not public)
+- Maximum object size: 150 MiB
+- Audio MIME allow-list includes WAV, MP3, FLAC, Ogg, Opus, WebM, MP4/M4A, AAC and application/octet-stream.
 
-## RLS proposal
+The asset storage path is constrained by the database to:
 
-Enable RLS on every exposed user table. Owner identity is auth.uid(), enforced server-side on SELECT/INSERT/UPDATE/DELETE; INSERT/UPDATE checks ownership and existing project ownership. Factory presets read-only. Revision/asset/project relationships must validate matching owner, not trust client user IDs. Test valid owner operations and attempted other-account access to every table and private object. Keep policies/grants in versioned approved migrations.
+`<auth-user-id>/<project-id>/<local-asset-id>/<sha256>`
 
-## Private storage proposal
+Storage insert policies require a matching pending asset row. The application inserts the metadata row before uploading, then marks it complete only after the upload is present. The database trigger independently checks object existence and expected byte size.
 
-Private buckets for user project media, exports and backups if approved. Paths `<auth-user-id>/<project-id>/<asset-id>`; Storage policies enforce authenticated ownership and project access. Time-limited signed URLs for downloads. No permanent public private-audio URLs. Actual project/subscription/file/bucket quotas inspected before UI limits are promised.
+## Runtime configuration
 
-Small files: standard uploads. Larger/unreliable hotspot transfers: evaluate authorized TUS resumable upload support with real bytes/progress, retry, pause/cancel and safe cleanup. Do not claim unlimited storage or bypass limits.
+The browser bundle reads only:
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_ANON_KEY`
 
-Upload: authenticate → verify project ownership → pending asset record → authorized object path → real transfer → verify object existence/size/checksum where feasible → complete asset/revision → retain local source until verification. Download: authorized signed URL → actual transfer → verify expected bytes/hash → durable local commit. Expired URL/auth/network failures must retain source and explain retry.
+Use the project URL and the public publishable key (preferred) or legacy anon key. These are public client configuration values, not privileged secrets. Add them as GitHub Repository Variables for GitHub Actions builds and as Cloudflare Pages/Workers build environment variables for Cloudflare's own build. Rebuild after changing them.
 
-## Conflict and offline model
+Never add a service-role key, secret API key, database password or personal access token to Vite variables, source code, client storage or browser diagnostics.
 
-Local and remote revisions tracked separately. Conditional revision update prevents stale writes; offer keep-local, keep-cloud, inspect or duplicate-as-new, never silently discard local edits. Queue explicit opt-in transfers offline with exponential backoff and stable IDs; no automatic audio upload. Show total estimated bytes before cloud backup. Browser connection type is not a reliable Wi-Fi guarantee. Disconnection preserves local projects and pending work.
+When either variable is absent, CAM Studio stays in local-first mode and does not initialize Auth or cloud features.
 
-## Required test evidence before phase completion
+## Auth behavior
 
-Authorized sign-in/out and session refresh; legitimate owner CRUD; cross-account RLS/Storage denial; private upload existence/size/hash; signed URL expiry; resumable interruption/retry; revision conflict; offline local work; account disconnect with pending transfer warning; no privileged secrets in client bundle. All tests currently **NOT RUN**. No migration or cloud integration code should be generated until the user connects and approves the proposal.
+- Email/password sign-up and sign-in are available in Settings.
+- Sign-up supplies a generated, constraint-safe profile username to the existing profile trigger.
+- Email confirmation behavior follows the project's Auth settings. If confirmation is enabled, the user must confirm before signing in.
+- Auth sessions are managed by the official Supabase JS client and its persisted browser session.
+- Sign-out does not delete local projects, local recordings, downloaded files or external CAMX backups.
+- No service-role key or custom privileged function is used by the browser.
+
+## Cloud snapshot behavior
+
+Cloud sync is intentionally manual; local autosave remains primary.
+
+1. Save the local project metadata.
+2. Enforce the 100 KiB manifest limit.
+3. Insert a new cloud project at revision 1, or update an existing project only when the revision saved in this browser matches the current server revision.
+4. For each local source, calculate SHA-256 and verify the local Blob size.
+5. Insert a pending asset row using the exact constrained Storage path.
+6. Upload the source to the private bucket without overwrite.
+7. Verify an interrupted upload by downloading the existing object and comparing its SHA-256.
+8. Mark the asset complete; the database trigger verifies object existence and byte size.
+9. On restore, download each complete asset, verify size and SHA-256, import as new local assets, remap clip references and save as a separate local project.
+
+Cloud restore never overwrites the current local project. Local sources remain available after sign-out or a failed upload. CAMX remains the portable external backup format.
+
+## Security and verification
+
+Observed policies restrict project, asset and preset rows to the authenticated owner. Revision rows are read-only to authenticated clients and populated by a trigger. The private bucket uses owner/path/asset-row checks. The browser never trusts a user-supplied owner ID for authorization; RLS uses `auth.uid()`.
+
+The current database security advisor also reports pre-existing warnings for two callable SECURITY DEFINER functions and disabled leaked-password protection. Those functions are not required by CAM Studio's browser integration and were not modified because they are outside this app's data path. Review and remediate them separately in the database security settings.
+
+Still required before calling cloud production-ready:
+- Build with the actual public environment variables.
+- Test sign-up, email confirmation (if enabled), sign-in, token refresh and sign-out with a real account.
+- Test project insert/update and revision-conflict rejection.
+- Test upload and download of each supported source MIME type.
+- Test cross-account denial for project rows and private Storage objects.
+- Test interrupted upload retry and partial cloud-save recovery.
+- Confirm the browser bundle contains no privileged key.
+
+All of these runtime tests remain NOT RUN until performed against the live deployment with an authorized test account.

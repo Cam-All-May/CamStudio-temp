@@ -1,0 +1,59 @@
+# CAM Studio — remaining product gaps and acceptance plan
+
+## Release position
+
+CAM Studio is a functional local-first browser studio foundation. It is not yet a complete professional DAW and must not be marketed internally as full master-spec completion. The current codebase deliberately labels unavailable processors and deferred routing instead of exposing fake controls.
+
+## Must-pass release gate
+
+- [ ] GitHub Actions: TypeScript, ESLint, unit tests and production Vite build.
+- [ ] Cloudflare direct build/deploy with `wrangler.jsonc`.
+- [ ] Sign-up, email confirmation (if enabled), sign-in, token refresh and sign-out.
+- [ ] RLS owner CRUD and cross-account denial on every CAM Studio table.
+- [ ] Private Storage upload/download and cross-account denial.
+- [ ] SHA-256 and byte-size verification for cloud media.
+- [ ] Retry an interrupted upload without duplicating or overwriting a completed source.
+- [ ] Force a stale revision and confirm cloud update is rejected.
+- [ ] Restore cloud snapshot as a separate local project.
+- [ ] Record a real microphone take, stop/reopen, recover an interrupted journal and export a backup.
+- [ ] Playback, split, trim, fades, undo/redo, save, switch project and reload regressions.
+- [ ] Open exported WAV in an independent audio player/DAW.
+- [ ] CAMX export/import round-trip and malformed archive rejection.
+- [ ] Keyboard, screen-reader labels, reduced motion and narrow viewport checks.
+
+## Engineering gaps
+
+### Audio capture and timing
+- MediaRecorder captures a browser-selected compressed codec, not PCM.
+- Count-in and accompaniment playback while recording are not implemented.
+- Browser/device monitoring latency is not guaranteed or zero.
+- Background tab behavior is intentionally conservative; real device interruption needs testing.
+
+### Editing and arrangement
+- No MIDI piano roll or MIDI file import/export.
+- No sample-accurate automation lanes.
+- Comping is a basic region selection workflow, not a full take-lane crossfade system.
+- Crossfades and precision edge handles require more detailed validation.
+
+### Processing and mixing
+- No buses, sends, returns or master insert chain.
+- No pitch correction, formant shifting, dynamic de-esser, gate/expander, restoration or lookahead limiter.
+- No true-peak or integrated LUFS meter, dithering or mastering compliance mode.
+- Preset names are starting points, not claims of hardware emulation or validated professional vocal results.
+
+### Scale and portability
+- Current import/render limits are conservative for browser memory.
+- CAMX v1 accepts stored ZIP entries only; encrypted/compressed archives are not supported.
+- Large transfers are not yet resumable or background-scheduled.
+- Browser storage can be evicted; external CAMX backups remain necessary.
+
+### Cloud
+- Auth and manual cloud snapshot code is implemented but not live-tested.
+- Cloud sync is not automatic. Local autosave is the source of truth until the user explicitly saves to cloud.
+- Cloud manifest size is capped by the existing database constraint.
+- A conflict requires restoring the cloud copy as a separate project and manually reconciling; no merge UI exists.
+- Cross-account RLS and private Storage denial tests remain mandatory.
+
+## Product principle
+
+Never mark a capability complete because a control exists or a build compiles. A feature is complete only when its real operation, failure handling, data preservation and acceptance tests are verified.

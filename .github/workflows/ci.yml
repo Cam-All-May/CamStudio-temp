@@ -1,14 +1,4 @@
-# CAM Studio — CI / CD
-#
-# Every push and PR runs the full check suite (typecheck → lint → tests → build).
-# GitHub does NOT deploy. Cloudflare builds and deploys from the repo itself
-# (build: npm run build, deploy: npx wrangler deploy, using wrangler.jsonc), so
-# this workflow only tells you whether a change is safe before or after it ships.
-#
-# Supabase public build values, when configured, must be supplied as
-# VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in the build environment.
-
-name: CAM Studio CI/CD
+name: CAM Studio CI
 
 on:
   push:
@@ -18,143 +8,41 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write   # needed to commit generated package-lock.json
+  contents: read
+
+concurrency:
+  group: cam-studio-ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  # ─────────────────────────────────────────────────────────────────────────
-  # BOOTSTRAP: Generate package-lock.json if it does not exist in the repo.
-  # Runs on main push only. PRs must already have a lockfile (or they fail
-  # the install step intentionally — force the author to run npm install).
-  # ─────────────────────────────────────────────────────────────────────────
-  bootstrap-lockfile:
-    name: Bootstrap lockfile
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: true
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
-      # Remove any bun lockfile that slips in — it causes CF to detect Bun
-      # and break the native-binary install chain.
-      - name: Remove bun lockfiles
-        run: |
-          set -euo pipefail
-          removed=0
-          for f in bun.lock bun.lockb; do
-            if [ -f "$f" ]; then
-              git rm --cached "$f" 2>/dev/null || true
-              rm -f "$f"
-              removed=1
-            fi
-          done
-          if [ "$removed" = "1" ]; then
-            git config user.name  "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "chore: remove bun lockfile [skip ci]" || true
-            git push origin HEAD:main
-          fi
-
-      - name: Generate package-lock.json (first run only)
-        run: |
-          set -euo pipefail
-          if [ -f package-lock.json ]; then
-            echo "Lockfile present — nothing to do."
-            exit 0
-          fi
-          # --ignore-scripts prevents postinstall hooks running during generation.
-          # --package-lock-only does not write node_modules.
-          npm install --package-lock-only --ignore-scripts
-          test -f package-lock.json
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json
-          git commit -m "chore: generate package-lock.json [skip ci]"
-          git push origin HEAD:main
-          echo "Lockfile committed. The next push will run the full pipeline."
-
-  # ─────────────────────────────────────────────────────────────────────────
-  # CHECKS: typecheck → lint → unit tests → production build
-  # Runs on every push and PR. Depends on bootstrap finishing first (push
-  # only); PRs skip bootstrap and go straight to checks.
-  # ─────────────────────────────────────────────────────────────────────────
-  checks:
+  verify:
     name: Typecheck / Lint / Test / Build
-    needs: [bootstrap-lockfile]
-    # On PRs bootstrap-lockfile is skipped, so we can't use `needs` there.
-    # Use always() + a condition so the job runs on both PRs and main pushes
-    # as long as bootstrap didn't explicitly fail.
-    if: |
-      always() &&
-      (needs.bootstrap-lockfile.result == 'success' ||
-       needs.bootstrap-lockfile.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 20
-
     steps:
-      - uses: actions/checkout@v4
-        with:
-          # Pull the latest commit (bootstrap may have just pushed one)
-          ref: ${{ github.ref }}
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: npm
 
-      # Cache node_modules keyed on the lockfile hash.
-      # On a cache hit npm ci is skipped entirely — saves ~40 s per run.
-      - name: Restore node_modules cache
-        id: cache
-        uses: actions/cache@v4
-        with:
-          path: node_modules
-          key: node-modules-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-          restore-keys: node-modules-${{ runner.os }}-
-
-      - name: Install dependencies
-        if: steps.cache.outputs.cache-hit != 'true'
-        # npm ci requires package-lock.json. If the lock is missing on a PR
-        # the step fails here with a clear error.
+      - name: Install locked dependencies
         run: npm ci
 
-      # ── 1. Type check ────────────────────────────────────────────────────
-      - name: Typecheck (tsc)
+      - name: TypeScript
         run: npx tsc -p cam.typecheck.json
 
-      # ── 2. Lint ──────────────────────────────────────────────────────────
-      - name: Lint (eslint)
-        # typescript-eslint is already in devDependencies; no extra install needed.
+      - name: ESLint
         run: npx eslint src tests --config eslint.config.mjs
 
-      # ── 3. Unit tests ────────────────────────────────────────────────────
-      - name: Unit tests (node:test + vite loader)
+      - name: Unit tests
         run: node --test scripts/run-tests.mjs
 
-      # ── 4. Production build ──────────────────────────────────────────────
-      - name: Vite production build
-        # Inject placeholder env vars so Vite does not bail on missing VITE_*.
-        # Placeholder values are only for deterministic builds until real public
-        # Supabase client configuration is supplied to the build environment.
+      - name: Production build
         env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || 'https://placeholder.supabase.co' }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || 'placeholder-anon-key' }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || 'https://placeholder.supabase.co' }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || 'placeholder-anon-key' }}
         run: npx vite build
-
-      # Keep the built dist/ for the deploy job.
-      - name: Upload dist artifact
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-artifact@v4
-        with:
-          name: dist
-          path: dist/
-          retention-days: 1
-
-  # ─────────────────────────────────────────────────────────────────────────
-  # DEPLOY: Publish dist/ as Static Assets on the camstudio Worker
-  # ─────────────────────────────────────────────────────────────────────────
