@@ -76,9 +76,10 @@ describe('workspace playback ownership', () => {
     const clipA={id:'clip-a',trackId:a.id,assetId:'asset-a',name:'Lead',start:0,offset:0,duration:2,gain:0,fadeIn:0,fadeOut:0,locked:false};
     const clipB={id:'clip-b',trackId:b.id,assetId:'asset-b',name:'Beat',start:0,offset:0,duration:3,gain:0,fadeIn:0,fadeOut:0,locked:false};
     const source={...project,clips:[clipA,clipB],assetIds:['asset-a','asset-b']};
-    const scoped=scopePlaybackProject(source,{owner:'vocals',label:'Vocal preview',trackIds:[a.id],clipIds:[clipA.id]});
+    const scoped=scopePlaybackProject(source,{owner:'vocals',label:'Vocal preview',trackIds:[a.id],clipIds:[clipA.id],normalizeClipStart:true});
     assert.deepEqual(scoped.tracks.map(t=>t.id),[a.id]);
     assert.deepEqual(scoped.clips.map(c=>c.id),['clip-a']);
+    assert.equal(scoped.clips[0].start,0);
     assert.deepEqual(source.clips.map(c=>c.id),['clip-a','clip-b'],'source project must not be mutated');
   });
   it('rejects an empty or unrelated playback scope', () => {
