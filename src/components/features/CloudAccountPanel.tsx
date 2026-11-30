@@ -51,7 +51,7 @@ export default function CloudAccountPanel() {
       if (showSignup) {
         const username = `cam_${crypto.randomUUID().replace(/-/g, '').slice(0, 12)}`;
         const { data, error } = await supabase.auth.signUp({
-          email: email.trim(), password, options: { data: { username } },
+          email: email.trim(), password, options: { data: { username }, emailRedirectTo: window.location.origin },
         });
         if (error) throw error;
         if (!data.session) toast.success('Account created. Check your email to confirm, then sign in.');

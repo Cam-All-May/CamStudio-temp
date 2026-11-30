@@ -25,7 +25,7 @@ The shared Auth project should have a Site URL that belongs to one of the three 
 
 The Site URL is only the fallback when an auth request does not supply a redirect target. Each application must explicitly set its own redirect target during sign-up, recovery and OAuth/passwordless flows.
 
-Recommended production Redirect URLs (one entry each):
+Keep the three exact root origins already shown in the dashboard, and add these path patterns for nested auth callback routes:
 
 ```text
 https://lanes.uwon.workers.dev/**
@@ -33,7 +33,7 @@ https://notelab.uwon.workers.dev/**
 https://camstudio.uwon.workers.dev/**
 ```
 
-These are origin-scoped wildcards, not a wildcard for all `workers.dev` sites. They allow nested callback routes on the three approved applications while excluding CAM OS and unrelated Workers sites. Supabase supports `**` as a globstar matching nested path segments. For stricter deployment-specific control, replace each pattern with the exact callback paths used by that app after inspecting its implementation.
+Retain both the exact root entries and these origin-scoped wildcard entries; they are not a wildcard for all `workers.dev` sites. They allow nested callback routes on the three approved applications while excluding CAM OS and unrelated Workers sites. Supabase supports `**` as a globstar matching nested path segments. For stricter deployment-specific control, replace each pattern with the exact callback paths used by that app after inspecting its implementation.
 
 Do not add `https://camos.uwon.workers.dev/**` to this shared project unless the user deliberately changes the identity boundary and completes a separate security review.
 
@@ -53,7 +53,7 @@ This repository update documents the correct configuration; it does not change t
 ## Required app behavior
 
 Every shared-auth app must pass its own origin explicitly as the redirect target for:
-- Email sign-up confirmation (`emailRedirectTo`).
+- Email sign-up confirmation (`emailRedirectTo`). CAM Studio now uses `window.location.origin` for its email confirmation redirect.
 - Password recovery (`redirectTo`).
 - OAuth or magic-link flows (`redirectTo`).
 
