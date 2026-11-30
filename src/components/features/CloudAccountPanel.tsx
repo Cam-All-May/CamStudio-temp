@@ -81,11 +81,12 @@ export default function CloudAccountPanel() {
   };
 
   const restore = async (row: CloudProjectRow) => {
-    if (busy || s.recording || s.busy) return;
+    const user = session?.user;
+    if (!user || busy || s.recording || s.busy) return;
     if (!confirm(`Restore “${row.project_name}” as a separate local copy? Existing local work will not be overwritten.`)) return;
     setBusy(true);
     try {
-      const project = await restoreCloudProject(row, session.user.id);
+      const project = await restoreCloudProject(row, user.id);
       await s.open(project);
       toast.success('Verified cloud project restored as a separate local copy.');
     } catch (error) {
