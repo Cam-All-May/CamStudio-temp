@@ -1,96 +1,93 @@
-# Shared application identity and Supabase Auth domains
+# CAM ecosystem identity and domain boundaries
 
-Status: domain inventory confirmed from the user's Cloudflare/Supabase dashboard screenshot, 30 November 2026.
+Status: repository audit on 2026-11-30. Production origins confirmed by the owner.
 
-## Application topology
+## Production applications
 
-The shared Supabase project is `adglpnjjavgohrriieme` (`Lanes-NoteLab-CamOS-CamStudio`). Despite the project display name, the user's confirmed identity boundary is:
-
-| Application | Production origin | Identity boundary |
+| Application | Production origin | Current identity implementation |
 |---|---|---|
-| LANES | https://lanes.uwon.workers.dev | Separate Better Auth today; planned migration to shared Supabase Auth |
-| NoteLab | https://notelab.uwon.workers.dev | Shared Supabase Auth |
-| CAM Studio | https://camstudio.uwon.workers.dev | Shared Supabase Auth |
-| CAM OS | https://camos.uwon.workers.dev | Separate authentication / central operating system |
+| LANES | https://lanes.uwon.workers.dev | App-local Better Auth + brokered identity; migration to shared Supabase is pending |
+| NoteLab2 | https://notelab.uwon.workers.dev | Supabase Auth project `adglpnjjavgohrriieme` |
+| CAM Studio | https://camstudio.uwon.workers.dev | Supabase Auth project `adglpnjjavgohrriieme` |
+| CAM OS | https://camos.uwon.workers.dev | Separate app-local Better Auth / owner identity boundary |
 
-CAM OS is the user's central operating system and handles a different class of workflows and sensitive user information. It must NOT be added to this creative-app shared Auth allow-list or assumed to share its sessions. CAM OS's own authentication, session and secret-storage architecture must be reviewed independently. Never copy CAM OS session secrets, access tokens, or privileged credentials into these applications.
+CAM OS is the central private operating system. Its owner session, vault, authenticator codes and privileged workflows must remain isolated. Never add its origin to the creative-app Supabase Auth allow-list or copy its session credentials into another app.
 
-Cam Leinad's artist site/backend is also a separate application/backend and is not part of this three-site shared Auth configuration.
+Cam Leinad's artist site/backend is separate and is not part of this shared Supabase Auth group.
 
-## Shared Auth URL Configuration
+## Current Supabase Auth URL configuration
 
-The shared Auth project currently serves NoteLab2 and CAM Studio. LANES still uses Better Auth and is not yet a member of this Supabase identity boundary. The Site URL should be a current shared-auth app, not CAM OS or LANES. Recommended fallback Site URL:
+The shared Supabase Auth project currently serves **NoteLab2 and CAM Studio only**. LANES is not yet using this Supabase Auth project: its source currently runs Better Auth at same-origin `/api/auth/*`, backed by its own configured database and federated through the Grok identity broker.
+
+Recommended Site URL fallback:
 
 `https://camstudio.uwon.workers.dev`
 
-The Site URL is only the fallback when an auth request does not supply a redirect target. Each application must explicitly set its own redirect target during sign-up, recovery and OAuth/passwordless flows.
-
-Keep the NoteLab2 and CAM Studio exact root origins already shown in the dashboard, and add these path patterns for nested auth callback routes. Remove LANES from this Supabase allow-list until its authentication migration is complete:
+Allowed production Redirect URL patterns for the current Supabase Auth members:
 
 ```text
 https://notelab.uwon.workers.dev/**
 https://camstudio.uwon.workers.dev/**
 ```
 
-Retain both the exact root entries and these origin-scoped wildcard entries; they are not a wildcard for all `workers.dev` sites. They allow nested callback routes on the two currently approved applications while excluding LANES (until migration), CAM OS and unrelated Workers sites. Supabase supports `**` as a globstar matching nested path segments. For stricter deployment-specific control, replace each pattern with the exact callback paths used by that app after inspecting its implementation.
+Retain exact root origins as needed. Remove LANES from this Supabase allow-list until its migration is implemented. Do not add:
 
-Do not add `https://camos.uwon.workers.dev/**` to this shared project unless the user deliberately changes the identity boundary and completes a separate security review.
+```text
+https://camos.uwon.workers.dev/**
+```
 
-Local development: add only the exact localhost origin and port each app actually uses, with a path wildcard if needed. CAM Studio's Vite default is commonly `http://localhost:5173/**`, but verify the local dev port before adding it. Do not add broad localhost or provider-wide wildcards.
+The Site URL is only the fallback when an auth request does not supply a redirect target. Each application using this Supabase project must pass its own origin explicitly for email confirmation, password recovery and OAuth/magic-link flows.
+
+The user's dashboard screenshot showed CAM OS as Site URL and three exact redirect origins (LANES, NoteLab, CAM Studio). The Site URL should be changed from CAM OS to CAM Studio. The LANES redirect should be removed until the app's authentication migration is complete. The NoteLab and CAM Studio redirects should remain.
+
+## Current code behavior and migration blockers
+
+### CAM Studio
+- Reads `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+- Sign-up email confirmation now targets `window.location.origin`.
+- Current production Supabase project URL is `https://adglpnjjavgohrriieme.supabase.co`.
+
+### NoteLab2
+- Uses the same Supabase project.
+- Sign-up confirmation now targets `window.location.origin`.
+- Current sign-in UI maps usernames to synthetic addresses (`<username>@notelab.com`). This is not a deliverable email address and is not yet a compatible common credential contract with CAM Studio's email/password flow. Do not claim a fully unified account experience until this is redesigned and tested.
+
+### LANES
+- Current source uses Better Auth, not the shared Supabase Auth client.
+- It has an app-local Better Auth server/session and brokered OAuth identity.
+- Adding the LANES domain to Supabase Redirect URLs does not migrate its identity or session.
+- Migration requires a deliberate plan for sign-in providers, user ID mapping, server-side session verification, database ownership, RLS and existing user data. Do not replace its auth runtime with a shallow URL/config change.
+
+### CAM OS
+- Separate central operating system and separate identity/session boundary.
+- Do not share its privileged sessions or include its origin in the creative-app redirect allow-list.
+
+## Data and secret boundaries
+
+- Shared Supabase Auth does not grant cross-app access to tables, Storage objects or APIs.
+- Keep app-specific data access protected by RLS and least-privilege server APIs.
+- Keep private Storage buckets private.
+- Never put service-role keys, database passwords or privileged credentials in Vite `VITE_*` variables.
+- Cross-app file transfer must use explicit scoped APIs or signed URLs, not copied browser tokens.
 
 ## Dashboard procedure
 
-1. Open Supabase project `adglpnjjavgohrriieme` → Authentication → URL Configuration.
-2. Change Site URL from `https://camos.uwon.workers.dev` to `https://camstudio.uwon.workers.dev`.
-3. Keep/add the two current production Redirect URL entries above.
-4. Remove the CAM OS origin if it appears in this shared project's redirect allow-list.
-5. Save changes.
-6. Test sign-up confirmation, password recovery and sign-in independently from NoteLab2 and CAM Studio. LANES requires a separate auth migration first.
+1. Open project `adglpnjjavgohrriieme` → Authentication → URL Configuration.
+2. Set Site URL to `https://camstudio.uwon.workers.dev` (fallback only).
+3. Keep/add `https://notelab.uwon.workers.dev/**` and `https://camstudio.uwon.workers.dev/**`.
+4. Remove `https://lanes.uwon.workers.dev` until LANES migration is complete.
+5. Keep CAM OS out of this allow-list.
+6. Test signup confirmation, recovery and sign-in separately on NoteLab2 and CAM Studio.
 
-This repository update documents the correct configuration; it does not change the Supabase dashboard. The connected Supabase tools available for this task can inspect database resources but do not expose an Auth URL Configuration write action.
+The repository changes document the configuration but do not mutate Supabase Auth URL settings. The available connected Supabase actions are read-only for this Auth URL Configuration. Live confirmation and cross-app login tests remain outstanding.
 
-## Required app behavior
+## Status summary
 
-Every app using this Supabase Auth project must pass its own origin explicitly as the redirect target for:
-- Email sign-up confirmation (`emailRedirectTo`). CAM Studio now uses `window.location.origin` for its email confirmation redirect. NoteLab2 has also been updated to do this.
-- Password recovery (`redirectTo`).
-- OAuth or magic-link flows (`redirectTo`).
-
-Email templates that construct confirmation links must use Supabase's `{{ .RedirectTo }}` when a redirect target is supplied, rather than always hardcoding `{{ .SiteURL }}`.
-
-The shared Supabase project's Site URL is a fallback, not a way to identify which application initiated authentication.
-
-## Identity and data isolation
-
-Sharing the Auth project means one Supabase Auth user identity can be recognized by NoteLab2 and CAM Studio. It does NOT mean the applications should share unrestricted access to each other's data.
-
-- Keep application data in app-specific tables and schemas.
-- Enforce ownership and app-specific authorization with RLS.
-- Keep Storage buckets private unless public distribution is intentional.
-- Never trust client-supplied user IDs for ownership checks; use `auth.uid()`.
-- Do not place service-role keys, database passwords or privileged secrets in Vite `VITE_*` variables.
-- A shared Auth user is not an authorization grant to every application or every file.
-
-## Verified CAM Studio runtime variables
-
-CAM Studio currently reads only:
-- `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_ANON_KEY`
-
-Both are public browser configuration values. Use the shared project's URL and publishable key. The legacy variable name `VITE_SUPABASE_ANON_KEY` is retained by the current code even when its value is a modern `sb_publishable_...` key.
-
-No separate `VITE_LANES_*`, `VITE_NOTELAB_*`, or `VITE_CAMOS_*` variable is currently consumed by CAM Studio. Adding unused variables does not implement cross-app file transfer or API integration.
-
-## Verification status
-
-- Domain names above: confirmed by the user's screenshot.
-- Shared-vs-separate identity boundary: confirmed by the user.
-- Database schema and CAM Studio Storage policies: inspected read-only.
-- Supabase Auth Site URL / Redirect URL dashboard changes: NOT performed by this repository update.
-- Live cross-app sign-in and redirect tests: NOT RUN.
-- Cross-app data sharing: not implied by shared authentication; requires explicit APIs/storage contracts and authorization checks.
-
-
-## Corrected implementation reality
-
-The original three-app shared-auth recommendation was premature. Repository inspection on 2026-11-30 established that LANES uses its own Better Auth server and brokered identity, while NoteLab2 and CAM Studio use Supabase Auth project `adglpnjjavgohrriieme`. Until LANES is migrated and its data/session ownership is reviewed, do not include its origin in this Supabase project's Redirect URLs or claim it has the same Supabase login. The current active shared-auth pair is NoteLab2 + CAM Studio. CAM OS remains separate.
+- Production URLs: owner-confirmed.
+- Supabase project and current NoteLab2/CAM Studio usage: inspected.
+- LANES Better Auth architecture: inspected from active repository.
+- CAM OS separate identity boundary: owner-confirmed and documented.
+- Supabase dashboard writes: pending user action.
+- LANES migration to Supabase Auth: not implemented.
+- NoteLab username/email identity unification: not implemented.
+- Live cross-app sign-in verification: not run.
