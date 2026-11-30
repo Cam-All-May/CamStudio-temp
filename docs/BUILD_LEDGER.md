@@ -89,3 +89,15 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - Automated browser/audio-device regression and human listening checks remain NOT RUN until executed on a real browser/device.
 
 - GitHub Actions verification for commit `5c860e5de7fea5d67fdf5c3794396409e617c729` passed: TypeScript, ESLint, unit tests and production Vite build (run `46368358727`). Cloudflare deployment for this commit was not independently observable from the connected deployment tools and is not marked verified.
+
+
+### Workspace-owned playback architecture — 30 November 2026
+
+- Replaced the footer's universal Play/Record triggers with a source-status footer and an emergency Stop action. Tempo, signature, loop and metronome remain session settings.
+- Added an explicit playback intent contract: workspace owner, human-readable source label, optional track scope and optional clip scope.
+- The shared AudioEngine now creates a filtered, immutable playback project for each request and rejects empty/unrelated scopes. Owner-scoped pause, stop and seek prevent one workspace's controls from silently controlling another workspace's playback.
+- Studio and Edit have their own arrangement transport; Mixer has its own session transport; Record's reference transport now requests only the reference tracks; Vocals previews the selected clip through its track chain; FX auditions the selected clip through the selected preset chain.
+- Library and Record take previews now use the same AudioEngine instead of independent native HTML audio controls. This makes preview playback visible to the shared source status and emergency Stop.
+- Global Space/Enter no longer starts or stops arbitrary audio. R is scoped to Record; split/delete/home/end shortcuts are scoped to Studio/Edit.
+- Added domain tests for clip/track playback isolation and rejection of empty scopes. Browser-level audio ownership, concurrent request cancellation, route changes, audio-device behavior and audible verification remain NOT RUN until executed.
+- Export-result preview has not yet been implemented; no separate HTML audio preview was added to the export dialog.

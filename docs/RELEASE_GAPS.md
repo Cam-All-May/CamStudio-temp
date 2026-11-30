@@ -76,3 +76,17 @@ Never mark a capability complete because a control exists or a build compiles. A
 - [x] Add explicit Save session and return-to-Studio actions in Edit.
 - [ ] Verify keyboard shortcuts, screen-reader announcements, route changes during playback and rapid project switching in a real browser.
 - [ ] Verify audio output, pause/resume position, active clip display and recording-room overdub on target devices.
+
+
+### Workspace transport ownership — implementation in progress
+
+- [x] Remove universal footer Play and Record triggers; retain a source-labelled status line and emergency Stop.
+- [x] Add a typed workspace playback request with owner, source label, track scope and clip scope.
+- [x] Enforce track/clip filtering before audio buffers are loaded or graph nodes are created.
+- [x] Add local transport controls to Studio, Edit, Mixer, Record, Vocals and FX.
+- [x] Route Library and recorded-take previews through the shared engine.
+- [x] Scope destructive playback shortcuts to their relevant workspace.
+- [ ] Add a browser integration test proving that rapid cross-workspace Play requests cancel the previous source and cannot leave stale nodes connected.
+- [ ] Verify pause/resume, stop, seek, active source labelling and no-audio-leak behavior in Chromium and Firefox.
+- [ ] Verify on the user's target Windows/Android browsers and audio devices.
+- [ ] Add a rendered-export preview through the same source arbiter.

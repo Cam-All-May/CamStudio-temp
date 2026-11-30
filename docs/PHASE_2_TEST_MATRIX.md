@@ -86,3 +86,17 @@ A source change, workflow file or successful compile is not equivalent to a pass
 | UX-ED-03 | Edit workspace exposes save and return-to-Studio actions | PASS — GitHub Actions run 46368358727 | NOT RUN |
 
 Cloudflare deployment confirmation for this commit: NOT VERIFIED. Browser playback, recording-device and screen-reader tests: NOT RUN.
+
+
+## Workspace playback ownership regression — 30 November 2026
+
+| ID | Procedure | Expected result | Automated status | Manual status |
+|---|---|---|---|---|
+| UX-TR-04 | Request a single-track/single-clip preview while the project contains unrelated tracks | Only the requested track and clip enter the playback graph; source project is not mutated | Domain test added; CI pending | NOT RUN |
+| UX-TR-05 | Press Studio, Edit and Mixer Play controls | Each starts its declared arrangement source and owns its pause/stop actions | CI pending | NOT RUN |
+| UX-TR-06 | Play reference in Record with muted/solo reference tracks | Only declared reference tracks are scheduled; Record controls cannot stop another owner | CI pending | NOT RUN |
+| UX-TR-07 | Preview selected take in Vocals and selected preset in FX | Only selected clip/track is heard through the intended chain | CI pending | NOT RUN |
+| UX-TR-08 | Preview a Library source or recorded take | Preview uses the shared engine; footer reports its source and emergency Stop stops it | CI pending | NOT RUN |
+| UX-TR-09 | Trigger Space/Enter/R/S/Delete from unrelated workspaces | No arbitrary project playback, stop, recording or editing occurs | CI pending | NOT RUN |
+| UX-TR-10 | Rapidly start playback in two workspaces | Previous request is cancelled, graph nodes are disposed, only the latest owner is audible | Browser test not implemented | NOT RUN |
+| UX-TR-11 | Switch route during playback and then use another workspace's Stop | The new workspace cannot stop or pause the previous owner's playback | Browser test not implemented | NOT RUN |
