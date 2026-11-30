@@ -101,3 +101,5 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - Global Space/Enter no longer starts or stops arbitrary audio. R is scoped to Record; split/delete/home/end shortcuts are scoped to Studio/Edit.
 - Added domain tests for clip/track playback isolation and rejection of empty scopes. Browser-level audio ownership, concurrent request cancellation, route changes, audio-device behavior and audible verification remain NOT RUN until executed.
 - Export-result preview has not yet been implemented; no separate HTML audio preview was added to the export dialog.
+
+- Verification update for commit `b3a578dc80d7eed2b3606c3bb721c51034fcfc7c`: GitHub Actions run [46371470761](https://github.com/Classic4440/CAMStudio/actions/runs/46371470761) passed TypeScript, ESLint, unit tests and production build. This proves static/domain checks and bundle compilation, not browser playback or audible source isolation. Cloudflare deployment for this commit is NOT VERIFIED.

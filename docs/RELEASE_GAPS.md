@@ -90,3 +90,5 @@ Never mark a capability complete because a control exists or a build compiles. A
 - [ ] Verify pause/resume, stop, seek, active source labelling and no-audio-leak behavior in Chromium and Firefox.
 - [ ] Verify on the user's target Windows/Android browsers and audio devices.
 - [ ] Add a rendered-export preview through the same source arbiter.
+
+- Playback-scope domain tests and production build passed on commit `b3a578d` (GitHub Actions run `46371470761`). Browser-level audio isolation and device tests remain open; latest Cloudflare deployment is not verified.

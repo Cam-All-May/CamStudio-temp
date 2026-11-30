@@ -50,3 +50,7 @@ A playback request contains:
 ## Verification policy
 
 A passing TypeScript build or domain test does not prove audible output or absence of audio leaks. Manual listening, browser integration and device tests must be recorded separately. Do not mark them PASS without evidence.
+
+## Latest automated evidence
+
+Commit `b3a578dc80d7eed2b3606c3bb721c51034fcfc7c` passed GitHub Actions run [46371470761](https://github.com/Classic4440/CAMStudio/actions/runs/46371470761): TypeScript, ESLint, domain tests and production build. This includes tests that prove track/clip scoping, source-project immutability and normalized preview clip starts. It does not prove actual browser audio output, no-overlap behavior, device latency or route-switch behavior. Those remain manual/browser-integration acceptance tests. Cloudflare deployment for this commit is NOT VERIFIED.
