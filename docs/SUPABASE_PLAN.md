@@ -39,6 +39,12 @@ Never add a service-role key, secret API key, database password or personal acce
 
 When either variable is absent, CAM Studio stays in local-first mode and does not initialize Auth or cloud features.
 
+## Shared ecosystem identity boundary
+
+The confirmed shared-auth applications are LANES (`https://lanes.uwon.workers.dev`), NoteLab (`https://notelab.uwon.workers.dev`) and CAM Studio (`https://camstudio.uwon.workers.dev`). CAM OS (`https://camos.uwon.workers.dev`) is the central operating system but has a separate identity boundary and is intentionally excluded from this project's Auth redirect allow-list. Cam Leinad's artist site/backend is also separate. See [SHARED_ECOSYSTEM_AUTH.md](SHARED_ECOSYSTEM_AUTH.md) for the domain inventory, recommended Site URL, exact redirect patterns, dashboard procedure and isolation rules.
+
+Recommended shared-project Auth Site URL is `https://lanes.uwon.workers.dev` as a fallback. Allow only `https://lanes.uwon.workers.dev/**`, `https://notelab.uwon.workers.dev/**` and `https://camstudio.uwon.workers.dev/**` in Redirect URLs. Do not add CAM OS. Each app must pass its own redirect target explicitly; the current CAM Studio sign-up/recovery flows still require live redirect validation and possible implementation follow-up.
+
 ## Auth behavior
 
 - Email/password sign-up and sign-in are available in Settings.

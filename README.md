@@ -23,6 +23,7 @@ Use the platform-generated package/lockfile; no protected package source was edi
 - [Architecture, workflow, tokens, audio graph, schema, full preset catalogue, export/backup/deployment guides](docs/ARCHITECTURE.md)
 - [Build ledger, acceptance evidence, unrun tests and known limitations](docs/BUILD_LEDGER.md)
 - [Supabase configuration, existing schema contract, Auth/cloud sync and security notes](docs/SUPABASE_PLAN.md)
+- [Shared ecosystem domains, identity boundaries and Supabase Auth redirect configuration](docs/SHARED_ECOSYSTEM_AUTH.md)
 - [Known gaps and verification gate](docs/RELEASE_GAPS.md)
 
 No external samples, artist presets, mandatory models, automatic audio uploads, paid AI dependency or fabricated cloud state. Unimplemented processors and routing are marked unavailable rather than exposed as fake controls.

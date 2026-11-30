@@ -103,3 +103,12 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - Export-result preview has not yet been implemented; no separate HTML audio preview was added to the export dialog.
 
 - Verification update for commit `b3a578dc80d7eed2b3606c3bb721c51034fcfc7c`: GitHub Actions run [46371470761](https://github.com/Classic4440/CAMStudio/actions/runs/46371470761) passed TypeScript, ESLint, unit tests and production build. This proves static/domain checks and bundle compilation, not browser playback or audible source isolation. Cloudflare deployment for this commit is NOT VERIFIED.
+
+
+### Shared ecosystem Auth domain correction — 30 November 2026
+
+- Recorded the user's confirmed production origins: LANES `https://lanes.uwon.workers.dev`, NoteLab `https://notelab.uwon.workers.dev`, CAM Studio `https://camstudio.uwon.workers.dev`, and CAM OS `https://camos.uwon.workers.dev`.
+- Corrected the identity topology: LANES, NoteLab and CAM Studio share the Supabase Auth project `adglpnjjavgohrriieme`; CAM OS is the central operating system but uses a separate identity boundary and must not be included in the shared Auth allow-list. Cam Leinad's artist backend is separate too.
+- Added `docs/SHARED_ECOSYSTEM_AUTH.md` with recommended Site URL (`https://lanes.uwon.workers.dev` as fallback), three origin-scoped production redirect patterns, local-development caution, dashboard steps and data-isolation rules.
+- The screenshot showed CAM OS as Site URL and the three shared apps as bare Redirect URLs. The repository cannot mutate the Supabase Auth URL Configuration through the available connected Supabase actions; dashboard changes remain pending user action. No Auth settings or database policies were changed.
+- Shared login does not imply cross-app data access. RLS, private Storage and explicit integration APIs remain required. Live redirect and cross-app login tests are NOT RUN.
