@@ -6,6 +6,7 @@ import { chainSchema, presetSchema, projectSchema } from '@/lib/validations';
 import { dbToGain, safeName } from '@/lib/utils';
 import { encodeWav } from '@/lib/audio/wav';
 import { scopePlaybackProject } from '@/lib/audio/engine';
+import { isSupabaseConfigUsable } from '@/lib/supabase-config';
 
 describe('CAM project and preset contracts', () => {
   it('validates all factory presets and distinct chains', () => {
@@ -85,5 +86,22 @@ describe('workspace playback ownership', () => {
   it('rejects an empty or unrelated playback scope', () => {
     const project=makeProject('Empty playback fixture');
     assert.throws(()=>scopePlaybackProject(project,{owner:'fx',label:'FX audition',trackIds:['missing']}),/No audio clips/);
+  });
+});
+
+describe('Supabase build configuration', () => {
+  it('rejects CI placeholder values instead of enabling a fake cloud client', () => {
+    assert.equal(isSupabaseConfigUsable('https://placeholder.supabase.co', 'placeholder-anon-key'), false);
+    assert.equal(isSupabaseConfigUsable('https://your-project-ref.supabase.co', 'your-anon-key'), false);
+  });
+
+  it('accepts a valid HTTPS project URL and a configured public key', () => {
+    assert.equal(isSupabaseConfigUsable('https://example-project.supabase.co', 'sb_publishable_example_key'), true);
+  });
+
+  it('accepts local Supabase development URLs but rejects malformed or insecure remote URLs', () => {
+    assert.equal(isSupabaseConfigUsable('http://127.0.0.1:54321', 'local-anon-key'), true);
+    assert.equal(isSupabaseConfigUsable('http://example-project.supabase.co', 'public-key'), false);
+    assert.equal(isSupabaseConfigUsable('not-a-url', 'public-key'), false);
   });
 });
