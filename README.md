@@ -2,7 +2,7 @@
 
 A local-first React/Vite browser studio for real source import, dry compressed microphone capture, non-destructive multitrack editing, native vocal effects, 52 authored starting chains, stereo PCM WAV rendering and portable CAMX backup/restore.
 
-**Initial release 0.1, not full master-spec completion.** Supabase client integration is implemented as optional manual cloud snapshots against the existing CAM Studio tables and private media bucket. GitHub Actions run [46359588971](https://github.com/Classic4440/CAMStudio/actions/runs/46359588971) passed typecheck, lint, unit tests and production build on commit `894aca7`. Cloudflare deployment, live Auth, RLS, private upload/download and conflict tests remain unverified. Local mode remains the default when build-time Supabase variables are absent.
+**Initial release 0.1, not full master-spec completion.** Supabase client integration is implemented as optional manual cloud snapshots against the existing CAM Studio tables and private media bucket. GitHub Actions run [46481234502](https://github.com/Classic4440/CamStudio/actions/runs/46481234502) passed typecheck, lint, unit tests and production build on commit `de00bfd`. Cloudflare deployment, live Auth, RLS, private upload/download and conflict tests remain unverified. Local mode remains the default when build-time Supabase variables are absent.
 
 ## Start
 
@@ -16,7 +16,7 @@ Open Studio → import a short supported audio source → Play. Record → arm o
 - `npx vite build`
 - Settings → Run local self-tests; then run the manual microphone/speaker/WAV/CAMX checklist.
 
-Use the platform-generated package/lockfile; no protected package source was edited. The test suite requires no Vitest dependency: Node's built-in runner uses Vite to load the TypeScript source and `@/` aliases. CI file is provided, not executed. HTTPS and microphone permission are required. Browser storage may be evicted; external backups remain necessary.
+Use the platform-generated package/lockfile; no protected package source was edited. The test suite requires no Vitest dependency: Node's built-in runner uses Vite to load the TypeScript source and `@/` aliases. CI runs typecheck, lint, unit tests and the production build on pushes and pull requests. The latest recorded run is linked above. HTTPS and microphone permission are required. Browser storage may be evicted; external backups remain necessary.
 
 ## Handover
 
