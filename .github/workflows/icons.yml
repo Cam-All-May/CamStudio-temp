@@ -1,0 +1,52 @@
+name: Render icons
+
+# Turns the SVG icon sources into the PNG and ICO files that the install manifest, iOS and older
+# browsers need. It runs only when a source SVG or the render script changes, so the commit it
+# makes cannot trigger it again. The commit is not marked [skip ci] on purpose: Cloudflare must
+# rebuild so the new icons are included in the deployed app.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - public/favicon.svg
+      - public/icon-maskable.svg
+      - scripts/render-icons.sh
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-icons
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Render PNG and ICO icons
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install renderers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin imagemagick
+
+      - name: Render icons
+        run: bash scripts/render-icons.sh
+
+      - name: Commit changed icons
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/pwa-192x192.png public/pwa-512x512.png public/pwa-maskable-512x512.png public/apple-touch-icon.png public/favicon.ico
+          if git diff --cached --quiet; then
+            echo "Icons are already current."
+            exit 0
+          fi
+          git commit -m "chore(icons): render PNG and ICO icons from SVG sources"
+          git pull --rebase origin main
+          git push origin HEAD:main

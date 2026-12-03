@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CAM Studio">
+  <rect width="64" height="64" fill="#101216"/>
+  <g transform="translate(9 9) scale(.72)">
+    <g fill="#F4F1E8">
+      <rect x="9" y="23" width="7" height="18" rx="3.5"/>
+      <rect x="19.5" y="14" width="7" height="36" rx="3.5"/>
+    </g>
+    <g fill="#8D929B">
+      <rect x="37.5" y="19" width="7" height="26" rx="3.5"/>
+      <rect x="48" y="26" width="7" height="12" rx="3.5"/>
+    </g>
+    <path d="M26.5 7h11L32 15z" fill="#D4AF37"/>
+    <rect x="30" y="13" width="4" height="44" rx="2" fill="#D4AF37"/>
+  </g>
+</svg>
