@@ -14,9 +14,13 @@ const server = await createServer({
   logLevel: 'error',
 });
 
-await server.ssrLoadModule('/tests/domain.test.ts')
-  .catch(error => {
-    console.error('Unable to load CAM Studio acceptance tests:', error);
-    process.exitCode = 1;
-  })
-  .finally(() => server.close());
+try {
+  for (const file of ['/tests/domain.test.ts', '/tests/offline.test.ts']) {
+    await server.ssrLoadModule(file);
+  }
+} catch (error) {
+  console.error('Unable to load CAM Studio acceptance tests:', error);
+  process.exitCode = 1;
+} finally {
+  await server.close();
+}

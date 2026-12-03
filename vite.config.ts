@@ -2,13 +2,14 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { camOffline } from './build/offlinePlugin';
 
 // package.json has "type": "module" so __dirname is undefined at config
 // runtime. Derive the project root explicitly from import.meta.url instead.
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), camOffline()],
   resolve: {
     alias: { '@': path.resolve(projectRoot, 'src') },
   },

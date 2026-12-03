@@ -46,3 +46,10 @@ jobs:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || 'https://placeholder.supabase.co' }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || 'placeholder-anon-key' }}
         run: npx vite build
+
+      - name: Verify offline worker
+        run: |
+          test -s dist/sw.js
+          grep -q 'cam-studio-precache-' dist/sw.js
+          grep -q '"/assets/' dist/sw.js
+          test -s dist/manifest.webmanifest

@@ -1,0 +1,14 @@
+{
+  "name": "CAM Studio",
+  "short_name": "CAM Studio",
+  "description": "Local-first recording, editing and vocal production. Works offline.",
+  "id": "/",
+  "start_url": "/studio",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#101216",
+  "background_color": "#101216",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

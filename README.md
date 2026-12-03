@@ -8,12 +8,14 @@ A local-first React/Vite browser studio for real source import, dry compressed m
 
 Open Studio → import a short supported audio source → Play. Record → arm one track → Record → Stop & keep dry take. Vocals → select track → enable Audio for native EQ response → edit or load a preset. Save writes metadata locally. Settings provides optional email authentication and manual cloud snapshots when configured. Bridge exports a verified-source CAMX archive; save it outside browser storage and test restore.
 
+**Offline:** after one online visit every page works without a connection. New versions wait for you to press Reload, so an update never interrupts a recording. Implemented and unit-tested; real-browser verification is NOT RUN. See [docs/OFFLINE.md](docs/OFFLINE.md).
+
 ## Checks in an exported workspace
 
 - `npx tsc -p cam.typecheck.json`
 - `npx eslint src tests --config eslint.config.mjs`
 - `node --test scripts/run-tests.mjs` (Node 22; built-in test runner with the existing Vite TypeScript loader)
-- `npx vite build`
+- `npx vite build` (also writes `dist/sw.js`, the offline worker)
 - Settings → Run local self-tests; then run the manual microphone/speaker/WAV/CAMX checklist.
 
 Use the platform-generated package/lockfile; no protected package source was edited. The test suite requires no Vitest dependency: Node's built-in runner uses Vite to load the TypeScript source and `@/` aliases. CI file is provided, not executed. HTTPS and microphone permission are required. Browser storage may be evicted; external backups remain necessary.
@@ -22,6 +24,7 @@ Use the platform-generated package/lockfile; no protected package source was edi
 
 - [Architecture, workflow, tokens, audio graph, schema, full preset catalogue, export/backup/deployment guides](docs/ARCHITECTURE.md)
 - [Build ledger, acceptance evidence, unrun tests and known limitations](docs/BUILD_LEDGER.md)
+- [Offline mode: what is cached, how updates work, how to verify](docs/OFFLINE.md)
 - [Supabase configuration, existing schema contract, Auth/cloud sync and security notes](docs/SUPABASE_PLAN.md)
 - [Shared ecosystem domains, identity boundaries and Supabase Auth redirect configuration](docs/SHARED_ECOSYSTEM_AUTH.md)
 - [Known gaps and verification gate](docs/RELEASE_GAPS.md)
