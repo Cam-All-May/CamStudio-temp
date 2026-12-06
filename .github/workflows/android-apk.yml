@@ -39,7 +39,6 @@ jobs:
     timeout-minutes: 45
     env:
       CAM_VERSION_CODE: ${{ github.run_number }}
-      CAM_VERSION_NAME: 0.1.${{ github.run_number }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -56,14 +55,24 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      # The GitHub runner image already ships the Android SDK (ANDROID_HOME). Accept its licences and
+      # make sure the platform this project compiles against is present; Gradle fetches the rest.
+      - name: Prepare Android SDK
+        run: |
+          set -euo pipefail
+          SDKMANAGER="$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-36" > /dev/null
+          echo "Android SDK ready: $ANDROID_HOME"
 
       - name: Set up Gradle cache
         uses: gradle/actions/setup-gradle@v4
 
       - name: Install locked dependencies
         run: npm ci
+
+      - name: Read the app version
+        run: echo "CAM_VERSION_NAME=$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
 
       - name: Production web build
         env:
