@@ -101,5 +101,6 @@ Never mark a capability complete because a control exists or a build compiles. A
 - [ ] Listen/look test with a real voice on a real microphone. The fake device is a beep, so level scaling and the "quiet" and "hot" thresholds are untuned.
 - [ ] Wave on low-end phones: it throttles to about 10 fps in Low-power mode and with reduced motion; frame cost on the target devices is unmeasured.
 - [x] Capacitor 8 Android project, microphone permission, auto-backup off, CAM icons and splash, fixed debug signing key, `.github/workflows/android-apk.yml`. See [ANDROID.md](ANDROID.md).
-- [ ] First green run of the Android APK workflow, install on a phone, microphone prompt and a real take in the app, and an update-over-install test.
+- [x] First green run of the Android APK workflow (commit a12f146).
+- [ ] Install on a phone, microphone prompt and a real take in the app, and an update-over-install test.
 - [ ] Decide whether recording must continue with the screen off (needs a foreground service); today a hidden app stops and commits the take.

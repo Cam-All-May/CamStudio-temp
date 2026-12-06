@@ -45,8 +45,8 @@ The workflow reads `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from GitHub 
 | Check | Status |
 |---|---|
 | Web build, typecheck, lint, unit tests | Run locally and in CI |
-| `cap add android`, asset sync, manifest and Gradle edits | Run; Gradle syntax is **not** compiled until the first workflow run |
-| APK assembles | **NOT RUN** (needs the workflow) |
+| `cap add android`, asset sync, manifest and Gradle edits | Run and compiled in CI |
+| APK assembles | PASS: workflow run on commit a12f146 (version 0.1.0-beta.1, versionCode 2). Gradle built it; aapt2 shows package `com.camleinad.camstudio`, `RECORD_AUDIO`, bundled web app. Downloaded copy matches its SHA-256 and carries the committed debug certificate. |
 | Installs and opens on a phone | **NOT RUN** |
 | Microphone permission prompt and a real take on Android | **NOT RUN** |
 | Update-over-install keeps data | **NOT RUN** (designed for by the fixed key and rising version code) |
