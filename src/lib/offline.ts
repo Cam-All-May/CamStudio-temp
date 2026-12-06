@@ -67,8 +67,23 @@ async function register(): Promise<void> {
   }
 }
 
+/**
+ * True inside the Capacitor Android shell, where every asset is already bundled in the
+ * installed app. The service worker must stay off there: a worker cache that survives an
+ * APK update would keep serving the previous version's files.
+ */
+export function isNativeShell(): boolean {
+  const cap = (globalThis as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor;
+  try {
+    return Boolean(cap?.isNativePlatform?.());
+  } catch {
+    return false;
+  }
+}
+
 export function registerOffline(): void {
   if (!import.meta.env.PROD) return;
+  if (isNativeShell()) return;
   if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
   window.addEventListener('load', () => { void register(); });
 }

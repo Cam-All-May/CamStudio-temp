@@ -6,7 +6,7 @@ A local-first React/Vite browser studio for real source import, dry compressed m
 
 ## Start
 
-Open Studio → import a short supported audio source → Play. Record → arm one track → Record → Stop & keep dry take. Vocals → select track → enable Audio for native EQ response → edit or load a preset. Save writes metadata locally. Settings provides optional email authentication and manual cloud snapshots when configured. Bridge exports a verified-source CAMX archive; save it outside browser storage and test restore.
+Open Studio → import a short supported audio source → Play. Record → arm one track → Record (a live wave moves behind the panel; tap its "Wave" tag to switch style) → Stop & keep dry take. Vocals → select track → enable Audio for native EQ response → edit or load a preset. Save writes metadata locally. Settings provides optional email authentication and manual cloud snapshots when configured. Bridge exports a verified-source CAMX archive; save it outside browser storage and test restore.
 
 **Offline:** after one online visit every page works without a connection. New versions wait for you to press Reload, so an update never interrupts a recording. Implemented and unit-tested; real-browser verification is NOT RUN. See [docs/OFFLINE.md](docs/OFFLINE.md).
 
@@ -25,6 +25,7 @@ Use the platform-generated package/lockfile; no protected package source was edi
 - [Architecture, workflow, tokens, audio graph, schema, full preset catalogue, export/backup/deployment guides](docs/ARCHITECTURE.md)
 - [Build ledger, acceptance evidence, unrun tests and known limitations](docs/BUILD_LEDGER.md)
 - [Offline mode: what is cached, how updates work, how to verify](docs/OFFLINE.md)
+- [Android app (APK): how to get and install it, what is bundled, known limits](docs/ANDROID.md)
 - [Icons: the mark, its sources and how the PNG/ICO files are rendered](docs/ICONS.md)
 - [Supabase configuration, existing schema contract, Auth/cloud sync and security notes](docs/SUPABASE_PLAN.md)
 - [Shared ecosystem domains, identity boundaries and Supabase Auth redirect configuration](docs/SHARED_ECOSYSTEM_AUTH.md)

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CAM Studio</string>
+    <string name="title_activity_main">CAM Studio</string>
+    <string name="package_name">com.camleinad.camstudio</string>
+    <string name="custom_url_scheme">com.camleinad.camstudio</string>
+</resources>

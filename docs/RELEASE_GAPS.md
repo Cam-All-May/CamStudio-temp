@@ -92,3 +92,14 @@ Never mark a capability complete because a control exists or a build compiles. A
 - [ ] Add a rendered-export preview through the same source arbiter.
 
 - Playback-scope domain tests and production build passed on commit `b3a578d` (GitHub Actions run `46371470761`). Browser-level audio isolation and device tests remain open; latest Cloudflare deployment is not verified.
+
+
+### Live recording wave and Android app — 6 December 2026
+
+- [x] Live waveform behind the recording panel (Bars, Ribbon, Pulse; choice remembered). It is absolutely positioned, so the layout does not move when recording starts. Level meter, mic-circle pulse and a short mood line ("Come closer to the mic", "Clipping!") react to the same analyser.
+- [x] Pure helpers unit-tested (`tests/livewave.test.ts`); headless Chrome with a fake microphone confirmed no layout shift, painted pixels in all three styles, a cleared canvas after stop and no console errors.
+- [ ] Listen/look test with a real voice on a real microphone. The fake device is a beep, so level scaling and the "quiet" and "hot" thresholds are untuned.
+- [ ] Wave on low-end phones: it throttles to about 10 fps in Low-power mode and with reduced motion; frame cost on the target devices is unmeasured.
+- [x] Capacitor 8 Android project, microphone permission, auto-backup off, CAM icons and splash, fixed debug signing key, `.github/workflows/android-apk.yml`. See [ANDROID.md](ANDROID.md).
+- [ ] First green run of the Android APK workflow, install on a phone, microphone prompt and a real take in the app, and an update-over-install test.
+- [ ] Decide whether recording must continue with the screen off (needs a foreground service); today a hidden app stops and commits the take.
