@@ -65,4 +65,15 @@ describe('live recording monitor preset updates', () => {
     const capture = new Capture();
     assert.equal(capture.updateMonitorChain({ bypass: true, order: [] } as unknown as Chain), false);
   });
+
+  it('can enable and mute processed monitoring while capture is active', () => {
+    const levels: number[] = [];
+    const capture = new Capture();
+    capture.context = { currentTime: 12 } as unknown as AudioContext;
+    capture.monitor = { gain: { setTargetAtTime: (value: number) => levels.push(value) } } as unknown as GainNode;
+
+    assert.equal(capture.setMonitoring(true), true);
+    assert.equal(capture.setMonitoring(false), true);
+    assert.deepEqual(levels, [1, 0]);
+  });
 });
