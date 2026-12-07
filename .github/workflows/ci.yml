@@ -89,7 +89,7 @@ jobs:
             echo "- URL: $url"
             echo "- Result: PASS (HTTP 200; HTML app shell)"
             echo "- This checks the current production site independently; it does not deploy the PR commit."
-            echo "- Workflow commit: `$GITHUB_SHA`"
+            echo "- Workflow commit: $GITHUB_SHA"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Inspect active Worker deployment with Wrangler
@@ -105,7 +105,10 @@ jobs:
             exit 1
           fi
 
-          npx --yes wrangler@4 deployments status --name camstudio
+          if ! npx --yes wrangler@4 deployments status --name camstudio; then
+            echo "::error::Cloudflare denied access to the Worker deployments endpoint. Check that this token has Account > Workers Scripts > Read (or Workers product Content Read-Only) for the account containing the camstudio Worker, and that the account ID and Worker scope are correct."
+            exit 1
+          fi
           {
             echo "- Wrangler deployment inspection: PASS (Cloudflare returned the active Worker deployment status)"
             echo "- This workflow is read-only; it does not run `wrangler deploy`."
