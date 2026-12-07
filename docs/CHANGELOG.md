@@ -12,6 +12,12 @@
 - BLOCKED: Cloudflare deploy job in [47910645142](https://github.com/Classic4440/CamStudio/actions/runs/47910645142) failed with `No access to the specified service` for Worker `camstudio`; production version is not verified.
 - NOT RUN: real microphone/headphone listening and Android install/update-over-install acceptance.
 
+## Unreleased
+- Presets: Effects now lists the NoteLab vocal presets as well as the factory chains (shared catalog in `src/constants/allPresets.ts`). Vocals has a "Vocal preset for this track" picker, so a preset can be applied while editing a take; Undo restores the previous chain. The source recording is never changed.
+- CI: the GitHub Cloudflare deploy job is off unless the repository variable `GITHUB_CLOUDFLARE_DEPLOY` is `true` (Cloudflare builds from the repo itself; the job failed with Authentication error 10000 because the token lacked Workers permission).
+- Tests: `tests/presets.test.ts` checks the catalog (unique ids, usable chains).
+- Measured in Chromium (numbers only, not by ear): all 97 built-in chains change a speech-like test signal and none produce non-finite output; on the live path the processed monitor differs from the dry input (RMS 0.196 vs 0.464 with Telephone), mutes and unmutes during a take, and rebuilds when the preset changes. The recorded take stays dry by design, and the preset is applied through the track chain on playback and export.
+
 ## 0.1.0-beta.3 — 7 December 2026
 
 ### Fixed
