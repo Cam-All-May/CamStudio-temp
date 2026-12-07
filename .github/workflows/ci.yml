@@ -53,3 +53,64 @@ jobs:
           grep -q 'cam-studio-precache-' dist/sw.js
           grep -q '"/assets/' dist/sw.js
           test -s dist/manifest.webmanifest
+
+  cloudflare-production-watch:
+    name: Cloudflare Production Watch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: verify
+    steps:
+      - name: Check live Worker HTTP response
+        id: live
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="https://camstudio.uwon.workers.dev/"
+          response_code="000"
+          for attempt in $(seq 1 12); do
+            response_code="$(curl --silent --show-error --output /tmp/camstudio-live.html --write-out '%{http_code}' --max-time 20 "$url" || true)"
+            if [ "$response_code" = "200" ]; then
+              break
+            fi
+            echo "Cloudflare Worker has not returned HTTP 200 yet (attempt $attempt/12; received $response_code). Retrying in 10 seconds."
+            sleep 10
+          done
+          if [ "$response_code" != "200" ]; then
+            echo "::error::Production Worker did not return HTTP 200 after 12 attempts. Last status: $response_code"
+            exit 1
+          fi
+          if ! grep -qi '<html' /tmp/camstudio-live.html; then
+            echo "::error::Worker returned HTTP 200 but the response does not look like the CAM Studio web app."
+            exit 1
+          fi
+          echo "Production Worker responded with HTTP 200 and an HTML app shell."
+          {
+            echo "### Cloudflare production HTTP check"
+            echo "- URL: $url"
+            echo "- Result: PASS (HTTP 200; HTML app shell)"
+            echo "- This checks the current production site independently; it does not deploy the PR commit."
+            echo "- Workflow commit: $GITHUB_SHA"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Inspect active Worker deployment with Wrangler
+        id: deployment
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            echo "::error::Cloudflare API inspection cannot run because CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is missing."
+            exit 1
+          fi
+
+          if ! npx --yes wrangler@4 deployments status --name camstudio; then
+            echo "::error::Cloudflare denied access to the Worker deployments endpoint. Check that this token has Account > Workers Scripts > Read (or Workers product Content Read-Only) for the account containing the camstudio Worker, and that the account ID and Worker scope are correct."
+            exit 1
+          fi
+          {
+            echo "- Wrangler deployment inspection: PASS (Cloudflare returned the active Worker deployment status)"
+            echo "- This workflow is read-only; it does not run `wrangler deploy`."
+            echo "- The PR commit is not claimed to be live."
+          } >> "$GITHUB_STEP_SUMMARY"

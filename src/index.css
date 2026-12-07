@@ -18,3 +18,36 @@
 .rec-ring{animation:cam-rec-ring 1.6s ease-out infinite;will-change:transform}
 .reduced .rec-ring{animation:none}
 @media(prefers-reduced-motion:reduce){.rec-ring{animation:none}}
+
+/* NoteLab-inspired, thumb-first recording workspace. Desktop retains the full control layout. */
+.record-mobile-tabs{display:none}
+.record-mobile-dock{display:none}
+@media(max-width:767px){
+ .record-page{padding:10px!important;padding-bottom:10px!important}
+ .record-page>div:first-child{margin-bottom:12px!important;align-items:center}
+ .record-page>div:first-child h1{font-size:1.25rem}
+ .record-mobile-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:sticky;top:0;z-index:25;gap:4px;padding:5px;border:1px solid hsl(var(--border));border-radius:10px;background:hsl(var(--panel)/.96);backdrop-filter:blur(14px)}
+ .record-mobile-tabs button{display:flex;min-width:0;min-height:48px;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:7px;color:hsl(var(--subtle));font-size:10px;font-weight:600}
+ .record-mobile-tabs button span{font-size:14px;line-height:1}
+ .record-mobile-tabs button.active{background:hsl(var(--primary)/.14);color:hsl(var(--primary));outline:1px solid hsl(var(--primary)/.3)}
+ [data-record-workspace] [data-record-panel]{display:none!important}
+ [data-record-workspace="record"] [data-record-panel="record"],
+ [data-record-workspace="takes"] [data-record-panel="takes"],
+ [data-record-workspace="presets"] [data-record-panel="presets"],
+ [data-record-workspace="layers"] [data-record-panel="layers"],
+ [data-record-workspace="setup"] [data-record-panel="setup"]{display:block!important}
+ [data-record-workspace]{display:block!important}
+ [data-record-panel].surface{margin-top:0!important;padding:14px!important}
+ [data-record-panel="record"] .relative.z-10.flex.flex-col.items-center{padding:22px 14px!important}
+ [data-record-panel="record"] .mobile-record-action{display:none!important}
+ .record-mobile-dock{display:flex;position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));left:76px;right:10px;z-index:35;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:10px 12px;border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--raised)/.97);box-shadow:0 8px 28px hsl(220 20% 2%/.32);backdrop-filter:blur(16px)}
+ .record-mobile-dock>div{display:flex;min-width:0;flex-direction:column;gap:3px}
+ .record-mobile-dock strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+ .record-mobile-dock span{font-size:10px;color:hsl(var(--subtle));font-variant-numeric:tabular-nums}
+ .record-mobile-dock button{min-width:112px;min-height:48px}
+ .record-page .grid{gap:10px}
+ .record-page [data-record-panel="presets"] select,.record-page [data-record-panel="presets"] input{width:100%;min-height:46px}
+ .record-page [data-record-panel="presets"] .grid{grid-template-columns:minmax(0,1fr)}
+ .record-page [data-record-panel="layers"] .btn{min-height:42px}
+ .record-page [data-record-panel="takes"] article{padding:12px}
+}

@@ -1,5 +1,23 @@
 # CAM Studio changelog
 
+## 0.1.0-beta.2 — 7 December 2026
+
+### Added
+- **NoteLab Vocal Lab preset migration.** Added the 11 NoteLab factory presets to CAM Studio's Recording preset browser, including Lil Durk, Lil Tjay, Lil Baby, Drake, Ariana Grande, The Weeknd, Travis Scott and Burna Boy style starting points.
+- **Additional vocal starting points.** Added Kendrick Lamar, DaBaby, SZA, Fik Fameica, Central Cee, Dave, Juice WRLD, Future, Tems, Rema and Ayra Starr style-inspired chains, plus genre and vocal-role presets.
+- **Mobile recording workspaces.** Added thumb-first Record, Takes, Presets, Layers and Setup views, with a persistent recording dock above the existing transport.
+- **Native preset adapter.** Maps supported NoteLab EQ, compressor, delay and reverb values into CAM Studio's existing chain without replacing its audio engine or changing dry source recordings.
+
+### Limitations
+- NoteLab's de-esser and pitch-correction stages are not included in this adapter because CAM Studio's current native chain does not implement equivalent stages. The preset descriptions disclose this; no false claim of de-essing or pitch correction is made.
+- Artist names describe broad sound references only. These are not artists' actual recording settings or endorsed presets.
+
+### Verification
+- PASS in CI run [47844748628](https://github.com/Classic4440/CamStudio/actions/runs/47844748628) on commit `d08b2f3`: TypeScript, ESLint, unit tests, production build and offline-worker verification.
+- PASS in release specification gate [47844748470](https://github.com/Classic4440/CamStudio/actions/runs/47844748470) on the same commit.
+- NOT RUN: physical Android device recording, playback, thumb-reach, TalkBack and orientation acceptance. The mobile UI change is not considered device-verified until those tests pass.
+- NOT RUN: Cloudflare production deployment. No production deployment or backend configuration was changed.
+
 Versions follow [RELEASE_VERSIONING_STANDARD.md](RELEASE_VERSIONING_STANDARD.md). Entries say what was verified and what was not.
 
 ## 0.1.0-beta.1 — 6 December 2026
