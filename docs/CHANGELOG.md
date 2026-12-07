@@ -12,6 +12,13 @@
 - BLOCKED: Cloudflare deploy job in [47910645142](https://github.com/Classic4440/CamStudio/actions/runs/47910645142) failed with `No access to the specified service` for Worker `camstudio`; production version is not verified.
 - NOT RUN: real microphone/headphone listening and Android install/update-over-install acceptance.
 
+## 0.1.0-beta.6 — 8 December 2026
+
+### Changed
+- Recording room: a "Sound" strip above the meter shows which vocal chain is on the armed track (preset name, "Custom chain" or "No effects") and whether you are hearing it live, with a one-tap toggle that works during a take. Before, the only sign was a small checkbox in the setup panel.
+- The monitor toggle is one shared handler for the checkbox and the strip.
+- Not verified: how this looks on a phone (no device or UI render available in this environment); CI covers type-check, lint, unit tests and build only.
+
 ## 0.1.0-beta.5 — 8 December 2026
 
 ### Changed
