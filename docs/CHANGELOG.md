@@ -7,7 +7,10 @@
 
 ### Verification
 - Regression test added for enabling and muting the monitor during capture.
-- CI, Android package build, Cloudflare deployment and real-device listening remain pending until verified for this commit.
+- PASS: PR CI run [47910440142](https://github.com/Classic4440/CamStudio/actions/runs/47910440142) completed TypeScript, ESLint, unit tests, production build and offline-worker verification; release gate [47910440386](https://github.com/Classic4440/CamStudio/actions/runs/47910440386) passed.
+- PASS: Android APK workflow [47910645156](https://github.com/Classic4440/CamStudio/actions/runs/47910645156) published the beta.4 APK to `android-latest`.
+- BLOCKED: Cloudflare deploy job in [47910645142](https://github.com/Classic4440/CamStudio/actions/runs/47910645142) failed with `No access to the specified service` for Worker `camstudio`; production version is not verified.
+- NOT RUN: real microphone/headphone listening and Android install/update-over-install acceptance.
 
 ## 0.1.0-beta.3 — 7 December 2026
 
