@@ -18,7 +18,7 @@ Open Studio → import a short supported audio source → Play. Record → arm o
 - `npx vite build` (also writes `dist/sw.js`, the offline worker)
 - Settings → Run local self-tests; then run the manual microphone/speaker/WAV/CAMX checklist.
 
-Use the platform-generated package/lockfile; no protected package source was edited. The test suite requires no Vitest dependency: Node's built-in runner uses Vite to load the TypeScript source and `@/` aliases. CI file is provided, not executed. HTTPS and microphone permission are required. Browser storage may be evicted; external backups remain necessary.
+Use the platform-generated package/lockfile; no protected package source was edited. The test suite requires no Vitest dependency: Node's built-in runner uses Vite to load the TypeScript source and `@/` aliases. GitHub Actions runs typecheck, lint, unit tests and production build on pull requests; pushes to `main` also attempt the Cloudflare Worker deployment. HTTPS and microphone permission are required. Browser storage may be evicted; external backups remain necessary.
 
 ## Handover
 
