@@ -2,6 +2,8 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { LOCAL_BUILD, buildDetail, buildSummary, releaseChannel, shortCommit } from '@/lib/release';
 import { BUILD } from '@/lib/buildInfo';
+import { Capture } from '@/lib/audio/recorder';
+import type { Chain } from '@/types/project';
 
 describe('release and build identity', () => {
   it('derives the release channel from the SemVer string', () => {
@@ -29,5 +31,38 @@ describe('release and build identity', () => {
   it('falls back to an explicit local marker when no build identity is injected', () => {
     assert.deepEqual(BUILD, LOCAL_BUILD);
     assert.equal(BUILD.commit, 'local');
+  });
+});
+
+describe('live recording monitor preset updates', () => {
+  it('rebuilds the monitor connection without touching the MediaRecorder stream', () => {
+    let sourceDisconnects = 0;
+    let sourceConnects = 0;
+    let previousNodesDisconnected = 0;
+    const source = {
+      disconnect: () => { sourceDisconnects += 1; },
+      connect: () => { sourceConnects += 1; },
+    } as unknown as GainNode;
+    const previousNode = {
+      disconnect: () => { previousNodesDisconnected += 1; },
+    } as unknown as AudioNode;
+    const capture = new Capture();
+    capture.recorder = { state: 'recording' } as unknown as MediaRecorder;
+    capture.context = {} as unknown as AudioContext;
+    capture.monitorSource = source;
+    capture.monitor = {} as unknown as GainNode;
+    capture.monitorNodes = [previousNode];
+    const bypassedChain = { bypass: true, order: [] } as unknown as Chain;
+
+    assert.equal(capture.updateMonitorChain(bypassedChain), true);
+    assert.equal(sourceDisconnects, 1);
+    assert.equal(sourceConnects, 1);
+    assert.equal(previousNodesDisconnected, 1);
+    assert.equal(capture.recorder.state, 'recording');
+  });
+
+  it('refuses monitor updates when capture is not active', () => {
+    const capture = new Capture();
+    assert.equal(capture.updateMonitorChain({ bypass: true, order: [] } as unknown as Chain), false);
   });
 });

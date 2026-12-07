@@ -51,3 +51,40 @@
  .record-page [data-record-panel="layers"] .btn{min-height:42px}
  .record-page [data-record-panel="takes"] article{padding:12px}
 }
+
+/* Compact mobile workspaces: prioritize the current task and keep section switching visible. */
+.settings-mobile-tabs{display:none}
+.workspace-section-tabs{scrollbar-width:none}
+@media(max-width:767px){
+ .workspace>div:not(.record-page){padding:10px!important}
+ .workspace .surface.p-6{padding:12px!important}
+ .workspace .surface.p-5{padding:12px!important}
+ .workspace .surface.p-4{padding:10px!important}
+ .workspace h1{font-size:1.2rem!important}
+ .workspace .mb-7{margin-bottom:12px!important}
+ .workspace .mb-6{margin-bottom:12px!important}
+ .workspace .gap-6{gap:10px!important}
+ .workspace .gap-5{gap:10px!important}
+ .workspace-section-tabs{position:sticky;top:0;z-index:20;overflow-x:auto;gap:8px!important;padding:4px 0;background:hsl(var(--background)/.96);backdrop-filter:blur(12px)}
+ .workspace-section-tabs>button{flex:0 0 auto;min-height:42px;padding:0 10px;font-size:12px}
+ .settings-mobile-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;position:sticky;top:0;z-index:25;margin:0 0 10px;padding:5px;border:1px solid hsl(var(--border));border-radius:10px;background:hsl(var(--panel)/.97);backdrop-filter:blur(14px)}
+ .settings-mobile-tabs button{min-width:0;min-height:42px;padding:4px 2px;border-radius:7px;font-size:10px;font-weight:600;color:hsl(var(--subtle))}
+ .settings-mobile-tabs button.active{background:hsl(var(--primary)/.14);color:hsl(var(--primary));outline:1px solid hsl(var(--primary)/.3)}
+ [data-settings-workspace] [data-settings-section]{display:none!important}
+ [data-settings-workspace="appearance"] [data-settings-section="appearance"],
+ [data-settings-workspace="storage"] [data-settings-section="storage"],
+ [data-settings-workspace="diagnostics"] [data-settings-section="diagnostics"],
+ [data-settings-workspace="cloud"] [data-settings-section="cloud"],
+ [data-settings-workspace="recovery"] [data-settings-section="recovery"],
+ [data-settings-workspace="help"] [data-settings-section="help"],
+ [data-settings-workspace="tests"] [data-settings-section="tests"]{display:block!important}
+ [data-settings-workspace]~[data-settings-section="tests"]{display:none!important}
+ [data-settings-workspace="tests"]~[data-settings-section="tests"]{display:block!important}
+ .workspace aside{min-width:0}
+ .app-sidebar nav{padding-top:4px!important;padding-bottom:4px!important}
+ .app-sidebar nav a{min-height:44px!important;margin-top:2px!important;margin-bottom:2px!important;gap:3px!important}
+ .app-sidebar nav a svg{width:17px;height:17px}
+ .app-sidebar nav a span{font-size:9px!important}
+ .app-sidebar>a:first-child{height:58px!important}
+ .app-sidebar>a:last-child{height:56px!important;gap:4px!important}
+}

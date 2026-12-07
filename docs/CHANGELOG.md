@@ -1,3 +1,16 @@
+## 0.1.0-beta.3 — 7 December 2026
+
+### Fixed
+- **Live recording preset switching.** Recording presets can now be selected and applied while capture is active. CAM Studio rebuilds the active monitor effects graph without interrupting the dry MediaRecorder stream or capture journal.
+
+### Improved
+- **Mobile Settings navigation.** Replaced the long mobile settings scroll with compact Display, Storage, Audio, Cloud, Recovery, Help and Tests sections.
+- **Mobile workspace density.** Reduced card padding and vertical gaps across the mobile workspaces; made in-page section tabs compact and sticky for faster switching.
+- **Version identity.** Incremented the release to 0.1.0-beta.3 and surfaced the running build version under the CAM Studio brand in the app navigation.
+
+### Verification
+- Pending CI, Android package build and production deployment for this commit. Physical-device live-monitor/feedback acceptance remains a manual test.
+
 # CAM Studio changelog
 
 ## 0.1.0-beta.2 — 7 December 2026
