@@ -112,3 +112,11 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - Added `docs/SHARED_ECOSYSTEM_AUTH.md` with recommended Site URL (`https://lanes.uwon.workers.dev` as fallback), three origin-scoped production redirect patterns, local-development caution, dashboard steps and data-isolation rules.
 - The screenshot showed CAM OS as Site URL and the three shared apps as bare Redirect URLs. The repository cannot mutate the Supabase Auth URL Configuration through the available connected Supabase actions; dashboard changes remain pending user action. No Auth settings or database policies were changed.
 - Shared login does not imply cross-app data access. RLS, private Storage and explicit integration APIs remain required. Live redirect and cross-app login tests are NOT RUN.
+
+
+### Recording preset and monitor control correction — 7 December 2026
+
+- Preset selection now applies the selected native chain to the armed track immediately, including before recording. Applying during recording updates the existing monitor graph without stopping the MediaRecorder stream or capture journal.
+- Processed headphone monitoring can now be enabled or muted during an active take. The monitor gain is ramped through the active AudioContext; it no longer remains locked to the checkbox value captured at Record start.
+- The dry MediaRecorder source remains the preserved original. Processing is audible through the optional headphone monitor and is applied to the take's track chain during playback; the compressed source file itself is not destructively processed.
+- Added a regression test for live monitor enable/mute. CI, production deployment and real-device listening are NOT RUN until the new commit's checks complete.
