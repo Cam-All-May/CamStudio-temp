@@ -81,4 +81,10 @@
  [data-settings-workspace]~[data-settings-section="tests"]{display:none!important}
  [data-settings-workspace="tests"]~[data-settings-section="tests"]{display:block!important}
  .workspace aside{min-width:0}
+ .app-sidebar nav{padding-top:4px!important;padding-bottom:4px!important}
+ .app-sidebar nav a{min-height:44px!important;margin-top:2px!important;margin-bottom:2px!important;gap:3px!important}
+ .app-sidebar nav a svg{width:17px;height:17px}
+ .app-sidebar nav a span{font-size:9px!important}
+ .app-sidebar>a:first-child{height:58px!important}
+ .app-sidebar>a:last-child{height:56px!important;gap:4px!important}
 }
