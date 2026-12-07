@@ -2,7 +2,7 @@
 
 A local-first React/Vite browser studio for real source import, dry compressed microphone capture, non-destructive multitrack editing, native vocal effects, 52 authored starting chains, stereo PCM WAV rendering and portable CAMX backup/restore.
 
-**Initial release 0.1, not full master-spec completion.** Supabase client integration is implemented as optional manual cloud snapshots against the existing CAM Studio tables and private media bucket. GitHub Actions run [46359588971](https://github.com/Classic4440/CAMStudio/actions/runs/46359588971) passed typecheck, lint, unit tests and production build on commit `894aca7`. Cloudflare deployment, live Auth, RLS, private upload/download and conflict tests remain unverified. Local mode remains the default when build-time Supabase variables are absent.
+**Current release: 0.1.0-beta.4; not full master-spec completion.** Supabase client integration is implemented as optional manual cloud snapshots against the existing CAM Studio tables and private media bucket. On commit `54c9105`, GitHub Actions run [47910645142](https://github.com/Classic4440/CamStudio/actions/runs/47910645142) passed typecheck, lint, unit tests, production build and offline-worker verification; the Cloudflare deploy step failed because the token has no access to the existing `camstudio` Worker. Android APK run [47910645156](https://github.com/Classic4440/CamStudio/actions/runs/47910645156) passed and published beta.4. Live Auth, RLS, private upload/download and conflict tests remain unverified. Local mode remains the default when build-time Supabase variables are absent.
 
 ## Start
 
