@@ -78,5 +78,7 @@
  [data-settings-workspace="recovery"] [data-settings-section="recovery"],
  [data-settings-workspace="help"] [data-settings-section="help"],
  [data-settings-workspace="tests"] [data-settings-section="tests"]{display:block!important}
+ [data-settings-workspace]~[data-settings-section="tests"]{display:none!important}
+ [data-settings-workspace="tests"]~[data-settings-section="tests"]{display:block!important}
  .workspace aside{min-width:0}
 }
