@@ -40,7 +40,7 @@
  [data-record-panel].surface{margin-top:0!important;padding:14px!important}
  [data-record-panel="record"] .relative.z-10.flex.flex-col.items-center{padding:22px 14px!important}
  [data-record-panel="record"] .mobile-record-action{display:none!important}
- .record-mobile-dock{display:flex;position:sticky;bottom:4px;z-index:35;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 12px;padding:10px 12px;border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--raised)/.97);box-shadow:0 8px 28px hsl(220 20% 2%/.32);backdrop-filter:blur(16px)}
+ .record-mobile-dock{display:flex;position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));left:76px;right:10px;z-index:35;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:10px 12px;border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--raised)/.97);box-shadow:0 8px 28px hsl(220 20% 2%/.32);backdrop-filter:blur(16px)}
  .record-mobile-dock>div{display:flex;min-width:0;flex-direction:column;gap:3px}
  .record-mobile-dock strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
  .record-mobile-dock span{font-size:10px;color:hsl(var(--subtle));font-variant-numeric:tabular-nums}
