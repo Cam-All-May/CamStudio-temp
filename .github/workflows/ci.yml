@@ -59,9 +59,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     needs: verify
-    # A PR must not report production status as if its unmerged code were deployed.
-    # Only inspect production after main is pushed, or when manually dispatched on main.
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     steps:
       - name: Check live Worker HTTP response
         id: live
@@ -91,7 +88,8 @@ jobs:
             echo "### Cloudflare production HTTP check"
             echo "- URL: $url"
             echo "- Result: PASS (HTTP 200; HTML app shell)"
-            echo "- Checked after GitHub CI completed for commit: `$GITHUB_SHA`"
+            echo "- This checks the current production site independently; it does not deploy the PR commit."
+            echo "- Workflow commit: `$GITHUB_SHA`"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Inspect active Worker deployment with Wrangler
@@ -103,16 +101,13 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
-            echo "::warning::Cloudflare API inspection was not run because CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is missing. The public HTTP check still ran."
-            {
-              echo "- Wrangler deployment inspection: NOT RUN (required GitHub secrets are missing)"
-              echo "- This workflow does not deploy or change the Worker."
-            } >> "$GITHUB_STEP_SUMMARY"
-            exit 0
+            echo "::error::Cloudflare API inspection cannot run because CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is missing."
+            exit 1
           fi
 
           npx --yes wrangler@4 deployments status --name camstudio
           {
-            echo "- Wrangler deployment inspection: PASS (Cloudflare returned the Worker deployment status)"
+            echo "- Wrangler deployment inspection: PASS (Cloudflare returned the active Worker deployment status)"
             echo "- This workflow is read-only; it does not run `wrangler deploy`."
+            echo "- The PR commit is not claimed to be live."
           } >> "$GITHUB_STEP_SUMMARY"
