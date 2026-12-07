@@ -1,3 +1,14 @@
+## 0.1.0-beta.4 — 7 December 2026
+
+### Fixed
+- **Processed monitoring can be switched during recording.** The headphone-monitor checkbox now remains available while a take is running and ramps the monitor output instead of leaving it stuck at the recording-start setting.
+- **Preset selection applies immediately.** Choosing a preset now updates the armed track chain whether recording is active or not; during recording it rebuilds the live monitor chain without interrupting MediaRecorder or the recovery journal.
+- **Clearer processing state.** The recording UI explains when a preset is applied but headphone monitoring is muted. Dry source capture remains intentional and editable.
+
+### Verification
+- Regression test added for enabling and muting the monitor during capture.
+- CI, Android package build, Cloudflare deployment and real-device listening remain pending until verified for this commit.
+
 ## 0.1.0-beta.3 — 7 December 2026
 
 ### Fixed
