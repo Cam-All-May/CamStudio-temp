@@ -46,13 +46,14 @@ The private bucket is `cam-studio-media`. No SQL or Storage configuration was ch
 
 ### CI / deployment contract
 
-Cloudflare currently builds and deploys directly from the repository using:
-- Build command: `npm run build`
-- Output directory: `dist`
-- Deploy command: `npx wrangler deploy`
-- Wrangler configuration: `wrangler.jsonc`
+GitHub Actions is the active verification and production-deployment pipeline:
+- `CAM Studio CI` runs TypeScript, ESLint, unit tests, production Vite build and offline-worker checks on pull requests.
+- On pushes to `main`, after verification passes, the same workflow builds production assets and deploys the existing Worker with `npx --yes wrangler@4 deploy --config wrangler.jsonc --name camstudio --keep-vars`.
+- The Worker name is `camstudio`; `wrangler.jsonc` publishes `./dist` as static assets with SPA fallback.
+- The deploy job reads `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from GitHub Actions secrets. The account ID must belong to the account that owns the Worker. Cloudflare's current permission model requires `Editor` for the existing Worker (or product-level Workers Editor); granular Wrangler use should use an account-owned API token. If routes/custom domains are changed, add Workers Routes Write for the affected zone.
+- Public Supabase build values are read from GitHub Repository Variables (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`); the workflow falls back to placeholders if they are absent. CI build success therefore does not prove live cloud connectivity.
 
-GitHub Actions is the verification pipeline, not a second deployment path. The Cloudflare API token and account ID are not required by the CI-only workflow. The Vite build used placeholders because public Supabase variables have not yet been confirmed in GitHub/Cloudflare build settings. The CI result therefore verifies local-first build compatibility, not live cloud connectivity. `npm ci` also reported 9 dependency vulnerabilities (5 moderate, 3 high, 1 critical); no automatic dependency upgrade was applied because compatibility needs review.
+Latest release verification: CI checks passed on commit `54c9105`; Android APK workflow passed and published `0.1.0-beta.4`. Cloudflare deploy failed with `No access to the specified service` for `camstudio`; the production health check was skipped. Do not mark the website deployed until Wrangler succeeds and the production Worker health check returns HTTP 200.
 
 ### Outstanding verification gates
 
