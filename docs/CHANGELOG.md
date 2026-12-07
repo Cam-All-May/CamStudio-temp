@@ -13,7 +13,8 @@
 - Artist names describe broad sound references only. These are not artists' actual recording settings or endorsed presets.
 
 ### Verification
-- CI and release-specification checks are running on the pull request; final results must be checked against the final commit SHA.
+- PASS in CI run [47844748628](https://github.com/Classic4440/CamStudio/actions/runs/47844748628) on commit `d08b2f3`: TypeScript, ESLint, unit tests, production build and offline-worker verification.
+- PASS in release specification gate [47844748470](https://github.com/Classic4440/CamStudio/actions/runs/47844748470) on the same commit.
 - NOT RUN: physical Android device recording, playback, thumb-reach, TalkBack and orientation acceptance. The mobile UI change is not considered device-verified until those tests pass.
 - NOT RUN: Cloudflare production deployment. No production deployment or backend configuration was changed.
 
