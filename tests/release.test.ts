@@ -47,10 +47,10 @@ describe('live recording monitor preset updates', () => {
       disconnect: () => { previousNodesDisconnected += 1; },
     } as unknown as AudioNode;
     const capture = new Capture();
-    capture.recorder = { state: 'recording' } as MediaRecorder;
-    capture.context = {} as AudioContext;
+    capture.recorder = { state: 'recording' } as unknown as MediaRecorder;
+    capture.context = {} as unknown as AudioContext;
     capture.monitorSource = source;
-    capture.monitor = {} as GainNode;
+    capture.monitor = {} as unknown as GainNode;
     capture.monitorNodes = [previousNode];
     const bypassedChain = { bypass: true, order: [] } as unknown as Chain;
 
