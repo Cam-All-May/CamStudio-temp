@@ -123,3 +123,8 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - Added a regression test for live monitor enable/mute. PASS: CI run `47910440142` (TypeScript, ESLint, unit tests, production build, offline-worker verification); release gate `47910440386` passed; Android APK run `47910645156` published the beta.4 APK.
 - Cloudflare deployment in CI run `47910645142` FAILED at Wrangler deploy with `No access to the specified service` for Worker `camstudio`. The production Worker health check was skipped; beta.4 is not verified live on the website.
 - Real microphone/headphone listening and Android install/update-over-install acceptance remain NOT RUN. The next acceptance priority is a real recording with processed monitoring enabled, switching presets during capture, toggling monitoring off/on, then stopping and confirming the saved take remains dry while playback uses the selected chain.
+
+## 0.1.0-beta.5 (8 December 2026)
+- Presets wired through Record, Vocals, Effects and the Settings self-test via one catalog (`src/constants/allPresets.ts`). Checked by script against the strict preset schema bounds: 97 presets, 97 unique ids, 0 violations.
+- Chromium (fake mic, numbers only, not by ear): all built-in chains alter a speech-like signal; processed live monitor differs from the dry input, toggles and rebuilds during capture.
+- NOT RUN: listening on a real phone with headphones, Android update-over-install.
