@@ -12,6 +12,13 @@
 - BLOCKED: Cloudflare deploy job in [47910645142](https://github.com/Classic4440/CamStudio/actions/runs/47910645142) failed with `No access to the specified service` for Worker `camstudio`; production version is not verified.
 - NOT RUN: real microphone/headphone listening and Android install/update-over-install acceptance.
 
+## 0.1.0-beta.7 — 9 December 2026
+
+### Changed
+- Phone layout: Vocal studio (Take / EQ / Dynamics / Chain) and Session mixer (Tracks / Master) now use the same sticky tab bar as the recording room, one section at a time below 768 px and everything visible above it (`MobileTabs` + `data-mpanel` in `index.css`).
+- Vocal palette: a bottom bar on phones shows the selected preset and a Load button, so you no longer scroll past the list to load one.
+- Not verified: how these look on a real phone. No UI render was possible here; CI covers type-check, lint, unit tests and build only. Library, Home, Bridge and Studio are unchanged apart from the existing mobile spacing rules.
+
 ## 0.1.0-beta.6 — 8 December 2026
 
 ### Changed

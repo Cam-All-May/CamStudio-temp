@@ -88,3 +88,16 @@
  .app-sidebar>a:first-child{height:58px!important}
  .app-sidebar>a:last-child{height:56px!important;gap:4px!important}
 }
+
+/* Phone section tabs (MobileTabs): one panel at a time below 768px, everything visible above. */
+.mtabs{display:none}
+@media(max-width:767px){
+ .mtabs{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));position:sticky;top:0;z-index:25;gap:4px;margin:0 0 10px;padding:5px;border:1px solid hsl(var(--border));border-radius:10px;background:hsl(var(--panel)/.96);backdrop-filter:blur(14px)}
+ .mtabs button{display:flex;min-width:0;min-height:48px;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:7px;color:hsl(var(--subtle));font-size:10px;font-weight:600}
+ .mtabs button span{display:flex;line-height:1}
+ .mtabs button.active{background:hsl(var(--primary)/.14);color:hsl(var(--primary));outline:1px solid hsl(var(--primary)/.3)}
+ [data-mpanel]{display:none!important}
+ [data-mpanel][data-active="true"]{display:block!important}
+ [data-mpanel] .surface{margin-top:0}
+ [data-mpanel] select,[data-mpanel] input:not([type="checkbox"]):not([type="range"]){min-height:46px}
+}
