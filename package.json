@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "android:sync": "vite build && cap sync android",
-    "android:assets": "python3 scripts/render-android-assets.py"
+    "android:assets": "python3 scripts/render-android-assets.py",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",
