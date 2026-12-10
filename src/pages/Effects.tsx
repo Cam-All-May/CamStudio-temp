@@ -13,7 +13,11 @@ import type { Preset } from '@/types/project';
 interface Props {onAction:(a:string)=>void}
 
 function readUserPresets():Preset[]{
-  try{const value:unknown=JSON.parse(localStorage.getItem('cam-user-presets')||'[]');return Array.isArray(value)?value as Preset[]:[];}catch{return [];}
+  try{
+    const value:unknown=JSON.parse(localStorage.getItem('cam-user-presets')||'[]');
+    if(!Array.isArray(value))return [];
+    return value.flatMap(item=>{const parsed=presetSchema.safeParse(item);return parsed.success?[parsed.data]:[];});
+  }catch{return [];}
 }
 function readFavorites():string[]{
   try{const value:unknown=JSON.parse(localStorage.getItem('cam-favorite-presets')||'[]');return Array.isArray(value)?value.filter((id):id is string=>typeof id==='string'):[];}catch{return [];}
