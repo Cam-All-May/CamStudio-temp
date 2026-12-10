@@ -187,3 +187,11 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - The CI verification job passed TypeScript, ESLint, registered tests, production Vite build and offline-worker checks. The Cloudflare job was skipped because this is a pull request/feature branch; PRs are not permitted to deploy production.
 - Main's latest CI run at this audit, `48609292968`, passed verification but its Cloudflare deploy job was also skipped under the then-current main workflow. The feature-branch workflow change that removes the optional deployment toggle is not active on `main` until merged.
 - Beta.10 Android packaging and physical device/browser acceptance have not been run. Beta.10 remains draft and is not production-certified.
+
+
+### Security dependency remediation — 10 December 2026
+
+- The new CI dependency diagnostic found 11 advisories: 1 critical, 5 high, 4 moderate and 1 low.
+- Direct vulnerable dependencies identified include jsPDF, SheetJS `xlsx`, Vite, React Router DOM and Zod. Repository source scan found no runtime imports of jsPDF, SheetJS or Tailwind Typography; Tailwind Typography is not configured as a plugin.
+- Unused vulnerable packages are being removed. Vite, React Router and Zod are being moved to patched major versions with compatible plugin/resolver updates. Compatible transitive fixes will be applied through npm's lockfile resolver.
+- This is a remediation-in-progress record, not a claim that the audit is clean. The final dependency audit and full CI must pass before certification.
