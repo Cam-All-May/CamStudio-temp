@@ -181,7 +181,7 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 
 ### Latest Beta.10 branch verification — 10 December 2026
 
-- Branch head: `39fc84df2d842f278d7f2b520ead3826fb627515`.
+- Code verification baseline: `39fc84df2d842f278d7f2b520ead3826fb627515`. Subsequent commits in this audit only reconcile documentation and PR metadata; their own CI runs are tracked separately.
 - **PASS:** push CI `48623249026`; PR CI `48623258670`.
 - **PASS:** push release gate `48623248980`; PR release gate `48623258725`.
 - The CI verification job passed TypeScript, ESLint, registered tests, production Vite build and offline-worker checks. The Cloudflare job was skipped because this is a pull request/feature branch; PRs are not permitted to deploy production.
