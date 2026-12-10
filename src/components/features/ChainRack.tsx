@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { useSession } from '@/hooks/useSession';
 import { download,uid } from '@/lib/utils';
 import { normalizeProjectName } from '@/lib/projectLibrary';
+import { presetSchema } from '@/lib/validations';
 import type { Chain,Preset } from '@/types/project';
 import Modal from '@/components/features/Modal';
 
@@ -31,7 +32,7 @@ export default function ChainRack(){
     let list:Preset[]=[];
     try{
       const parsed:unknown=JSON.parse(localStorage.getItem('cam-user-presets')||'[]');
-      if(Array.isArray(parsed))list=parsed as Preset[];
+      if(Array.isArray(parsed))list=parsed.flatMap(item=>{const result=presetSchema.safeParse(item);return result.success?[result.data]:[];});
     }catch{list=[];}
     if(list.some(p=>p.name.toLowerCase()===name.toLowerCase())){toast.warning('A user preset with that name already exists.');return;}
     const preset:Preset={id:uid(),version:1,name,category:'User',description:'User-authored chain. Original sources unchanged.',chain:structuredClone(chain),factory:false,tags:['user']};
