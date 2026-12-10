@@ -14,3 +14,8 @@ export function sortProjects<T extends {name:string;updatedAt:string}>(projects:
     return sort==='oldest'?byDate:-byDate;
   });
 }
+
+export function clampInspectorWidth(value:number):number {
+  if(!Number.isFinite(value))return 280;
+  return Math.round(Math.max(220,Math.min(420,value)));
+}
