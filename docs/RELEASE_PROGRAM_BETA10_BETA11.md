@@ -7,7 +7,7 @@ This PR is the active implementation branch for the next product-completion cycl
 ### Beta.10 — Feature completion and integration
 - [ ] Desktop workstation shell: persistent navigation, adaptable workspace, inspector and mixer regions.
 - [x] Project library baseline: validated in-app rename dialog, search, recent/oldest/name sort, persistent list/grid view, pin, archive/restore, duplicate, manifest-only deletion, templates and CAMX backup/restore. Automated name/sort contract tests added. Browser interaction and data round-trip acceptance remain open.
-- [ ] Workspace controls: collapsible/resizable panels, saved layouts, focus mode and restore-defaults.
+- [ ] Workspace controls: collapsible/resizable panels, saved layouts, focus mode and restore-defaults. Partial implementation: Studio/Edit inspector can now be resized by pointer or keyboard, bounded and persisted; saved workspace presets/focus mode and other panel controls remain open.
 - [ ] Timeline: zoom/navigation, contextual selection tools, track rename/reorder/colour and reliable clip operations.
 - [ ] Keyboard shortcuts and command palette coverage for core actions.
 - [ ] Vocal workflow acceptance: recording, live monitor chain, preset application, playback/export chain, offline Snap-to-Scale and undo/source preservation.
