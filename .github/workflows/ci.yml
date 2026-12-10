@@ -11,8 +11,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: cam-studio-ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: cam-studio-ci-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
 
 jobs:
   verify:
