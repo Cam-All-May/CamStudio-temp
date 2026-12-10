@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Download, Library, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/lib/supabase";
+import Modal from "@/components/features/Modal";
 
 type SharedAsset = {
   id: string;
@@ -23,6 +24,7 @@ export function SharedAssetLibraryPanel() {
   const [assets, setAssets] = useState<SharedAsset[]>([]);
   const [loading, setLoading] = useState(false);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
+  const [pendingDownload,setPendingDownload]=useState<SharedAsset|null>(null);
 
   const refresh = useCallback(async () => {
     if (!supabase) return;
@@ -44,9 +46,11 @@ export function SharedAssetLibraryPanel() {
 
   useEffect(() => { void refresh(); }, [refresh]);
 
+  const requestDownload = (asset: SharedAsset) => setPendingDownload(asset);
+
   const download = async (asset: SharedAsset) => {
     if (!supabase) return;
-    if (!window.confirm(`Download ${asset.file_name} (${formatBytes(asset.byte_size)})? This uses your internet data.`)) return;
+    setPendingDownload(null);
     setDownloadingId(asset.id);
     try {
       const { data: blob, error } = await supabase.storage.from("creative-shared-assets").download(asset.storage_path);
@@ -83,12 +87,15 @@ export function SharedAssetLibraryPanel() {
               <p className="truncate text-xs font-medium">{asset.file_name}</p>
               <p className="mt-1 text-[10px] text-subtle">{asset.source_app.toUpperCase()} · {asset.mime_type} · {formatBytes(asset.byte_size)}</p>
             </div>
-            <button className="btn min-h-[34px] px-3 text-xs" disabled={downloadingId !== null} onClick={() => void download(asset)}>
+            <button className="btn min-h-[34px] px-3 text-xs" disabled={downloadingId !== null} onClick={() => requestDownload(asset)}>
               <Download size={12}/>{downloadingId === asset.id ? "Downloading…" : "Download"}
             </button>
           </div>
         ))}
       </div>
+      <Modal open={!!pendingDownload} onClose={()=>setPendingDownload(null)} title="Download shared source?" description="This downloads a separate copy to this device. It uses your internet data; the shared original remains in cloud storage.">
+        {pendingDownload&&<div className="space-y-4"><p className="text-sm font-medium">{pendingDownload.file_name}</p><p className="text-xs text-subtle">{pendingDownload.source_app.toUpperCase()} · {formatBytes(pendingDownload.byte_size)}</p><div className="flex justify-end gap-2"><button className="btn" onClick={()=>setPendingDownload(null)}>Cancel</button><button className="btn-primary" onClick={()=>void download(pendingDownload)} disabled={downloadingId!==null}>Download file</button></div></div>}
+      </Modal>
     </div>
   );
 }
