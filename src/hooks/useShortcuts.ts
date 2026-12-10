@@ -19,7 +19,7 @@ export function useShortcuts(onAction:(a:string)=>void){
       if(mod&&key==='o'){e.preventDefault();onAction('import');return;}
       if(mod&&key==='z'){e.preventDefault();if(e.shiftKey)s.redo();else s.undo();return;}
       if(mod&&key==='y'){e.preventDefault();s.redo();return;}
-      if(mod)return;
+      if(e.altKey&&(key==='arrowup'||key==='arrowdown')&&(pathname==='/studio'||pathname==='/edit')){\n        e.preventDefault();\n        const index=s.project.tracks.findIndex(track=>track.id===s.selectedTrack);\n        const target=s.project.tracks[index+(key==='arrowup'?-1:1)];\n        if(index>=0&&target)s.reorderTrack(s.selectedTrack,target.id);\n        return;\n      }\n      if(mod)return;
       if(key===' '){
         e.preventDefault();
         if(engine.state==='PLAYING'){engine.pause(pathname.slice(1)||'studio');return;}
