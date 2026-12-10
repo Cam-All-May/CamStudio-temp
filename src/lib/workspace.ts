@@ -16,7 +16,6 @@ export const DEFAULT_WORKSPACE_LAYOUT: WorkspaceLayout = {
 
 const ACTIVE_KEY = 'cam-workspace-layout';
 const SAVED_KEY = 'cam-workspace-saved';
-
 type StorageLike = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
 export function normalizeWorkspaceLayout(value: unknown): WorkspaceLayout {
@@ -41,7 +40,14 @@ function read(storage: StorageLike, key: string): WorkspaceLayout | null {
 }
 
 export function readWorkspaceLayout(storage: StorageLike = localStorage): WorkspaceLayout {
-  return read(storage, ACTIVE_KEY) ?? { ...DEFAULT_WORKSPACE_LAYOUT };
+  const active = read(storage, ACTIVE_KEY);
+  if (active) return active;
+  return normalizeWorkspaceLayout({
+    inspectorVisible: storage.getItem('cam-inspector') !== 'false',
+    inspectorWidth: Number(storage.getItem('cam-inspector-width') ?? 280),
+    sidebarCollapsed: storage.getItem('cam-sidebar-collapsed') === 'true',
+    focusMode: storage.getItem('cam-focus-mode') === 'true',
+  });
 }
 
 export function readSavedWorkspaceLayout(storage: StorageLike = localStorage): WorkspaceLayout | null {
@@ -53,8 +59,8 @@ export function writeWorkspaceLayout(layout: WorkspaceLayout, storage: StorageLi
   storage.setItem(ACTIVE_KEY, JSON.stringify(safe));
   storage.setItem('cam-inspector', String(safe.inspectorVisible));
   storage.setItem('cam-inspector-width', String(safe.inspectorWidth));
-  storage.setItem('cam-sidebar-collapsed',String(safe.sidebarCollapsed));
-  storage.setItem('cam-focus-mode',String(safe.focusMode));
+  storage.setItem('cam-sidebar-collapsed', String(safe.sidebarCollapsed));
+  storage.setItem('cam-focus-mode', String(safe.focusMode));
   return safe;
 }
 
