@@ -5,7 +5,7 @@ import { useSession } from '@/hooks/useSession';
 import { listProjects,saveProject,purgeProject } from '@/lib/storage';
 import { TEMPLATES } from '@/constants/defaults';
 import { uid } from '@/lib/utils';
-import { normalizeProjectName,sortProjects } from '@/lib/projectLibrary';
+import { normalizeProjectName,parsePinnedProjects,sortProjects } from '@/lib/projectLibrary';
 import type { Project } from '@/types/project';
 
 interface Props {onAction:(a:string)=>void}
@@ -16,7 +16,7 @@ export default function Home({onAction}:Props){
   const [query,setQuery]=useState('');
   const [filter,setFilter]=useState('recent');
   const [refresh,setRefresh]=useState(0);
-  const [pinned,setPinned]=useState<string[]>(()=>{try{return JSON.parse(localStorage.getItem('cam-pinned')||'[]') as string[];}catch{return [];}});
+  const [pinned,setPinned]=useState<string[]>(()=>parsePinnedProjects(localStorage.getItem('cam-pinned')));
   const [layout,setLayout]=useState<'list'|'grid'>(()=>localStorage.getItem('cam-project-layout')==='grid'?'grid':'list');
   const [renameTarget,setRenameTarget]=useState<Project|null>(null);
   const [renameValue,setRenameValue]=useState('');
