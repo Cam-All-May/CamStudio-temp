@@ -60,10 +60,9 @@ jobs:
     timeout-minutes: 20
     needs: verify
     # Production deploys are only allowed from pushes to main, never pull requests.
-    # Off by default: Cloudflare builds and deploys from the repository itself. To let GitHub deploy as well, set the
-    # repository variable GITHUB_CLOUDFLARE_DEPLOY=true and give CLOUDFLARE_API_TOKEN "Workers Scripts: Edit" permission
-    # (without it Wrangler fails with "Authentication error [code: 10000]").
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.GITHUB_CLOUDFLARE_DEPLOY == 'true'
+    # Deploy automatically after verification, but only from main (never from pull requests).
+    # CLOUDFLARE_API_TOKEN must include Workers Scripts: Edit permission and CLOUDFLARE_ACCOUNT_ID must be set.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
