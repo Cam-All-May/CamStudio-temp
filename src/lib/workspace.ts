@@ -52,7 +52,9 @@ export function writeWorkspaceLayout(layout: WorkspaceLayout, storage: StorageLi
   const safe = normalizeWorkspaceLayout(layout);
   storage.setItem(ACTIVE_KEY, JSON.stringify(safe));
   storage.setItem('cam-inspector', String(safe.inspectorVisible));
-  storage.setItem('cam-inspector-width', String(safe.inspectorWidth));\n  storage.setItem('cam-sidebar-collapsed',String(safe.sidebarCollapsed));\n  storage.setItem('cam-focus-mode',String(safe.focusMode));
+  storage.setItem('cam-inspector-width', String(safe.inspectorWidth));
+  storage.setItem('cam-sidebar-collapsed',String(safe.sidebarCollapsed));
+  storage.setItem('cam-focus-mode',String(safe.focusMode));
   return safe;
 }
 
