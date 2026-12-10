@@ -7,12 +7,11 @@ import { encodeWav } from '@/lib/audio/wav';
 import { makeTrack } from '@/constants/defaults';
 import { uid } from '@/lib/utils';
 import { tuneChannels } from '@/lib/vocal/dsp/snapService';
-import { estimateKey, NOTE_NAMES, SCALE_INTERVALS, trackPitch } from '@/lib/vocal/dsp/pitch';
+import { estimateKey, NOTE_NAMES, trackPitch } from '@/lib/vocal/dsp/pitch';
 import type { SnapScaleName } from '@/lib/vocal/dsp/snapEngine';
 
 const SCALE_LABELS:Record<SnapScaleName,string>={chromatic:'Chromatic',major:'Major',minor:'Minor',dorian:'Dorian',phrygian:'Phrygian',lydian:'Lydian',mixolydian:'Mixolydian',locrian:'Locrian','harmonic minor':'Harmonic minor','melodic minor':'Melodic minor',pentatonic:'Minor pentatonic',blues:'Blues'};
 const ROOTS=NOTE_NAMES;
-const cents=(a:number,b:number)=>1200*Math.log2(a/b);
 
 export default function VocalTune(){
  const s=useSession();
