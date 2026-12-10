@@ -168,11 +168,22 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - CAMX archive format and dry MediaRecorder capture contract are unchanged.
 
 ### Verification status
-- Automated tests have been added but the latest workflow results are pending.
-- Desktop/browser visual acceptance, physical Android testing, real microphone/headphone monitoring, CAMX round-trip and Cloudflare production deployment remain NOT RUN for this iteration.
-- This branch is not a released or production-verified Beta.10 build.
+- **PASS:** latest branch-push CI [48623249026](https://github.com/Classic4440/CamStudio/actions/runs/48623249026) and PR CI [48623258670](https://github.com/Classic4440/CamStudio/actions/runs/48623258670) on head `39fc84d`; typecheck, ESLint, registered unit tests, production Vite build and offline-worker checks all succeeded.
+- **PASS:** latest push release gate [48623248980](https://github.com/Classic4440/CamStudio/actions/runs/48623248980) and PR release gate [48623258725](https://github.com/Classic4440/CamStudio/actions/runs/48623258725).
+- **SKIPPED:** Cloudflare deployment on PR runs by design; main CI [48609292968](https://github.com/Classic4440/CamStudio/actions/runs/48609292968) also skipped its deploy job. No Beta.10 Cloudflare deployment is verified.
+- **NOT RUN:** Beta.10 Android APK packaging, desktop/browser visual acceptance, physical Android testing, real microphone/headphone monitoring and CAMX round-trip. This branch is not a released or production-verified Beta.10 build.
 
 - **Desktop inspector sizing:** Studio/Edit now provides a keyboard-accessible separator with pointer resizing, bounded width and local persistence. Inspector content follows the allocated width. Automated bounds tests cover minimum, maximum, normal and invalid numeric values; actual desktop pointer/keyboard interaction remains pending browser acceptance.
 - **Save As workflow:** Duplicate session now creates and opens an independent project copy using a safe default “(copy)” name instead of invoking a browser-native prompt. The user can rename the copy later from Home; source project and source media remain intact.
 
 - **Verification receipt:** commit `dd2bb4b9d57cb0373f589fe374fb427bdff3761a` passed CI run [48622982342](https://github.com/Classic4440/CamStudio/actions/runs/48622982342) (typecheck, ESLint, all registered unit tests, Vite production build and offline-worker checks) and release gate [48622982415](https://github.com/Classic4440/CamStudio/actions/runs/48622982415). This is automated verification only; manual desktop/mobile/audio acceptance and Cloudflare production deployment remain NOT RUN.
+
+
+### Latest Beta.10 branch verification — 10 December 2026
+
+- Branch head: `39fc84df2d842f278d7f2b520ead3826fb627515`.
+- **PASS:** push CI `48623249026`; PR CI `48623258670`.
+- **PASS:** push release gate `48623248980`; PR release gate `48623258725`.
+- The CI verification job passed TypeScript, ESLint, registered tests, production Vite build and offline-worker checks. The Cloudflare job was skipped because this is a pull request/feature branch; PRs are not permitted to deploy production.
+- Main's latest CI run at this audit, `48609292968`, passed verification but its Cloudflare deploy job was also skipped under the then-current main workflow. The feature-branch workflow change that removes the optional deployment toggle is not active on `main` until merged.
+- Beta.10 Android packaging and physical device/browser acceptance have not been run. Beta.10 remains draft and is not production-certified.
