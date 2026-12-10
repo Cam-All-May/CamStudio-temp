@@ -6,7 +6,7 @@ This PR is the active implementation branch for the next product-completion cycl
 
 ### Beta.10 — Feature completion and integration
 - [ ] Desktop workstation shell: persistent navigation, adaptable workspace, inspector and mixer regions.
-- [ ] Project library: inline rename (no browser prompt), search, sort, pin, archive/restore, duplicate, safe deletion semantics, templates and backup/restore.
+- [x] Project library baseline: validated in-app rename dialog, search, recent/oldest/name sort, persistent list/grid view, pin, archive/restore, duplicate, manifest-only deletion, templates and CAMX backup/restore. Automated name/sort contract tests added. Browser interaction and data round-trip acceptance remain open.
 - [ ] Workspace controls: collapsible/resizable panels, saved layouts, focus mode and restore-defaults.
 - [ ] Timeline: zoom/navigation, contextual selection tools, track rename/reorder/colour and reliable clip operations.
 - [ ] Keyboard shortcuts and command palette coverage for core actions.
@@ -24,7 +24,7 @@ This PR is the active implementation branch for the next product-completion cycl
 - [ ] Final docs, build ledger, version metadata, Android package and release notes.
 
 ## Push-by-push verification policy
-Every push to this branch and every PR update must run:
+Every push to every branch and every PR update must run (workflow triggers are configured for all branch pushes):
 1. TypeScript typecheck.
 2. ESLint.
 3. Unit and domain tests.
