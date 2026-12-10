@@ -22,6 +22,11 @@ export default function App(){
   useTheme();
   useShortcuts(a.onAction);
   useEffect(()=>{
+    const sync=(event:Event)=>{const detail=(event as CustomEvent<WorkspaceLayout>).detail;if(detail)setWorkspace(detail);};
+    window.addEventListener('cam-workspace-layout-change',sync);
+    return()=>window.removeEventListener('cam-workspace-layout-change',sync);
+  },[]);
+  useEffect(()=>{
     document.documentElement.dataset.density=localStorage.getItem('cam-density')||'compact';
     document.documentElement.classList.toggle('reduced',localStorage.getItem('cam-low-power')==='true');
   },[]);
