@@ -21,9 +21,10 @@
 - Browser-level persistence/CAMX round-trip tests and physical-device audio acceptance.
 
 ### Verification
-- **PASS:** GitHub Actions CI run [48622982342](https://github.com/Classic4440/CamStudio/actions/runs/48622982342) on commit `dd2bb4b`: TypeScript, ESLint, unit tests (including project-library contracts), production Vite build and offline-worker verification.
-- **PASS:** release metadata gate [48622982415](https://github.com/Classic4440/CamStudio/actions/runs/48622982415) on the same commit.
-- **NOT RUN:** Android APK packaging for this development branch, Cloudflare production deployment, desktop browser visual review, CAMX round-trip in a browser, real-phone recording and headphone-monitor acceptance. No production deployment is claimed.
+- **PASS:** latest branch-push CI [48623249026](https://github.com/Classic4440/CamStudio/actions/runs/48623249026) and PR CI [48623258670](https://github.com/Classic4440/CamStudio/actions/runs/48623258670) on head `39fc84d`: typecheck, ESLint, registered unit tests, production Vite build and offline-worker checks.
+- **PASS:** latest push release gate [48623248980](https://github.com/Classic4440/CamStudio/actions/runs/48623248980) and PR release gate [48623258725](https://github.com/Classic4440/CamStudio/actions/runs/48623258725).
+- **SKIPPED:** Cloudflare deploy on PR runs (correctly restricted to main pushes). The last main-branch CI run [48609292968](https://github.com/Classic4440/CamStudio/actions/runs/48609292968) also skipped its Cloudflare deploy job; no Beta.10 production deployment is verified.
+- **NOT RUN:** Beta.10 Android APK packaging, desktop browser visual review, CAMX round-trip in a browser, real-phone recording and headphone-monitor acceptance. No production deployment is claimed.
 - Beta.10 remains a development build and must not be treated as a production release.
 
 ## 0.1.0-beta.9 — 10 December 2026 (in progress)
@@ -34,21 +35,6 @@
 
 ### Verification
 - Beta.9 was not released independently. The diagnostics change is carried forward into the Beta.10 development programme; visual and device acceptance remains pending.
-
-## 0.1.0-beta.9 — 10 December 2026 (in progress)
-
-### Changed
-- **Settings diagnostics readability.** Replaced the compressed single-line build string with distinct App version, source commit, CI run and build date/time blocks. The build timestamp now shows a readable localized date and 24-hour time with its timezone, while retaining the exact UTC ISO timestamp for diagnostics.
-- **Responsive diagnostic values.** Long commit/run identifiers wrap safely; diagnostic values use consistent spacing, tabular numerals and responsive cards instead of cramped label/value rows.
-
-### Beta.9 scope
-- Desktop-first workspace and navigation redesign.
-- Project management improvements, including safe inline project renaming.
-- Responsive/resizable workspace panels and editing workflow refinements.
-- Preserve local-first project data, recordings, CAMX compatibility and the existing mobile experience.
-
-### Verification
-- Pending CI and visual review at desktop, tablet and mobile breakpoints. No build, browser-render or device result is claimed yet.
 
 ## 0.1.0-beta.8 — 10 December 2026
 
