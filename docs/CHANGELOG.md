@@ -4,6 +4,7 @@
 - **Project rename dialog.** Replaced the browser-native `prompt()` flow with an accessible, keyboard-friendly in-app dialog. Names are trimmed, whitespace-normalized and validated to 100 characters; cancel does not write. Active-project renames use the session's undoable commit path; inactive projects are persisted through the verified IndexedDB project write. Project IDs, clips and media references are not rewritten.
 - **Project library views.** Added persistent list/grid presentation, recent/oldest/name sorting, search, pinned and archived filters. Existing duplicate, archive/restore, manifest-only deletion and CAMX backup flows remain available.
 - **Project library contract tests.** Added tests for name normalization, empty/overlong rejection, deterministic sorting and non-mutating sort behavior. Registered them in the CI test runner.
+- **Resizable desktop inspector.** Studio/Edit inspector width is now adjustable by pointer drag or keyboard arrows, bounded to 220–420 px and remembered locally. The timeline flexes into the available space; the inspector no longer forces a fixed-width layout.
 - **Push verification.** CI and release metadata workflows now trigger on pushes to all branches; production Cloudflare deployment remains restricted to verified pushes to `main`.
 
 ### Compatibility and data safety
