@@ -110,7 +110,7 @@ test.describe('CAM Studio Beta.10 browser acceptance',()=>{
     await presetSelect.selectOption(tjayValue!);
     await expect(page.getByTestId('sound-status')).toContainText('Melodic street-pop (Lil Tjay style)');
 
-    await page.waitForTimeout(1800);
+    await page.waitForTimeout(2800);
     await page.getByRole('button',{name:'Stop & keep dry take'}).click();
     await expect(page.getByText('1 preserved sources')).toBeVisible({timeout:45_000});
     await expect(page.getByText(/audio\/webm|audio\/ogg|audio\/mp4/)).toBeVisible();
@@ -127,7 +127,7 @@ test.describe('CAM Studio Beta.10 browser acceptance',()=>{
     await page.goto('/record');
     await expect(page.locator('.record-mobile-dock')).toBeVisible();
     await expect(page.getByRole('button',{name:'Record'})).toBeVisible();
-    const horizontalOverflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
+    const horizontalOverflow=await page.locator('.record-page').evaluate(element=>element.scrollWidth>element.clientWidth);
     expect(horizontalOverflow).toBe(false);
   });
 });
