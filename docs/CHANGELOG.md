@@ -1,3 +1,24 @@
+## 0.1.0-beta.8 — 10 December 2026
+
+### Added
+- **Vocal Studio Snap to Scale workspace.** Added non-destructive pitch correction for selected vocal clips using YIN pitch tracking, scale-aware note snapping with hysteresis, and TD-PSOLA resynthesis adapted from the existing NoteLab DSP implementation.
+- **Expanded scale choices.** Added chromatic, major, minor, Dorian, Phrygian, Lydian, Mixolydian, Locrian, harmonic minor, melodic minor, pentatonic and blues scales.
+- **Key detection.** Added a confidence-gated Krumhansl-Schmuckler key suggestion; uncertain estimates are not auto-applied.
+- **Stereo-safe processing.** Analyze a shared mono pitch contour and apply the same correction to both channels to preserve stereo timing and image.
+- **Worker-backed processing.** Long DSP work runs in a dedicated Web Worker where supported, with a main-thread fallback.
+- **Non-destructive output.** A tuned WAV is saved as a new asset and a separate track; the source clip remains unchanged and the operation is undoable.
+
+### Engineering notes and limits
+- This release implements **offline correction of completed clips**. It does not claim live microphone pitch correction; real-time monitoring requires a separate bounded-latency AudioWorklet implementation and device-latency acceptance.
+- Formant ratio is held at unity in this integration. PSOLA preserves much of the original spectral envelope, but there is no independent formant designer control in this release.
+- Artist-style vocal presets remain effect-chain starting points; they are not represented as pitch correction presets.
+
+### Verification
+- Regression tests added for pitch correction, no-op strength, silence passthrough, stereo coherence and finite output.
+- CI verification: PENDING on this branch; no test/build result is claimed until GitHub Actions completes.
+- NOT RUN: real-phone listening, latency, A/B audition, and subjective formant/artifact acceptance.
+- Cloudflare production deployment and Android APK publication are separate release gates and remain unverified.
+
 ## 0.1.0-beta.4 — 7 December 2026
 
 ### Fixed
