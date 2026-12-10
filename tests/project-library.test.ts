@@ -28,4 +28,10 @@ describe('project library operations',()=>{
     assert.deepEqual(sortProjects(source,'name').map(p=>p.id),['a','b','c']);
     assert.deepEqual(source.map(p=>p.id),['b','a','c']);
   });
+  it('reorders tracks by stable id without mutating the source',()=>{
+    const source=[{id:'one',name:'One'},{id:'two',name:'Two'},{id:'three',name:'Three'}];
+    assert.deepEqual(reorderById(source,'three','one').map(x=>x.id),['three','one','two']);
+    assert.deepEqual(reorderById(source,'one','missing').map(x=>x.id),['one','two','three']);
+    assert.deepEqual(source.map(x=>x.id),['one','two','three']);
+  });
 });
