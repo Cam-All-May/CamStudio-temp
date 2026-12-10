@@ -1,3 +1,18 @@
+## 0.1.0-beta.9 — 10 December 2026 (in progress)
+
+### Changed
+- **Settings diagnostics readability.** Replaced the compressed single-line build string with distinct App version, source commit, CI run and build date/time blocks. The build timestamp now shows a readable localized date and 24-hour time with its timezone, while retaining the exact UTC ISO timestamp for diagnostics.
+- **Responsive diagnostic values.** Long commit/run identifiers wrap safely; diagnostic values use consistent spacing, tabular numerals and responsive cards instead of cramped label/value rows.
+
+### Beta.9 scope
+- Desktop-first workspace and navigation redesign.
+- Project management improvements, including safe inline project renaming.
+- Responsive/resizable workspace panels and editing workflow refinements.
+- Preserve local-first project data, recordings, CAMX compatibility and the existing mobile experience.
+
+### Verification
+- Pending CI and visual review at desktop, tablet and mobile breakpoints. No build, browser-render or device result is claimed yet.
+
 ## 0.1.0-beta.8 — 10 December 2026
 
 ### Added
