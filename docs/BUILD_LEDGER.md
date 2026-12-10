@@ -128,3 +128,13 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - Presets wired through Record, Vocals, Effects and the Settings self-test via one catalog (`src/constants/allPresets.ts`). Checked by script against the strict preset schema bounds: 97 presets, 97 unique ids, 0 violations.
 - Chromium (fake mic, numbers only, not by ear): all built-in chains alter a speech-like signal; processed live monitor differs from the dry input, toggles and rebuilds during capture.
 - NOT RUN: listening on a real phone with headphones, Android update-over-install.
+
+
+### Vocal pitch-correction integration — 10 December 2026
+
+- Beta.8 adds a non-destructive Snap to Scale workflow in Vocal Studio for completed clips. It uses YIN pitch tracking, confidence/voicing cleanup, note snapping with hysteresis and retune smoothing, then pitch-synchronous overlap-add resynthesis.
+- The pitch-analysis contour is shared across stereo channels; unvoiced regions retain the source signal. Processing uses a Web Worker where supported and falls back to the same pure DSP module on the main thread.
+- Output is a new rendered WAV asset on a separate soloed track. Original source media is retained; session undo restores the previous track/clip state.
+- Key detection is a suggestion only and requires a confidence threshold; ambiguous keys are not silently selected.
+- **Not implemented in beta.8:** live microphone pitch correction. Existing capture monitoring still applies the native track chain. A real-time AudioWorklet tuner is a separate task and must meet bounded processing, latency, glitch and physical-device acceptance criteria before being called live.
+- **Not verified yet:** CI, physical-device listening, latency, artifact quality, Android APK, Cloudflare deployment. Update these fields only from actual workflow/device results.
