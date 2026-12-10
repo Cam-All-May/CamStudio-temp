@@ -33,7 +33,9 @@ function read(storage: StorageLike, key: string): WorkspaceLayout | null {
   try {
     const raw = storage.getItem(key);
     if (!raw) return null;
-    const parsed: unknown = JSON.parse(raw);\n    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;\n    return normalizeWorkspaceLayout(parsed);
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+    return normalizeWorkspaceLayout(parsed);
   } catch {
     return null;
   }
