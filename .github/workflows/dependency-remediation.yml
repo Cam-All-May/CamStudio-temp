@@ -38,7 +38,10 @@ jobs:
           npm install react-router-dom@^7.18.7 zod@^4.6.7 @hookform/resolvers@^5.2.2
 
       - name: Apply compatible transitive security fixes
-        run: npm audit fix || true
+        run: |
+          npm update tar --depth=9999 || true
+          npm dedupe
+          npm audit fix || true
 
       - name: Report remaining dependency advisories
         shell: bash
@@ -64,6 +67,8 @@ jobs:
             exit 0
           fi
           git commit -m "chore(deps): remediate audited dependency vulnerabilities"
+          git fetch origin feature/beta9-desktop-ux
+          git rebase origin/feature/beta9-desktop-ux
           git push origin HEAD:feature/beta9-desktop-ux
 
       - name: Dispatch verification workflows for bot-authored commit
