@@ -25,7 +25,7 @@ export default function ChannelStrip({track,compact=false}:Props){
     {(['mute','solo','arm'] as const).map(key=><button key={key} className={`rounded border text-[9px] font-semibold hover:bg-raised ${compactMode?'h-7 w-8':'h-8 w-8'} ${track[key]?key==='arm'?'border-danger/50 text-danger':'border-primary/50 text-primary':'text-subtle'}`} aria-label={`${key} ${track.name}`} aria-pressed={track[key]} onClick={()=>toggle(key)} disabled={s.recording||s.busy}>{key==='arm'?'R':key[0].toUpperCase()}</button>)}
   </div>;
   if(compact)return <article className="surface flex h-full min-w-[158px] shrink-0 flex-col gap-2 overflow-hidden p-2">
-    <div className="flex min-h-7 items-center justify-between gap-2"><span className={`min-w-0 truncate text-[10px] font-semibold ${track.color}`}>{track.name}</span><span className="shrink-0 font-mono text-[9px] text-subtle">{track.gain.toFixed(1)}</span></div>
+    <div className="flex min-h-7 items-center justify-between gap-2"><button className={`min-w-0 truncate text-left text-[10px] font-semibold ${track.color}`} onClick={()=>s.selectTrack(track.id)}>{track.name}</button><span className="shrink-0 font-mono text-[9px] text-subtle">{track.gain.toFixed(1)}</span></div>
     <Meter getAnalyser={()=>engine.graphs.get(track.id)?.analyser}/>
     {controls(true)}
     <label className="flex items-center gap-2 text-[9px] text-subtle">Pan<input className="min-w-0 flex-1" type="range" min="-1" max="1" step=".01" defaultValue={track.pan} key={`${track.id}-dock-pan-${track.pan}`} onPointerUp={e=>s.updateTrack(track.id,{pan:Number(e.currentTarget.value)})} onKeyUp={e=>s.updateTrack(track.id,{pan:Number(e.currentTarget.value)})} disabled={s.recording||s.busy}/></label>
