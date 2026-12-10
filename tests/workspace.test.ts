@@ -1,6 +1,6 @@
 import { describe,it } from 'node:test';
 import assert from 'node:assert/strict';
-import { DEFAULT_WORKSPACE_LAYOUT,normalizeWorkspaceLayout,readWorkspaceLayout,readSavedWorkspaceLayout,writeWorkspaceLayout,saveWorkspaceLayout } from '@/lib/workspace';
+import { DEFAULT_WORKSPACE_LAYOUT,normalizeWorkspaceLayout,readWorkspaceLayout,readSavedWorkspaceLayout,writeWorkspaceLayout,saveWorkspaceLayout,clampMixerHeight } from '@/lib/workspace';
 
 function memoryStorage():Storage {
   const values=new Map<string,string>();
@@ -15,19 +15,25 @@ function memoryStorage():Storage {
 }
 
 describe('workspace layout persistence',()=>{
-  it('provides a stable default and clamps unsafe inspector widths',()=>{
+  it('provides a stable default and clamps unsafe panel dimensions',()=>{
     assert.deepEqual(normalizeWorkspaceLayout(null),DEFAULT_WORKSPACE_LAYOUT);
     assert.equal(normalizeWorkspaceLayout({inspectorWidth:900}).inspectorWidth,420);
     assert.equal(normalizeWorkspaceLayout({inspectorWidth:-20}).inspectorWidth,220);
     assert.equal(normalizeWorkspaceLayout({inspectorWidth:'bad'}).inspectorWidth,280);
+    assert.equal(clampMixerHeight(80),140);
+    assert.equal(clampMixerHeight(280),280);
+    assert.equal(clampMixerHeight(800),420);
+    assert.equal(clampMixerHeight(Number.NaN),220);
   });
   it('round-trips active and saved layouts without mixing them',()=>{
     const storage=memoryStorage();
-    const layout={sidebarCollapsed:true,focusMode:false,inspectorVisible:false,inspectorWidth:360};
+    const layout={sidebarCollapsed:true,focusMode:false,inspectorVisible:false,inspectorWidth:360,mixerVisible:true,mixerHeight:310};
     writeWorkspaceLayout(layout,storage);
     assert.deepEqual(readWorkspaceLayout(storage),layout);
     assert.equal(storage.getItem('cam-inspector'),'false');
     assert.equal(storage.getItem('cam-inspector-width'),'360');
+    assert.equal(storage.getItem('cam-mixer-visible'),'true');
+    assert.equal(storage.getItem('cam-mixer-height'),'310');
     assert.equal(readSavedWorkspaceLayout(storage),null);
     saveWorkspaceLayout(layout,storage);
     assert.deepEqual(readSavedWorkspaceLayout(storage),layout);
@@ -37,7 +43,9 @@ describe('workspace layout persistence',()=>{
     storage.setItem('cam-inspector','false');
     storage.setItem('cam-inspector-width','390');
     storage.setItem('cam-sidebar-collapsed','true');
-    assert.deepEqual(readWorkspaceLayout(storage),{sidebarCollapsed:true,focusMode:false,inspectorVisible:false,inspectorWidth:390});
+    storage.setItem('cam-mixer-visible','true');
+    storage.setItem('cam-mixer-height','350');
+    assert.deepEqual(readWorkspaceLayout(storage),{sidebarCollapsed:true,focusMode:false,inspectorVisible:false,inspectorWidth:390,mixerVisible:true,mixerHeight:350});
   });
   it('recovers from corrupt persisted JSON without throwing',()=>{
     const storage=memoryStorage();
