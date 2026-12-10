@@ -67,7 +67,7 @@ test.describe('CAM Studio Beta.10 browser acceptance',()=>{
     await page.getByRole('button',{name:'Pin Browser QA Session',exact:true}).click();
     const filter=page.getByLabel('Sort and filter sessions');
     await filter.selectOption('pinned');
-    await expect(page.getByRole('heading',{name:'Browser QA Session'})).toBeVisible();
+    await expect(page.getByRole('heading',{name:'Browser QA Session'}).first()).toBeVisible();
     await expect(page.getByRole('heading',{name:'Browser QA Session (copy)'})).toHaveCount(0);
 
     await filter.selectOption('recent');
@@ -136,7 +136,7 @@ test.describe('CAM Studio Beta.10 browser acceptance',()=>{
     await page.waitForTimeout(2800);
     await page.getByRole('button',{name:'Stop & keep dry take'}).click();
     await expect(page.getByText('1 preserved sources')).toBeVisible({timeout:45_000});
-    await expect(page.getByText(/audio\/webm|audio\/ogg|audio\/mp4/)).toBeVisible();
+    await expect(page.getByText(/Dry take committed · audio\/(webm|ogg|mp4)/)).toBeVisible();
 
     const preview=page.getByRole('button',{name:/Play Source preview/});
     await expect(preview).toBeEnabled();
