@@ -12,6 +12,7 @@ import NewProjectDialog from '@/components/features/NewProjectDialog';
 import ExportDialog from '@/components/features/ExportDialog';
 import CommandPalette from '@/components/features/CommandPalette';
 import HelpDialog from '@/components/features/HelpDialog';
+import Modal from '@/components/features/Modal';
 import { DEFAULT_WORKSPACE_LAYOUT,readWorkspaceLayout,readSavedWorkspaceLayout,writeWorkspaceLayout,saveWorkspaceLayout,type WorkspaceLayout } from '@/lib/workspace';
 const Home=lazy(()=>import('@/pages/Home')),Studio=lazy(()=>import('@/pages/Studio')),Record=lazy(()=>import('@/pages/Record')),Vocals=lazy(()=>import('@/pages/Vocals')),Mixer=lazy(()=>import('@/pages/Mixer')),Effects=lazy(()=>import('@/pages/Effects')),Library=lazy(()=>import('@/pages/Library')),Bridge=lazy(()=>import('@/pages/Bridge')),Settings=lazy(()=>import('@/pages/Settings')),NotFound=lazy(()=>import('@/pages/NotFound'));
 
@@ -99,6 +100,9 @@ export default function App(){
     {a.dialog==='export'&&<ExportDialog open selected={a.exportSelected} onClose={a.close}/>}
     <CommandPalette open={a.dialog==='commands'} onClose={a.close} onAction={a.onAction}/>
     <HelpDialog open={a.dialog==='help'} onClose={a.close}/>
+    <Modal open={a.dialog==='demo'} onClose={a.close} title="Create a separate demo session?" description="CAM Studio will save your current project, then create a new session using original synthesized tones. Your existing project and recordings remain unchanged.">
+      <div className="flex justify-end gap-2"><button className="btn" onClick={a.close}>Cancel</button><button className="btn-primary" onClick={()=>a.onAction('create-demo')} disabled={s.busy||s.recording}>Create demo session</button></div>
+    </Modal>
     <Toaster position="top-right" toastOptions={{style:{background:'hsl(var(--raised))',color:'hsl(var(--foreground))',border:'1px solid hsl(var(--border))'}}}/>
   </div>;
 }
