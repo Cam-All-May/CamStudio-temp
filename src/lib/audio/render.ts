@@ -4,7 +4,7 @@ import { trackGraph } from '@/lib/audio/graph';
 import { dbToGain } from '@/lib/utils';
 import { encodeWav,measure } from '@/lib/audio/wav';
 
-function effectTail(track:Track):number {
+export function renderTailSeconds(track:Track):number {
   if(track.chain.bypass)return 0;
   const reverb=track.chain.reverb?track.chain.decay:0;
   const delay=track.chain.delay
@@ -19,7 +19,7 @@ export async function renderMix(p:Project,rate=48000,bits:16|24=24,trackId?:stri
   const clips=p.clips.filter(clip=>!trackId||clip.trackId===trackId);
   if(!clips.length)throw new Error('Import or record audio before rendering.');
   const start=range?range.start:0;
-  const tail=Math.max(0,...renderTracks.map(effectTail));
+  const tail=Math.max(0,...renderTracks.map(renderTailSeconds));
   const projectEnd=Math.max(...clips.map(clip=>clip.start+clip.duration));
   const end=range?range.end:projectEnd+tail;
   if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end<=start)throw new Error('Render range must have a finite start and an end after the start.');
@@ -42,7 +42,7 @@ export async function renderMix(p:Project,rate=48000,bits:16|24=24,trackId?:stri
       const source=ctx.createBufferSource(),gain=ctx.createGain();
       source.buffer=engine.buffers.get(clip.assetId)!;
       const at=from-start,length=to-from,level=dbToGain(clip.gain);
-      const fadeIn=Math.min(clip.fadeIn,length/2),fadeOut=Math.min(clip.fadeOut,length/2);
+      const fadeIn=Math.min(clip.fadeIn,length/2),fadeOut=Math.min(Math.max(.003,clip.fadeOut),length/2);
       gain.gain.setValueAtTime(fadeIn?0:level,at);
       if(fadeIn)gain.gain.linearRampToValueAtTime(level,at+fadeIn);
       gain.gain.setValueAtTime(level,at+length-Math.max(.003,fadeOut));
