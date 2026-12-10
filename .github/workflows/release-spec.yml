@@ -33,14 +33,20 @@ jobs:
           BEFORE_SHA: ${{ github.event.before }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.sha }}
+          GITHUB_REF: ${{ github.ref }}
         run: |
           node --input-type=module <<'NODE'
           import { readFileSync, existsSync } from 'node:fs';
           import { execFileSync } from 'node:child_process';
           const fail = (m) => { console.error('::error::' + m); process.exit(1); };
           const git = (...a) => execFileSync('git', a, { encoding: 'utf8' }).trim();
-          const base = process.env.EVENT_NAME === 'pull_request' ? process.env.BASE_SHA : process.env.BEFORE_SHA;
           const head = process.env.HEAD_SHA;
+          const isMainPush = process.env.EVENT_NAME === 'push' && process.env.GITHUB_REF === 'refs/heads/main';
+          let base = process.env.EVENT_NAME === 'pull_request' ? process.env.BASE_SHA : isMainPush ? process.env.BEFORE_SHA : null;
+          if (!base && !isMainPush && process.env.EVENT_NAME === 'push') {
+            try { base = git('merge-base', head, 'origin/main'); }
+            catch { fail('Unable to find the main-branch release baseline for this feature push.'); }
+          }
           if (!base || /^0+$/.test(base)) {
             if (!existsSync('package.json')) fail('Root package.json is required.');
             const initial = JSON.parse(readFileSync('package.json', 'utf8'));
