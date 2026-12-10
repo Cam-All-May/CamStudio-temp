@@ -4,6 +4,17 @@ import { trackGraph } from '@/lib/audio/graph';
 import { dbToGain } from '@/lib/utils';
 import { encodeWav,measure } from '@/lib/audio/wav';
 
+export function selectRenderTracks(tracks:Track[],trackId?:string):Track[] {
+  const selected=trackId?tracks.filter(track=>track.id===trackId):tracks;
+  if(trackId&&!selected.length)throw new Error('The selected track no longer exists.');
+  return selected;
+}
+
+export function isRenderTrackAudible(track:Track,renderTracks:Track[]):boolean {
+  const solo=renderTracks.some(item=>item.solo);
+  return !track.mute&&(!solo||track.solo);
+}
+
 export function renderTailSeconds(track:Track):number {
   if(track.chain.bypass)return 0;
   const reverb=track.chain.reverb?track.chain.decay:0;
@@ -14,8 +25,7 @@ export function renderTailSeconds(track:Track):number {
 }
 
 export async function renderMix(p:Project,rate=48000,bits:16|24=24,trackId?:string,range?:{start:number;end:number}){
-  const renderTracks=trackId?p.tracks.filter(track=>track.id===trackId):p.tracks;
-  if(trackId&&!renderTracks.length)throw new Error('The selected track no longer exists.');
+  const renderTracks=selectRenderTracks(p.tracks,trackId);
   const clips=p.clips.filter(clip=>!trackId||clip.trackId===trackId);
   if(!clips.length)throw new Error('Import or record audio before rendering.');
   const start=range?range.start:0;
@@ -34,8 +44,7 @@ export async function renderMix(p:Project,rate=48000,bits:16|24=24,trackId?:stri
     engine.pinned=new Set(activeClips.map(clip=>clip.assetId));
     for(const id of engine.pinned)await engine.buffer(id);
     const ctx=new OfflineAudioContext(2,Math.ceil(duration*rate),rate);
-    const solo=renderTracks.some(track=>track.solo);
-    for(const track of renderTracks)graphs.set(track.id,trackGraph(ctx,track,ctx.destination,!track.mute&&(!solo||track.solo)));
+    for(const track of renderTracks)graphs.set(track.id,trackGraph(ctx,track,ctx.destination,isRenderTrackAudible(track,renderTracks)));
     for(const clip of activeClips){
       const from=Math.max(start,clip.start),to=Math.min(end,clip.start+clip.duration);
       if(to<=from)continue;
