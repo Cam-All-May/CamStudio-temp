@@ -11,7 +11,7 @@ export default function TrackHeader({track,index}:Props){
     const target=s.project.tracks[index+direction];
     if(target)s.reorderTrack(track.id,target.id);
   };
-  const startDrag=(event:DragEvent<HTMLDivElement>)=>{
+  const startDrag=(event:DragEvent<HTMLButtonElement>)=>{
     event.dataTransfer.effectAllowed='move';
     event.dataTransfer.setData('application/x-cam-track',track.id);
     event.dataTransfer.setData('text/plain',track.id);
@@ -31,7 +31,7 @@ export default function TrackHeader({track,index}:Props){
   >
     <div className="mb-2 flex items-center gap-1.5">
       <span className={`text-[10px] font-mono ${track.color}`}>{String(index+1).padStart(2,'0')}</span>
-      <button className="flex min-h-[28px] min-w-0 flex-1 items-center gap-2 truncate text-left text-xs font-semibold" onClick={()=>{s.selectTrack(track.id);s.selectClip('');}}>
+      <button draggable={!s.recording&&!s.busy} onDragStart={startDrag} title="Drag to reorder track" className="flex min-h-[28px] min-w-0 flex-1 items-center gap-2 truncate text-left text-xs font-semibold" onClick={()=>{s.selectTrack(track.id);s.selectClip('');}}>
         <span className={track.color}><AudioLines size={13}/></span><span className="truncate">{track.name}</span>
       </button>
       <button className="icon-btn h-7 w-6" aria-label={`Move ${track.name} up`} title="Move track up" disabled={s.recording||s.busy||index===0} onClick={()=>move(-1)}><ArrowUp size={12}/></button>
