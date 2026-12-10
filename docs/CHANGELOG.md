@@ -1,3 +1,37 @@
+## 0.1.0-beta.10 — 10 December 2026 (feature completion in progress)
+
+### Implemented in this iteration
+- **Project rename dialog.** Replaced the browser-native `prompt()` flow with an accessible, keyboard-friendly in-app dialog. Names are trimmed, whitespace-normalized and validated to 100 characters; cancel does not write. Active-project renames use the session's undoable commit path; inactive projects are persisted through the verified IndexedDB project write. Project IDs, clips and media references are not rewritten.
+- **Project library views.** Added persistent list/grid presentation, recent/oldest/name sorting, search, pinned and archived filters. Existing duplicate, archive/restore, manifest-only deletion and CAMX backup flows remain available.
+- **Project library contract tests.** Added tests for name normalization, empty/overlong rejection, deterministic sorting and non-mutating sort behavior. Registered them in the CI test runner.
+- **Push verification.** CI and release metadata workflows now trigger on pushes to all branches; production Cloudflare deployment remains restricted to verified pushes to `main`.
+
+### Compatibility and data safety
+- No IndexedDB database version or object-store schema change.
+- No project ID, CAMX format, audio asset bytes, MediaRecorder dry-capture path or audio engine change.
+- Rename updates only the project name and timestamp. Existing project source media is retained.
+
+### Beta.10 completion scope still open
+- Desktop workstation shell and responsive panel layout.
+- Timeline/mixer navigation and editing workflow acceptance.
+- Full keyboard shortcut and command palette coverage.
+- Vocal recording, preset, monitor, playback/export and offline Snap-to-Scale regression acceptance.
+- Browser-level persistence/CAMX round-trip tests and physical-device audio acceptance.
+
+### Verification
+- New project-library unit tests are added; CI is triggered by these commits and is pending.
+- No successful build, Android package, Cloudflare deployment, desktop browser review or physical-device audio result is claimed for this iteration.
+- Beta.10 remains a development build and must not be treated as a production release.
+
+## 0.1.0-beta.9 — 10 December 2026 (in progress)
+
+### Changed
+- **Settings diagnostics readability.** Replaced the compressed single-line build string with distinct App version, source commit, CI run and build date/time blocks. The build timestamp shows a localized date and 24-hour time with its timezone, while retaining the exact UTC ISO timestamp.
+- **Responsive diagnostic values.** Long commit/run identifiers wrap safely; diagnostic values use consistent spacing, tabular numerals and responsive cards.
+
+### Verification
+- Beta.9 was not released independently. The diagnostics change is carried forward into the Beta.10 development programme; visual and device acceptance remains pending.
+
 ## 0.1.0-beta.9 — 10 December 2026 (in progress)
 
 ### Changed
