@@ -1,13 +1,7 @@
 name: Android APK
 
-# Builds an installable CAM Studio APK from the same Vite build that Cloudflare serves.
-# Run it by hand: Actions -> Android APK -> Run workflow. It also runs on pushes to main
-# that touch the app or the Android project.
-#
-# Output: the workflow artifact "camstudio-android-apk", and a pre-release named
-# "android-latest" with the APK attached, which is the easiest download on a phone.
-# This is a DEBUG-signed APK with a fixed key (android/app/debug.keystore) so each build
-# installs over the previous one. It is for personal sideloading, not Google Play.
+# Build an installable debug APK for the current PR candidate and main releases.
+# PR builds upload an artifact only. Only verified pushes to main publish android-latest.
 
 on:
   push:
@@ -23,10 +17,23 @@ on:
       - 'capacitor.config.ts'
       - 'android/**'
       - '.github/workflows/android-apk.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'index.html'
+      - 'build/**'
+      - 'vite.config.ts'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'capacitor.config.ts'
+      - 'android/**'
+      - '.github/workflows/android-apk.yml'
   workflow_dispatch:
 
 permissions:
-  contents: write # only used to publish the android-latest pre-release
+  contents: read
 
 concurrency:
   group: cam-studio-android-${{ github.ref }}
@@ -34,7 +41,7 @@ concurrency:
 
 jobs:
   apk:
-    name: Build debug APK
+    name: Build and validate Android APK
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -46,7 +53,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '22.12.0'
           cache: npm
 
       - name: Set up Java 21
@@ -55,8 +62,6 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      # The GitHub runner image already ships the Android SDK (ANDROID_HOME). Accept its licences and
-      # make sure the platform this project compiles against is present; Gradle fetches the rest.
       - name: Prepare Android SDK
         run: |
           set -euo pipefail
@@ -110,12 +115,33 @@ jobs:
           retention-days: 30
           if-no-files-found: error
 
+  publish:
+    name: Publish verified main-branch APK
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: apk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout release commit
+        uses: actions/checkout@v4
+
+      - name: Download validated APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: camstudio-android-apk
+          path: out/
+
+      - name: Read the app version
+        run: echo "CAM_VERSION_NAME=$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
+
       - name: Publish android-latest pre-release
-        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          test -s out/CAM-Studio-debug.apk
+          test -s out/CAM-Studio-debug.apk.sha256
           gh release delete android-latest --cleanup-tag --yes || true
           gh release create android-latest out/CAM-Studio-debug.apk out/CAM-Studio-debug.apk.sha256 \
             --prerelease \
