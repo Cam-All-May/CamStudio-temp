@@ -59,7 +59,7 @@ export default function App(){
     toast.success('Default workspace restored.');
   };
   return <div className="flex h-[100dvh] min-h-[540px] overflow-hidden bg-background">
-    {!workspace.focusMode&&<Sidebar collapsed={workspace.sidebarCollapsed}/>}
+    {!workspace.focusMode&&<Sidebar collapsed={workspace.sidebarCollapsed} width={workspace.sidebarWidth} onWidthChange={width=>applyWorkspace({...workspace,sidebarWidth:width})}/>}
     <div className="flex min-w-0 flex-1 flex-col">
       <Topbar
         onAction={a.onAction}
