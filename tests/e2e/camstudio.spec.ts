@@ -64,7 +64,7 @@ test.describe('CAM Studio Beta.10 browser acceptance',()=>{
 
     await page.getByRole('button',{name:'Duplicate Browser QA Session'}).click();
     await expect(page.getByRole('heading',{name:'Browser QA Session (copy)'})).toBeVisible();
-    await page.getByRole('button',{name:'Pin Browser QA Session'}).click();
+    await page.getByRole('button',{name:'Pin Browser QA Session',exact:true}).click();
     await page.getByLabel('Sort and filter sessions').selectOption('pinned');
     await expect(page.getByRole('heading',{name:'Browser QA Session'})).toBeVisible();
     await expect(page.getByRole('heading',{name:'Browser QA Session (copy)'})).toHaveCount(0);
@@ -79,6 +79,10 @@ test.describe('CAM Studio Beta.10 browser acceptance',()=>{
       grids.map(grid=>grid.parentElement?.querySelector('button')?.textContent?.trim()??'')
     );
     expect(trackOrder.slice(0,4)).toEqual(['Audio 01','Audio 02','Audio 04','Audio 03']);
+    await page.getByRole('button',{name:'Undo'}).click();
+    const undoneOrder=await page.locator('.timeline-grid').evaluateAll(grids=>grids.map(grid=>grid.parentElement?.querySelector('button')?.textContent?.trim()??''));
+    expect(undoneOrder.slice(0,4)).toEqual(['Audio 01','Audio 02','Audio 03','Audio 04']);
+    await page.getByRole('button',{name:'Redo'}).click();
 
     await page.getByRole('button',{name:'Add marker'}).click();
     const markerDialog=page.getByRole('dialog');
@@ -102,7 +106,7 @@ test.describe('CAM Studio Beta.10 browser acceptance',()=>{
     await expect(page.getByTestId('sound-status')).toContainText('Raw street rap (Lil Durk style)');
 
     await page.getByRole('button',{name:'Record dry take'}).click();
-    await expect(page.getByText('RECORDING')).toBeVisible();
+    await expect(page.getByText('RECORDING',{exact:true})).toBeVisible();
 
     const tjayOption=presetSelect.locator('option').filter({hasText:'Melodic street-pop'});
     const tjayValue=await tjayOption.getAttribute('value');
@@ -126,7 +130,7 @@ test.describe('CAM Studio Beta.10 browser acceptance',()=>{
     await page.setViewportSize({width:390,height:844});
     await page.goto('/record');
     await expect(page.locator('.record-mobile-dock')).toBeVisible();
-    await expect(page.getByRole('button',{name:'Record'})).toBeVisible();
+    await expect(page.locator('.record-mobile-dock').getByRole('button',{name:'Record',exact:true})).toBeVisible();
     const horizontalOverflow=await page.locator('.record-page').evaluate(element=>element.scrollWidth>element.clientWidth);
     expect(horizontalOverflow).toBe(false);
   });
