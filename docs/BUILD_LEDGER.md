@@ -195,3 +195,5 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - Direct vulnerable dependencies identified include jsPDF, SheetJS `xlsx`, Vite, React Router DOM and Zod. Repository source scan found no runtime imports of jsPDF, SheetJS or Tailwind Typography; Tailwind Typography is not configured as a plugin.
 - Unused vulnerable packages are being removed. Vite, React Router and Zod are being moved to patched major versions with compatible plugin/resolver updates. Compatible transitive fixes will be applied through npm's lockfile resolver.
 - This is a remediation-in-progress record, not a claim that the audit is clean. The final dependency audit and full CI must pass before certification.
+
+- Dependency bot retry: the first automated package resolution removed the unused vulnerable packages and upgraded direct packages, reducing the audit from 11 advisories to one high-severity `tar` advisory. Its push raced with concurrent feature-branch commits and was rejected; the remediation workflow now rebases before pushing and explicitly refreshes `tar`.
