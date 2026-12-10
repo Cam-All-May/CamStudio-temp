@@ -15,9 +15,10 @@
 
 ### Verification
 - Regression tests added for pitch correction, no-op strength, silence passthrough, stereo coherence and finite output.
-- CI verification: PENDING on this branch; no test/build result is claimed until GitHub Actions completes.
+- PASS: GitHub Actions main CI run [48608827618](https://github.com/Classic4440/CamStudio/actions/runs/48608827618) on merge commit `bac5961`: TypeScript, ESLint, unit tests, production build and offline-worker verification. Release gate [48608827675](https://github.com/Classic4440/CamStudio/actions/runs/48608827675) passed.
+- PASS: Android APK workflow [48608827845](https://github.com/Classic4440/CamStudio/actions/runs/48608827845) published the direct `CAM-Studio-debug.apk` asset to the `android-latest` pre-release.
 - NOT RUN: real-phone listening, latency, A/B audition, and subjective formant/artifact acceptance.
-- Cloudflare production deployment and Android APK publication are separate release gates and remain unverified.
+- SKIPPED: Cloudflare deploy job because `GITHUB_CLOUDFLARE_DEPLOY` is not enabled; production website is not verified as beta.8.
 
 ## 0.1.0-beta.4 — 7 December 2026
 

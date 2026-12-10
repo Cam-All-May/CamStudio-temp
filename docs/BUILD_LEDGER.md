@@ -137,4 +137,7 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - Output is a new rendered WAV asset on a separate soloed track. Original source media is retained; session undo restores the previous track/clip state.
 - Key detection is a suggestion only and requires a confidence threshold; ambiguous keys are not silently selected.
 - **Not implemented in beta.8:** live microphone pitch correction. Existing capture monitoring still applies the native track chain. A real-time AudioWorklet tuner is a separate task and must meet bounded processing, latency, glitch and physical-device acceptance criteria before being called live.
-- **Not verified yet:** CI, physical-device listening, latency, artifact quality, Android APK, Cloudflare deployment. Update these fields only from actual workflow/device results.
+- **PASS:** main CI run `48608827618` on merge commit `bac5961` (TypeScript, ESLint, unit tests, production build, offline-worker verification); release gate `48608827675`.
+- **PASS:** Android APK run `48608827845` published `CAM-Studio-debug.apk` to the `android-latest` pre-release.
+- **SKIPPED:** Cloudflare deploy job because `GITHUB_CLOUDFLARE_DEPLOY` is not enabled. Production website is not verified as beta.8.
+- **NOT RUN:** real-phone listening, latency, A/B audition, and subjective formant/artifact acceptance.
