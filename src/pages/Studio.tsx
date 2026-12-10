@@ -75,7 +75,7 @@ export default function Studio({onAction,editing=false}:Props){
             }}
             style={{touchAction:'none'}}
           ><ArrowUpDown size={12}/></button>
-          <div id="studio-mixer-dock" className="min-h-0 overflow-hidden rounded-lg border bg-panel" style={{height:layout.mixerHeight}}><Mixer onAction={onAction}/></div>
+          <div id="studio-mixer-dock" className="min-h-0 overflow-hidden rounded-lg border bg-panel" style={{height:layout.mixerHeight}}><Mixer onAction={onAction} docked/></div>
         </div>}
       </div>
       {layout.inspectorVisible&&<>
