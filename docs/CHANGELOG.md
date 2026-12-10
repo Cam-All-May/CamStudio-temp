@@ -21,8 +21,9 @@
 - Browser-level persistence/CAMX round-trip tests and physical-device audio acceptance.
 
 ### Verification
-- New project-library unit tests are added; CI is triggered by these commits and is pending.
-- No successful build, Android package, Cloudflare deployment, desktop browser review or physical-device audio result is claimed for this iteration.
+- **PASS:** GitHub Actions CI run [48622982342](https://github.com/Classic4440/CamStudio/actions/runs/48622982342) on commit `dd2bb4b`: TypeScript, ESLint, unit tests (including project-library contracts), production Vite build and offline-worker verification.
+- **PASS:** release metadata gate [48622982415](https://github.com/Classic4440/CamStudio/actions/runs/48622982415) on the same commit.
+- **NOT RUN:** Android APK packaging for this development branch, Cloudflare production deployment, desktop browser visual review, CAMX round-trip in a browser, real-phone recording and headphone-monitor acceptance. No production deployment is claimed.
 - Beta.10 remains a development build and must not be treated as a production release.
 
 ## 0.1.0-beta.9 — 10 December 2026 (in progress)
