@@ -1,6 +1,6 @@
 import { describe,it } from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeProjectName,sortProjects,clampInspectorWidth } from '@/lib/projectLibrary';
+import { normalizeProjectName,sortProjects,clampInspectorWidth,reorderById } from '@/lib/projectLibrary';
 
 describe('project library operations',()=>{
   it('normalizes names without changing project identity',()=>{
