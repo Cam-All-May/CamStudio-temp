@@ -171,3 +171,5 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - Automated tests have been added but the latest workflow results are pending.
 - Desktop/browser visual acceptance, physical Android testing, real microphone/headphone monitoring, CAMX round-trip and Cloudflare production deployment remain NOT RUN for this iteration.
 - This branch is not a released or production-verified Beta.10 build.
+
+- **Desktop inspector sizing:** Studio/Edit now provides a keyboard-accessible separator with pointer resizing, bounded width and local persistence. Inspector content follows the allocated width. Automated bounds tests cover minimum, maximum, normal and invalid numeric values; actual desktop pointer/keyboard interaction remains pending browser acceptance.
