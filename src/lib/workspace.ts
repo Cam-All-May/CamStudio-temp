@@ -61,17 +61,21 @@ function read(storage: StorageLike, key: string): WorkspaceLayout | null {
 }
 
 export function readWorkspaceLayout(storage: StorageLike = localStorage): WorkspaceLayout {
-  const active = read(storage, ACTIVE_KEY);
-  if (active) return active;
-  return normalizeWorkspaceLayout({
-    inspectorVisible: storage.getItem('cam-inspector') !== 'false',
-    inspectorWidth: Number(storage.getItem('cam-inspector-width') ?? 280),
-    sidebarCollapsed: storage.getItem('cam-sidebar-collapsed') === 'true',
-    sidebarWidth: Number(storage.getItem('cam-sidebar-width') ?? 76),
-    focusMode: storage.getItem('cam-focus-mode') === 'true',
-    mixerVisible: storage.getItem('cam-mixer-visible') === 'true',
-    mixerHeight: Number(storage.getItem('cam-mixer-height') ?? 220),
-  });
+  try {
+    const active = read(storage, ACTIVE_KEY);
+    if (active) return active;
+    return normalizeWorkspaceLayout({
+      inspectorVisible: storage.getItem('cam-inspector') !== 'false',
+      inspectorWidth: Number(storage.getItem('cam-inspector-width') ?? 280),
+      sidebarCollapsed: storage.getItem('cam-sidebar-collapsed') === 'true',
+      sidebarWidth: Number(storage.getItem('cam-sidebar-width') ?? 76),
+      focusMode: storage.getItem('cam-focus-mode') === 'true',
+      mixerVisible: storage.getItem('cam-mixer-visible') === 'true',
+      mixerHeight: Number(storage.getItem('cam-mixer-height') ?? 220),
+    });
+  } catch {
+    return { ...DEFAULT_WORKSPACE_LAYOUT };
+  }
 }
 
 export function readSavedWorkspaceLayout(storage: StorageLike = localStorage): WorkspaceLayout | null {
