@@ -23,8 +23,6 @@ export default function TrackHeader({track,index}:Props){
   };
   return <div
     className={`sticky left-0 z-20 flex h-[108px] w-[220px] shrink-0 flex-col justify-center border-b border-r bg-panel px-3 ${s.selectedTrack===track.id?'bg-raised':''}`}
-    draggable={!s.recording&&!s.busy}
-    onDragStart={startDrag}
     onDragOver={e=>e.preventDefault()}
     onDrop={drop}
     onClick={()=>s.selectTrack(track.id)}
