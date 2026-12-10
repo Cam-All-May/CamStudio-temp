@@ -1,7 +1,7 @@
 export type ProjectSort = 'recent' | 'oldest' | 'name';
 
 export function normalizeProjectName(value:string):string {
-  const name=value.trim().replace(/\s+/g,' ');
+  const name=value.replace(/[\u0000-\u001F\u007F]/g,' ').trim().replace(/\s+/g,' ');
   if(!name)throw new Error('Project name cannot be empty.');
   if(name.length>100)throw new Error('Project names must be 100 characters or fewer.');
   return name;
@@ -10,7 +10,8 @@ export function normalizeProjectName(value:string):string {
 export function sortProjects<T extends {name:string;updatedAt:string}>(projects:T[],sort:ProjectSort):T[] {
   return [...projects].sort((a,b)=>{
     if(sort==='name')return a.name.localeCompare(b.name,undefined,{sensitivity:'base'});
-    const byDate=a.updatedAt.localeCompare(b.updatedAt);
+    const aTime=Date.parse(a.updatedAt),bTime=Date.parse(b.updatedAt);
+    const byDate=(Number.isFinite(aTime)?aTime:0)-(Number.isFinite(bTime)?bTime:0);
     return sort==='oldest'?byDate:-byDate;
   });
 }
@@ -28,4 +29,14 @@ export function reorderById<T extends {id:string}>(items:T[],fromId:string,toId:
   const [moved]=next.splice(from,1);
   next.splice(to,0,moved);
   return next;
+}
+
+export function parsePinnedProjects(raw:string|null):string[] {
+  try {
+    const parsed:unknown=JSON.parse(raw??'[]');
+    if(!Array.isArray(parsed))return [];
+    return [...new Set(parsed.filter((id):id is string=>typeof id==='string'&&id.length>0))];
+  } catch {
+    return [];
+  }
 }
