@@ -44,7 +44,8 @@ export default function App(){
   };
   const applyPreset=(preset:string)=>{
     if(preset==='editing')applyWorkspace({...DEFAULT_WORKSPACE_LAYOUT,inspectorWidth:340});
-    else if(preset==='mixing')applyWorkspace({...DEFAULT_WORKSPACE_LAYOUT,inspectorVisible:false,mixerVisible:true,mixerHeight:280});\n    else if(preset==='focus')applyWorkspace({...DEFAULT_WORKSPACE_LAYOUT,sidebarCollapsed:true,focusMode:true,inspectorVisible:false,mixerVisible:false});
+    else if(preset==='mixing')applyWorkspace({...DEFAULT_WORKSPACE_LAYOUT,inspectorVisible:false,mixerVisible:true,mixerHeight:280});
+    else if(preset==='focus')applyWorkspace({...DEFAULT_WORKSPACE_LAYOUT,sidebarCollapsed:true,focusMode:true,inspectorVisible:false,mixerVisible:false});
     else if(preset==='compact')applyWorkspace({...DEFAULT_WORKSPACE_LAYOUT,sidebarCollapsed:true,inspectorWidth:260});
     else applyWorkspace({...DEFAULT_WORKSPACE_LAYOUT});
   };
