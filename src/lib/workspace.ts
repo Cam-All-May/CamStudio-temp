@@ -41,7 +41,12 @@ function read(storage: StorageLike, key: string): WorkspaceLayout | null {
   }
 }
 
-export function clampMixerHeight(value: number): number {\n  if (!Number.isFinite(value)) return 220;\n  return Math.round(Math.max(140, Math.min(420, value)));\n}\n\nexport function readWorkspaceLayout(storage: StorageLike = localStorage): WorkspaceLayout {
+export function clampMixerHeight(value: number): number {
+  if (!Number.isFinite(value)) return 220;
+  return Math.round(Math.max(140, Math.min(420, value)));
+}
+
+export function readWorkspaceLayout(storage: StorageLike = localStorage): WorkspaceLayout {
   const active = read(storage, ACTIVE_KEY);
   if (active) return active;
   return normalizeWorkspaceLayout({
@@ -62,7 +67,9 @@ export function writeWorkspaceLayout(layout: WorkspaceLayout, storage: StorageLi
   storage.setItem('cam-inspector', String(safe.inspectorVisible));
   storage.setItem('cam-inspector-width', String(safe.inspectorWidth));
   storage.setItem('cam-sidebar-collapsed', String(safe.sidebarCollapsed));
-  storage.setItem('cam-focus-mode', String(safe.focusMode));\n  storage.setItem('cam-mixer-visible', String(safe.mixerVisible));\n  storage.setItem('cam-mixer-height', String(safe.mixerHeight));
+  storage.setItem('cam-focus-mode', String(safe.focusMode));
+  storage.setItem('cam-mixer-visible', String(safe.mixerVisible));
+  storage.setItem('cam-mixer-height', String(safe.mixerHeight));
   return safe;
 }
 
