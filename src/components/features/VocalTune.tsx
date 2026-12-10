@@ -51,7 +51,7 @@ export default function VocalTune(){
    const channels=Array.from({length:Math.min(2,decoded.numberOfChannels)},(_,channel)=>decoded.getChannelData(channel).slice(start,end));
    const tuned=await tuneChannels(channels,decoded.sampleRate,{root,scale,strength:strength/100,retuneMs:retune});
    const output=new OfflineAudioContext(tuned.length, tuned[0].length, decoded.sampleRate).createBuffer(tuned.length,tuned[0].length,decoded.sampleRate);
-   tuned.forEach((samples,index)=>output.copyToChannel(samples,index));
+   tuned.forEach((samples,index)=>output.getChannelData(index).set(samples));
    const blob=encodeWav(output,24);
    const name=clip.name.replace(/\.[^.]+$/,'')+' · Tuned.wav';
    const rendered=await importAudio(blob,name,'rendered');
