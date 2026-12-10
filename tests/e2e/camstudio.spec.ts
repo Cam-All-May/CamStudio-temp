@@ -145,7 +145,6 @@ test.describe('CAM Studio Beta.10 browser acceptance',()=>{
     await page.getByRole('button',{name:/Stop Source preview/}).click();
 
     await page.goto('/library');
-    await page.getByRole('button',{name:'Rename '+(await page.getByRole('button',{name:/Rename/}).first().getAttribute('aria-label')||'')}).count().catch(()=>{});
     await page.getByRole('button',{name:/^Rename /}).first().click();
     const renameDialog=page.getByRole('dialog');
     await renameDialog.getByLabel('Source label').fill('Browser QA dry take');
