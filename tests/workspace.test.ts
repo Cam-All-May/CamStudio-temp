@@ -32,7 +32,14 @@ describe('workspace layout persistence',()=>{
     saveWorkspaceLayout(layout,storage);
     assert.deepEqual(readSavedWorkspaceLayout(storage),layout);
   });
-  it('migrates legacy inspector and shell preferences when no layout exists',()=>{\n    const storage=memoryStorage();\n    storage.setItem('cam-inspector','false');\n    storage.setItem('cam-inspector-width','390');\n    storage.setItem('cam-sidebar-collapsed','true');\n    assert.deepEqual(readWorkspaceLayout(storage),{sidebarCollapsed:true,focusMode:false,inspectorVisible:false,inspectorWidth:390});\n  });\n  it('recovers from corrupt persisted JSON without throwing',()=>{
+  it('migrates legacy inspector and shell preferences when no layout exists',()=>{
+    const storage=memoryStorage();
+    storage.setItem('cam-inspector','false');
+    storage.setItem('cam-inspector-width','390');
+    storage.setItem('cam-sidebar-collapsed','true');
+    assert.deepEqual(readWorkspaceLayout(storage),{sidebarCollapsed:true,focusMode:false,inspectorVisible:false,inspectorWidth:390});
+  });
+  it('recovers from corrupt persisted JSON without throwing',()=>{
     const storage=memoryStorage();
     storage.setItem('cam-workspace-layout','{not-json');
     storage.setItem('cam-workspace-saved','null');
