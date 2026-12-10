@@ -15,7 +15,7 @@ const server = await createServer({
 });
 
 try {
-  for (const file of ['/tests/domain.test.ts', '/tests/offline.test.ts', '/tests/livewave.test.ts', '/tests/native.test.ts', '/tests/release.test.ts']) {
+  for (const file of ['/tests/domain.test.ts', '/tests/offline.test.ts', '/tests/livewave.test.ts', '/tests/native.test.ts', '/tests/release.test.ts', '/tests/snap.test.ts']) {
     await server.ssrLoadModule(file);
   }
 } catch (error) {
