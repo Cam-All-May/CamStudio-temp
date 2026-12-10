@@ -1,11 +1,12 @@
 import { useEffect,useState } from 'react';
-import { Plus,Search,ArrowUpRight,FolderOpen,Clock,HardDrive,Archive,Copy,Trash2,Star,AudioLines,LayoutGrid,List, X, Check } from 'lucide-react';
+import { Plus,Search,ArrowUpRight,FolderOpen,Clock,HardDrive,Archive,Copy,Trash2,Star,AudioLines,LayoutGrid,List,Check } from 'lucide-react';
 import { toast } from 'sonner';
 import { useSession } from '@/hooks/useSession';
 import { listProjects,saveProject,purgeProject } from '@/lib/storage';
 import { TEMPLATES } from '@/constants/defaults';
 import { uid } from '@/lib/utils';
 import { normalizeProjectName,parsePinnedProjects,sortProjects } from '@/lib/projectLibrary';
+import Modal from '@/components/features/Modal';
 import type { Project } from '@/types/project';
 
 interface Props {onAction:(a:string)=>void}
@@ -125,14 +126,11 @@ export default function Home({onAction}:Props){
       </aside>
     </div>
 
-    {renameTarget&&<div className="modal-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)closeRename();}}>
-      <section className="modal-content surface p-5" role="dialog" aria-modal="true" aria-labelledby="rename-project-title">
-        <div className="mb-4 flex items-start justify-between gap-4"><div><p className="eyebrow mb-1">Project library</p><h2 id="rename-project-title" className="text-lg font-semibold">Rename session</h2><p className="mt-1 text-xs text-subtle">Only the project label changes. Project ID, clips and source media stay intact.</p></div><button className="icon-btn" aria-label="Close rename dialog" onClick={closeRename} disabled={renaming}><X size={17}/></button></div>
-        <form onSubmit={submitRename}>
-          <label className="field"><span>Session name</span><input autoFocus autoComplete="off" maxLength={100} required value={renameValue} onChange={e=>setRenameValue(e.target.value)} placeholder="Give this session a name"/></label>
-          <div className="mt-5 flex justify-end gap-2"><button type="button" className="btn" onClick={closeRename} disabled={renaming}>Cancel</button><button type="submit" className="btn-primary" disabled={renaming||!renameValue.trim()}>{renaming?'Saving…':<><Check size={15}/>Save name</>}</button></div>
-        </form>
-      </section>
-    </div>}
+    <Modal open={!!renameTarget} onClose={closeRename} title="Rename session" description="Only the project label changes. Project ID, clips and source media stay intact.">
+      <form onSubmit={submitRename}>
+        <label className="field"><span>Session name</span><input autoFocus autoComplete="off" maxLength={100} required value={renameValue} onChange={e=>setRenameValue(e.target.value)} placeholder="Give this session a name"/></label>
+        <div className="mt-5 flex justify-end gap-2"><button type="button" className="btn" onClick={closeRename} disabled={renaming}>Cancel</button><button type="submit" className="btn-primary" disabled={renaming||!renameValue.trim()}>{renaming?'Saving…':<><Check size={15}/>Save name</>}</button></div>
+      </form>
+    </Modal>
   </div>;
 }
