@@ -8,7 +8,7 @@
 import { SCALE_INTERVALS, snapContour, trackPitch } from './pitch';
 import { resynthesize } from './psola';
 
-export type SnapScaleName = 'major' | 'minor';
+export type SnapScaleName = keyof typeof SCALE_INTERVALS;
 
 export interface SnapEngineOptions {
   /** Pitch class of the key, 0 = C ... 11 = B. */
@@ -68,4 +68,25 @@ export function snapSamples(x: Float32Array, sr: number, o: SnapEngineOptions): 
     out.set(y.subarray(a - start, a - start + (b - a)), a);
   }
   return out;
+}
+
+
+/** Tune linked channels from one shared mono pitch analysis, preserving stereo image and timing. */
+export function snapChannels(channels: Float32Array[], sr: number, options: SnapEngineOptions): Float32Array[] {
+  if (!channels.length) throw new Error('At least one audio channel is required.');
+  const length = channels[0].length;
+  if (channels.some((channel) => channel.length !== length)) throw new Error('Audio channels must have matching lengths.');
+  if (!Number.isFinite(sr) || sr < 8000 || sr > 192000) throw new Error('Unsupported sample rate.');
+  if (!Number.isFinite(options.root) || options.root < 0 || options.root > 11) throw new Error('Key root must be between C and B.');
+  if (!SCALE_INTERVALS[options.scale]) throw new Error('Unsupported musical scale.');
+  if (!Number.isFinite(options.strength)) throw new Error('Correction strength must be finite.');
+  if (!length || options.strength <= 0) return channels;
+  const mono = new Float32Array(length);
+  for (const channel of channels) for (let i = 0; i < length; i++) mono[i] += channel[i] / channels.length;
+  const strength = Math.min(1, Math.max(0, options.strength));
+  const scale = SCALE_INTERVALS[options.scale].map((interval) => (options.root + interval) % 12);
+  const track = trackPitch(mono, sr);
+  if (!track.f0.some((f) => f > 0)) return channels;
+  const target = snapContour(track, { scale, retune: Math.max(0.001, (options.retuneMs ?? 20) / 1000), strength });
+  return channels.map((channel) => resynthesize(channel, sr, track, target, { formant: 1, voicedOnly: false }));
 }
