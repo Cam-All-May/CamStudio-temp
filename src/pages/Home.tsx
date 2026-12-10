@@ -10,6 +10,7 @@ import Modal from '@/components/features/Modal';
 import type { Project } from '@/types/project';
 
 interface Props {onAction:(a:string)=>void}
+type PendingProjectAction={project:Project;action:'archive'|'purge'};
 
 export default function Home({onAction}:Props){
   const s=useSession();
@@ -22,6 +23,7 @@ export default function Home({onAction}:Props){
   const [renameTarget,setRenameTarget]=useState<Project|null>(null);
   const [renameValue,setRenameValue]=useState('');
   const [renaming,setRenaming]=useState(false);
+  const [pendingAction,setPendingAction]=useState<PendingProjectAction|null>(null);
 
   useEffect(()=>{let active=true;listProjects().then(items=>{if(active)setList(items);}).catch(e=>toast.error(e.message));return()=>{active=false;};},[refresh,s.saveState]);
 
@@ -52,6 +54,26 @@ export default function Home({onAction}:Props){
     finally{setRenaming(false);}
   };
 
+  const confirmProjectAction=async()=>{
+    if(!pendingAction)return;
+    if(s.recording||s.busy){toast.warning('Finish the active audio operation first.');return;}
+    const pending=pendingAction;
+    setPendingAction(null);
+    try{
+      if(pending.action==='purge'){
+        await purgeProject(pending.project.id);
+        setRefresh(value=>value+1);
+        toast.success('Project manifest removed. Original media bytes remain stored.');
+      }else{
+        const next={...pending.project,archived:!pending.project.archived,updatedAt:new Date().toISOString()};
+        if(next.id===s.project.id)s.commit('Archive / restore',{archived:next.archived});
+        else await saveProject(next);
+        setRefresh(value=>value+1);
+        toast.success(next.archived?'Project archived. Source media is unchanged.':'Project restored.');
+      }
+    }catch(error){toast.error(error instanceof Error?error.message:'Project action failed.');}
+  };
+
   const act=(p:Project,action:string)=>{
     if(s.recording||s.busy){toast.warning('Finish the active audio operation first.');return;}
     if(action==='pin'){
@@ -65,14 +87,10 @@ export default function Home({onAction}:Props){
     }
     if(action==='purge'){
       if(p.id===s.project.id){toast.info('Open a different project before permanently deleting this project manifest.');return;}
-      if(confirm(`Permanently delete the manifest for “${p.name}”? Source media is retained; export a backup first.`))purgeProject(p.id).then(()=>setRefresh(r=>r+1)).catch(e=>toast.error(e.message));
+      setPendingAction({project:p,action:'purge'});
       return;
     }
-    if(confirm(`${p.archived?'Restore':'Archive'} “${p.name}”? No source media will be deleted.`)){
-      const next={...p,archived:!p.archived,updatedAt:new Date().toISOString()};
-      if(p.id===s.project.id)s.commit('Archive / restore',{archived:next.archived});
-      else saveProject(next).then(()=>setRefresh(r=>r+1)).catch(e=>toast.error(e.message));
-    }
+    if(action==='archive'){setPendingAction({project:p,action:'archive'});return;}
   };
 
   const layoutButton=(next:'list'|'grid')=>{setLayout(next);localStorage.setItem('cam-project-layout',next);};
@@ -131,6 +149,14 @@ export default function Home({onAction}:Props){
         <label className="field"><span>Session name</span><input autoFocus autoComplete="off" maxLength={100} required value={renameValue} onChange={e=>setRenameValue(e.target.value)} placeholder="Give this session a name"/></label>
         <div className="mt-5 flex justify-end gap-2"><button type="button" className="btn" onClick={closeRename} disabled={renaming}>Cancel</button><button type="submit" className="btn-primary" disabled={renaming||!renameValue.trim()}>{renaming?'Saving…':<><Check size={15}/>Save name</>}</button></div>
       </form>
+    </Modal>
+    <Modal
+      open={!!pendingAction}
+      onClose={()=>setPendingAction(null)}
+      title={pendingAction?.action==='purge'?'Remove project manifest?':pendingAction?.project.archived?'Restore archived session?':'Archive session?'}
+      description={pendingAction?.action==='purge'?'This removes the project manifest and recovery record only. Original source media bytes remain stored; export a CAMX backup first.':'Archiving hides this session from the active list. You can restore it later; source media is not deleted.'}
+    >
+      {pendingAction&&<div className="space-y-4"><p className="text-sm font-medium">{pendingAction.project.name}</p><div className="flex justify-end gap-2"><button className="btn" onClick={()=>setPendingAction(null)}>Cancel</button><button className="btn-primary" onClick={()=>void confirmProjectAction()} disabled={s.busy||s.recording}>{pendingAction.action==='purge'?'Remove manifest':pendingAction.project.archived?'Restore session':'Archive session'}</button></div></div>}
     </Modal>
   </div>;
 }
