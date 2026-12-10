@@ -5,6 +5,8 @@ export interface WorkspaceLayout {
   focusMode: boolean;
   inspectorVisible: boolean;
   inspectorWidth: number;
+  mixerVisible: boolean;
+  mixerHeight: number;
 }
 
 export const DEFAULT_WORKSPACE_LAYOUT: WorkspaceLayout = {
@@ -12,11 +14,18 @@ export const DEFAULT_WORKSPACE_LAYOUT: WorkspaceLayout = {
   focusMode: false,
   inspectorVisible: true,
   inspectorWidth: 280,
+  mixerVisible: false,
+  mixerHeight: 220,
 };
 
 const ACTIVE_KEY = 'cam-workspace-layout';
 const SAVED_KEY = 'cam-workspace-saved';
 type StorageLike = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+
+export function clampMixerHeight(value: number): number {
+  if (!Number.isFinite(value)) return 220;
+  return Math.round(Math.max(140, Math.min(420, value)));
+}
 
 export function normalizeWorkspaceLayout(value: unknown): WorkspaceLayout {
   if (!value || typeof value !== 'object') return { ...DEFAULT_WORKSPACE_LAYOUT };
@@ -26,6 +35,8 @@ export function normalizeWorkspaceLayout(value: unknown): WorkspaceLayout {
     focusMode: typeof candidate.focusMode === 'boolean' ? candidate.focusMode : false,
     inspectorVisible: typeof candidate.inspectorVisible === 'boolean' ? candidate.inspectorVisible : true,
     inspectorWidth: clampInspectorWidth(Number(candidate.inspectorWidth ?? 280)),
+    mixerVisible: typeof candidate.mixerVisible === 'boolean' ? candidate.mixerVisible : false,
+    mixerHeight: clampMixerHeight(Number(candidate.mixerHeight ?? 220)),
   };
 }
 
@@ -41,11 +52,6 @@ function read(storage: StorageLike, key: string): WorkspaceLayout | null {
   }
 }
 
-export function clampMixerHeight(value: number): number {
-  if (!Number.isFinite(value)) return 220;
-  return Math.round(Math.max(140, Math.min(420, value)));
-}
-
 export function readWorkspaceLayout(storage: StorageLike = localStorage): WorkspaceLayout {
   const active = read(storage, ACTIVE_KEY);
   if (active) return active;
@@ -54,6 +60,8 @@ export function readWorkspaceLayout(storage: StorageLike = localStorage): Worksp
     inspectorWidth: Number(storage.getItem('cam-inspector-width') ?? 280),
     sidebarCollapsed: storage.getItem('cam-sidebar-collapsed') === 'true',
     focusMode: storage.getItem('cam-focus-mode') === 'true',
+    mixerVisible: storage.getItem('cam-mixer-visible') === 'true',
+    mixerHeight: Number(storage.getItem('cam-mixer-height') ?? 220),
   });
 }
 
