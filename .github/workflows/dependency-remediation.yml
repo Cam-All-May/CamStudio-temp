@@ -71,9 +71,17 @@ jobs:
             exit 0
           fi
           git commit -m "chore(deps): remediate audited dependency vulnerabilities"
-          git fetch origin feature/beta9-desktop-ux
-          git rebase origin/feature/beta9-desktop-ux
-          git push origin HEAD:feature/beta9-desktop-ux
+          for attempt in 1 2 3 4 5; do
+            git fetch origin feature/beta9-desktop-ux
+            git rebase origin/feature/beta9-desktop-ux || { git rebase --abort; exit 1; }
+            if git push origin HEAD:feature/beta9-desktop-ux; then
+              exit 0
+            fi
+            echo "Branch moved during push; rebasing and retrying ($attempt/5)."
+            sleep 2
+          done
+          echo "::error::Could not push the dependency lockfile after five rebase attempts."
+          exit 1
 
       - name: Dispatch verification workflows for bot-authored commit
         env:
