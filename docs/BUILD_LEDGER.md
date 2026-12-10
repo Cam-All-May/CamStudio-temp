@@ -173,3 +173,4 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - This branch is not a released or production-verified Beta.10 build.
 
 - **Desktop inspector sizing:** Studio/Edit now provides a keyboard-accessible separator with pointer resizing, bounded width and local persistence. Inspector content follows the allocated width. Automated bounds tests cover minimum, maximum, normal and invalid numeric values; actual desktop pointer/keyboard interaction remains pending browser acceptance.
+- **Save As workflow:** Duplicate session now creates and opens an independent project copy using a safe default “(copy)” name instead of invoking a browser-native prompt. The user can rename the copy later from Home; source project and source media remain intact.
