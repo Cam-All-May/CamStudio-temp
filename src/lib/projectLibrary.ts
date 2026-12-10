@@ -20,7 +20,7 @@ export function clampInspectorWidth(value:number):number {
   return Math.round(Math.max(220,Math.min(420,value)));
 }
 
-export function reorderProjects<T extends {id:string}>(items:T[],fromId:string,toId:string):T[] {
+export function reorderById<T extends {id:string}>(items:T[],fromId:string,toId:string):T[] {
   const next=[...items];
   const from=next.findIndex(item=>item.id===fromId);
   const to=next.findIndex(item=>item.id===toId);
