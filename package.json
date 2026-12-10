@@ -107,5 +107,8 @@
     "typescript": "^5.5.3",
     "typescript-eslint": "^8.0.1",
     "vite": "^8.4.2"
+  },
+  "overrides": {
+    "tar": "8.0.2"
   }
 }
