@@ -26,6 +26,6 @@ export default function CommandPalette({open,onClose,onAction}:Props){
       {tracks.map(track=><button key={track.id} className="flex min-h-[44px] w-full items-center gap-3 rounded px-3 text-sm hover:bg-raised" onClick={()=>{s.selectTrack(track.id);onAction('vocals');onClose();}}><span className={track.color}>●</span>{track.name}<span className="ml-auto text-xs text-subtle">Track</span></button>)}
       {!results.length&&!tracks.length&&<p className="p-3 text-sm text-subtle">No matching action or track. Try “record”, “play” or “export”.</p>}
     </div>
-    <p className="mt-4 border-t pt-3 text-[11px] text-subtle">Space plays or pauses · Enter stops · Ctrl / Cmd + K opens this command center.</p>
+    <p className="mt-4 border-t pt-3 text-[11px] text-subtle">Space plays or pauses · Enter stops · Alt + ↑ / ↓ reorders the selected track · Ctrl / Cmd + K opens this command center.</p>
   </Modal>;
 }
