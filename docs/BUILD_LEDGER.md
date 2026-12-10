@@ -197,3 +197,5 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - This is a remediation-in-progress record, not a claim that the audit is clean. The final dependency audit and full CI must pass before certification.
 
 - Dependency bot retry: the first automated package resolution removed the unused vulnerable packages and upgraded direct packages, reducing the audit from 11 advisories to one high-severity `tar` advisory. Its push raced with concurrent feature-branch commits and was rejected; the remediation workflow now rebases before pushing and explicitly refreshes `tar`.
+
+- The remaining `tar@7.5.24` advisory comes from `@capacitor/cli@8.6.3` (`tar: ^7.5.3`). The CLI's 8.6.3 template extractor calls the promise-based `extract({ file, cwd })` API. A targeted `tar@8.0.2` override is being tested rather than a Capacitor 9 migration, which would change the supported Node/Android toolchain. The override remains provisional until clean audit and Android sync checks.
