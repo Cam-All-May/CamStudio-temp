@@ -50,6 +50,7 @@ export default function Library({onAction}:Props){
   };
   const removeReference=()=>{
     if(!pendingRemove)return;
+    if(s.project.clips.some(clip=>clip.assetId===pendingRemove.id)){toast.warning('This source is now used by a timeline clip. Remove the clip first.');setPendingRemove(null);return;}
     s.commit('Remove asset reference',{assetIds:s.project.assetIds.filter(id=>id!==pendingRemove.id)});
     toast.success('Source removed from this project manifest. Stored original bytes are retained.');
     setPendingRemove(null);
