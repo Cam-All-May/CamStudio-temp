@@ -150,3 +150,24 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - Long build identifiers wrap rather than overflowing narrow cards.
 - **Not yet verified:** CI, production build, visual rendering at desktop/tablet/mobile widths, and Android display. Do not describe beta.9 as released or deployed.
 - Planned branch scope: desktop workspace/navigation redesign, safe project renaming, project-library improvements, and workspace layout controls. Preserve existing project IDs, local media, CAMX compatibility and mobile workflows.
+
+
+## 0.1.0-beta.10 — feature completion in progress (10 December 2026)
+
+### Implemented in current development iteration
+- Project library rename now uses an in-app accessible dialog instead of browser prompt. Active project rename uses the undoable session commit path; inactive project rename uses the verified IndexedDB save path.
+- Project library now supports persistent list/grid layout, recent/oldest/name sorting, search, pinning, archived filtering, duplication, archive/restore and safe manifest-only deletion.
+- Added `src/lib/projectLibrary.ts` with pure name-normalization and stable sorting functions.
+- Added `tests/project-library.test.ts` and registered it in `scripts/run-tests.mjs`.
+- CI and release-spec workflows trigger on every branch push; Cloudflare production deployment is still restricted to pushes to main after verification.
+
+### Data-safety contract
+- No IndexedDB schema migration was made.
+- Project IDs and asset IDs are unchanged by rename.
+- Source media blobs are not rewritten or deleted by rename, duplicate, archive or manifest-only removal.
+- CAMX archive format and dry MediaRecorder capture contract are unchanged.
+
+### Verification status
+- Automated tests have been added but the latest workflow results are pending.
+- Desktop/browser visual acceptance, physical Android testing, real microphone/headphone monitoring, CAMX round-trip and Cloudflare production deployment remain NOT RUN for this iteration.
+- This branch is not a released or production-verified Beta.10 build.
