@@ -1,11 +1,17 @@
 import { describe,it } from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeProjectName,sortProjects,clampInspectorWidth,reorderById } from '@/lib/projectLibrary';
+import { normalizeProjectName,parsePinnedProjects,sortProjects,clampInspectorWidth,reorderById } from '@/lib/projectLibrary';
 
 describe('project library operations',()=>{
   it('normalizes names without changing project identity',()=>{
     assert.equal(normalizeProjectName('  Late   Night   Session  '),'Late Night Session');
     assert.equal(normalizeProjectName('A'.repeat(100)),'A'.repeat(100));
+    assert.equal(normalizeProjectName('Cam\u0000\n Session'),'Cam Session');
+  });
+  it('parses pinned ids defensively and removes duplicates',()=>{
+    assert.deepEqual(parsePinnedProjects('["a","a",4,null,"b"]'),['a','b']);
+    assert.deepEqual(parsePinnedProjects('{bad'),[]);
+    assert.deepEqual(parsePinnedProjects('{"a":1}'),[]);
   });
   it('rejects empty and overlong project names',()=>{
     assert.throws(()=>normalizeProjectName('   '),/cannot be empty/);
