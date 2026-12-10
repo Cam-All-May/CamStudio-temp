@@ -6,6 +6,7 @@ import { useSession } from '@/hooks/useSession';
 import { supabase, supabaseConfigured } from '@/lib/supabase';
 import { listCloudProjects, restoreCloudProject, saveCloudProject, type CloudProjectRow } from '@/lib/cloud';
 import { SharedAssetLibraryPanel } from './SharedAssetLibraryPanel';
+import Modal from '@/components/features/Modal';
 
 function formatTransferSize(bytes: number): string {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -21,6 +22,8 @@ export default function CloudAccountPanel() {
   const [busy, setBusy] = useState(false);
   const [projects, setProjects] = useState<CloudProjectRow[]>([]);
   const [showSignup, setShowSignup] = useState(false);
+  const [pendingSave,setPendingSave]=useState(false);
+  const [pendingRestore,setPendingRestore]=useState<CloudProjectRow|null>(null);
 
   useEffect(() => {
     if (!supabase) return;
@@ -74,14 +77,21 @@ export default function CloudAccountPanel() {
     } finally { setBusy(false); }
   };
 
-  const saveCloud = async () => {
+  const estimatedBytes = [...s.assets.values()].reduce((total, asset) => total + Math.max(0, asset.size), 0);
+
+  const saveCloud = () => {
     if (!session?.user || busy || s.recording || s.busy) return;
-    const estimatedBytes = [...s.assets.values()].reduce((total, asset) => total + Math.max(0, asset.size), 0);
-    if (estimatedBytes > 0 && !window.confirm(`Save “${s.project.name}” to private cloud storage? Up to ${formatTransferSize(estimatedBytes)} of original audio may upload. This uses your internet data and Supabase storage quota.`)) return;
+    setPendingSave(true);
+  };
+
+  const confirmSaveCloud = async () => {
+    const user = session?.user;
+    if (!user || busy || s.recording || s.busy) return;
+    setPendingSave(false);
     setBusy(true);
     try {
       await s.save();
-      const result = await saveCloudProject(session.user, s.project, s.assets);
+      const result = await saveCloudProject(user, s.project, s.assets);
       toast.success(`Cloud snapshot saved · revision ${result.revision} · ${result.sourceCount} sources verified.`);
       setProjects(await listCloudProjects());
     } catch (error) {
@@ -89,10 +99,16 @@ export default function CloudAccountPanel() {
     } finally { setBusy(false); }
   };
 
-  const restore = async (row: CloudProjectRow) => {
+  const restore = (row: CloudProjectRow) => {
+    if (!session?.user || busy || s.recording || s.busy) return;
+    setPendingRestore(row);
+  };
+
+  const confirmRestore = async () => {
     const user = session?.user;
-    if (!user || busy || s.recording || s.busy) return;
-    if (!confirm(`Restore “${row.project_name}” as a separate local copy? Existing local work will not be overwritten.`)) return;
+    if (!user || !pendingRestore || busy || s.recording || s.busy) return;
+    const row = pendingRestore;
+    setPendingRestore(null);
     setBusy(true);
     try {
       const project = await restoreCloudProject(row, user.id);
@@ -128,5 +144,11 @@ export default function CloudAccountPanel() {
     </div>
     <SharedAssetLibraryPanel />
     <p className="mt-4 text-[10px] leading-relaxed text-subtle">Cloud storage is not a replacement for an external CAMX backup. Sign-out stops cloud access but does not delete local data or revoke already downloaded copies.</p>
+    <Modal open={pendingSave} onClose={()=>setPendingSave(false)} title="Save a private cloud snapshot?" description="This is a manual upload. Local autosave remains active and original local media is retained.">
+      <div className="space-y-4"><p className="text-sm">Project: <strong>{s.project.name}</strong></p><p className="text-xs text-subtle">Up to {formatTransferSize(estimatedBytes)} of original source audio may upload. This uses your internet data and Supabase storage quota. SHA-256 checks are performed on the uploaded sources.</p><div className="flex justify-end gap-2"><button className="btn" onClick={()=>setPendingSave(false)}>Cancel</button><button className="btn-primary" onClick={()=>void confirmSaveCloud()} disabled={busy||s.recording||s.busy}>Upload private snapshot</button></div></div>
+    </Modal>
+    <Modal open={!!pendingRestore} onClose={()=>setPendingRestore(null)} title="Restore cloud project as a separate copy?" description="The existing local project will not be overwritten. A verified copy will be created and opened locally.">
+      {pendingRestore&&<div className="space-y-4"><p className="text-sm font-medium">{pendingRestore.project_name}</p><div className="flex justify-end gap-2"><button className="btn" onClick={()=>setPendingRestore(null)}>Cancel</button><button className="btn-primary" onClick={()=>void confirmRestore()} disabled={busy||s.recording||s.busy}>Restore separate copy</button></div></div>}
+    </Modal>
   </section>;
 }
