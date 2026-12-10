@@ -65,9 +65,28 @@ test.describe('CAM Studio Beta.10 browser acceptance',()=>{
     await page.getByRole('button',{name:'Duplicate Browser QA Session'}).click();
     await expect(page.getByRole('heading',{name:'Browser QA Session (copy)'})).toBeVisible();
     await page.getByRole('button',{name:'Pin Browser QA Session',exact:true}).click();
-    await page.getByLabel('Sort and filter sessions').selectOption('pinned');
+    const filter=page.getByLabel('Sort and filter sessions');
+    await filter.selectOption('pinned');
     await expect(page.getByRole('heading',{name:'Browser QA Session'})).toBeVisible();
     await expect(page.getByRole('heading',{name:'Browser QA Session (copy)'})).toHaveCount(0);
+
+    await filter.selectOption('recent');
+    await page.getByRole('button',{name:'Archive Browser QA Session (copy)',exact:true}).click();
+    await page.getByRole('dialog').getByRole('button',{name:'Archive session',exact:true}).click();
+    await filter.selectOption('archived');
+    await expect(page.getByRole('heading',{name:'Browser QA Session (copy)'})).toBeVisible();
+    await page.getByRole('button',{name:'Permanently delete Browser QA Session (copy)',exact:true}).click();
+    await page.getByRole('dialog').getByRole('button',{name:'Remove manifest',exact:true}).click();
+    await expect(page.getByRole('heading',{name:'Browser QA Session (copy)'})).toHaveCount(0);
+
+    await filter.selectOption('recent');
+    await page.getByRole('button',{name:'Archive Browser QA Session',exact:true}).click();
+    await page.getByRole('dialog').getByRole('button',{name:'Archive session',exact:true}).click();
+    await filter.selectOption('archived');
+    await page.getByRole('button',{name:'Restore Browser QA Session',exact:true}).click();
+    await page.getByRole('dialog').getByRole('button',{name:'Restore session',exact:true}).click();
+    await filter.selectOption('recent');
+    await expect(page.getByRole('heading',{name:'Browser QA Session'})).toBeVisible();
   });
 
   test('timeline track order and marker creation are undoable session edits',async({page})=>{
@@ -124,6 +143,40 @@ test.describe('CAM Studio Beta.10 browser acceptance',()=>{
     await preview.click();
     await expect(page.getByRole('button',{name:/Pause Source preview/})).toBeVisible();
     await page.getByRole('button',{name:/Stop Source preview/}).click();
+
+    await page.goto('/library');
+    await page.getByRole('button',{name:'Rename '+(await page.getByRole('button',{name:/Rename/}).first().getAttribute('aria-label')||'')}).count().catch(()=>{});
+    await page.getByRole('button',{name:/^Rename /}).first().click();
+    const renameDialog=page.getByRole('dialog');
+    await renameDialog.getByLabel('Source label').fill('Browser QA dry take');
+    await renameDialog.getByRole('button',{name:'Save label'}).click();
+    await expect(page.getByRole('heading',{name:'Browser QA dry take'})).toBeVisible();
+    await page.getByRole('button',{name:/Browser QA dry take/}).click();
+    await expect(page.getByText(/SHA-256/)).toBeVisible();
+  });
+
+  test('vocal preset and insert-chain save/load dialogs preserve editable user copies',async({page})=>{
+    await page.goto('/fx');
+    await expect(page.getByRole('heading',{name:'Vocal palette'})).toBeVisible();
+    await page.getByRole('button',{name:'Duplicate as user preset'}).click();
+    const saveDialog=page.getByRole('dialog');
+    await expect(saveDialog.getByRole('heading',{name:'Duplicate as user preset'})).toBeVisible();
+    await saveDialog.getByLabel('Preset name').fill('Browser QA user preset');
+    await saveDialog.getByRole('button',{name:'Save preset'}).click();
+    await expect(page.getByRole('heading',{name:'Browser QA user preset'})).toBeVisible();
+    await page.getByRole('button',{name:'Load chain'}).click();
+    const loadDialog=page.getByRole('dialog');
+    await expect(loadDialog.getByRole('heading',{name:'Replace the track insert chain?'})).toBeVisible();
+    await loadDialog.getByRole('button',{name:'Load preset'}).click();
+
+    await page.goto('/vocals');
+    await page.getByRole('button',{name:'Save chain as user preset'}).click();
+    const chainDialog=page.getByRole('dialog');
+    await chainDialog.getByLabel('Preset name').fill('Browser QA chain');
+    await chainDialog.getByRole('button',{name:'Save preset'}).click();
+    const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('cam-user-presets')||'[]').map((preset:{name:string})=>preset.name));
+    expect(stored).toContain('Browser QA user preset');
+    expect(stored).toContain('Browser QA chain');
   });
 
   test('recording room remains usable at a narrow mobile viewport',async({page})=>{
