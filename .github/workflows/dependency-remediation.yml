@@ -36,6 +36,7 @@ jobs:
         run: |
           npm install --save-dev vite@^8.4.2 @vitejs/plugin-react@^5.1.1
           npm install react-router-dom@^7.18.7 zod@^4.6.7 @hookform/resolvers@^5.2.2
+          npm install --save-dev @playwright/test@^1.65.2
 
       - name: Pin patched tar API for Capacitor CLI
         run: |
