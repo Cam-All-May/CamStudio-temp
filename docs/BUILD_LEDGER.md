@@ -201,3 +201,5 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - The remaining `tar@7.5.24` advisory comes from `@capacitor/cli@8.6.3` (`tar: ^7.5.3`). The CLI's 8.6.3 template extractor calls the promise-based `extract({ file, cwd })` API. A targeted `tar@8.0.2` override is being tested rather than a Capacitor 9 migration, which would change the supported Node/Android toolchain. The override remains provisional until clean audit and Android sync checks.
 
 - The targeted `tar@8.0.2` override reduced the dependency audit to **0 advisories** in the remediation runner. The lockfile commit was blocked by another simultaneous branch update, so this is not yet a repository-level green result; the remediation workflow now retries safe rebases before pushing. Full app CI and Android sync still need to verify compatibility.
+
+- Browser acceptance automation is being added with Playwright 1.65.2 (stable release; Node 22 compatible) so project-library, navigation, workspace preset, focus-mode and mixer-dock interactions can be exercised in a real Chromium browser in CI.
