@@ -63,6 +63,21 @@ jobs:
           test -d "$RUNNER_TEMP/camstudio-worker"
           find "$RUNNER_TEMP/camstudio-worker" -type f -print -quit | grep -q .
 
+      - name: Install Chromium for browser acceptance
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser interaction and fake-microphone acceptance
+        run: npm run test:e2e
+
+      - name: Upload browser failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: camstudio-playwright-failures
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
   cloudflare-deploy:
     name: Build and Deploy to Cloudflare
     runs-on: ubuntu-latest
