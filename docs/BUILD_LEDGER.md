@@ -141,3 +141,12 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - **PASS:** Android APK run `48608827845` published `CAM-Studio-debug.apk` to the `android-latest` pre-release.
 - **SKIPPED:** Cloudflare deploy job because `GITHUB_CLOUDFLARE_DEPLOY` is not enabled. Production website is not verified as beta.8.
 - **NOT RUN:** real-phone listening, latency, A/B audition, and subjective formant/artifact acceptance.
+
+
+## 0.1.0-beta.9 — desktop UX work in progress (10 December 2026)
+
+- Created feature branch `feature/beta9-desktop-ux` from the current `main` commit.
+- Began the Settings diagnostics readability pass: app version, commit, CI run and build date/time are now separate responsive blocks. Date/time displays in the browser's local timezone and retains the exact UTC timestamp beneath it.
+- Long build identifiers wrap rather than overflowing narrow cards.
+- **Not yet verified:** CI, production build, visual rendering at desktop/tablet/mobile widths, and Android display. Do not describe beta.9 as released or deployed.
+- Planned branch scope: desktop workspace/navigation redesign, safe project renaming, project-library improvements, and workspace layout controls. Preserve existing project IDs, local media, CAMX compatibility and mobile workflows.
