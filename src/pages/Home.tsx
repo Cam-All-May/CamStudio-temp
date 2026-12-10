@@ -4,7 +4,8 @@ import { toast } from 'sonner';
 import { useSession } from '@/hooks/useSession';
 import { listProjects,saveProject,purgeProject } from '@/lib/storage';
 import { TEMPLATES } from '@/constants/defaults';
-import { uid,bytes } from '@/lib/utils';
+import { uid } from '@/lib/utils';
+import { normalizeProjectName,sortProjects } from '@/lib/projectLibrary';
 import type { Project } from '@/types/project';
 
 interface Props {onAction:(a:string)=>void}
@@ -23,19 +24,19 @@ export default function Home({onAction}:Props){
 
   useEffect(()=>{let active=true;listProjects().then(items=>{if(active)setList(items);}).catch(e=>toast.error(e.message));return()=>{active=false;};},[refresh,s.saveState]);
 
-  const projects=[...list.filter(p=>p.id!==s.project.id),s.project]
+  const visibleProjects=[...list.filter(p=>p.id!==s.project.id),s.project]
     .filter(p=>(filter==='archived'?p.archived:!p.archived)
       &&p.name.toLowerCase().includes(query.trim().toLowerCase())
-      &&(filter!=='pinned'||pinned.includes(p.id)))
-    .sort((a,b)=>filter==='name'?a.name.localeCompare(b.name):filter==='oldest'?a.updatedAt.localeCompare(b.updatedAt):b.updatedAt.localeCompare(a.updatedAt));
+      &&(filter!=='pinned'||pinned.includes(p.id)));
+  const projects=sortProjects(visibleProjects,filter==='name'?'name':filter==='oldest'?'oldest':'recent');
 
   const beginRename=(p:Project)=>{setRenameTarget(p);setRenameValue(p.name);};
   const closeRename=()=>{if(!renaming){setRenameTarget(null);setRenameValue('');}};
   const submitRename=async(e:React.FormEvent<HTMLFormElement>)=>{
     e.preventDefault();
-    const name=renameValue.trim();
-    if(!renameTarget||!name||renaming)return;
-    if(name.length>100){toast.warning('Project names must be 100 characters or fewer.');return;}
+    if(!renameTarget||renaming)return;
+    let name:string;
+    try{name=normalizeProjectName(renameValue);}catch(error){toast.warning(error instanceof Error?error.message:'Enter a valid project name.');return;}
     if(name===renameTarget.name){closeRename();return;}
     setRenaming(true);
     try{
