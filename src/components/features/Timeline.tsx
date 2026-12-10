@@ -19,7 +19,7 @@ export default function Timeline({onAction,workspace}:Props){
   const numerator=Number(s.project.signature.split('/')[0])||4;
   const beat=60/s.project.bpm*4/denominator,bar=beat*numerator;
   const end=Math.max(20,...s.project.clips.map(c=>c.start+c.duration+4));
-  const width=Math.max(800,end*pps),bars=Math.ceil(width/(pps*bar));
+  const width=Math.max(320,(viewport.current?.clientWidth??1000)-220,end*pps),bars=Math.ceil(width/(pps*bar));
   const selected=s.project.clips.find(c=>c.id===s.selectedClip);
   const addMarker=()=>{
     const name=markerName.trim().replace(/\s+/g,' ').slice(0,100);
