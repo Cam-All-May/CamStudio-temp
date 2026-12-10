@@ -2,7 +2,7 @@ name: CAM Studio CI
 
 on:
   push:
-    branches: [main]
+    branches: ['**']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -59,8 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     needs: verify
-    # Production deploys are only allowed from pushes to main, never pull requests.
-    # Deploy automatically after verification, but only from main (never from pull requests).
+    # Production deploys are only allowed from pushes to main, never pull requests or feature branches.
     # CLOUDFLARE_API_TOKEN must include Workers Scripts: Edit permission and CLOUDFLARE_ACCOUNT_ID must be set.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     steps:
