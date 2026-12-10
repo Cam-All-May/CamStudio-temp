@@ -1,6 +1,6 @@
 import { describe,it } from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeProjectName,sortProjects } from '@/lib/projectLibrary';
+import { normalizeProjectName,sortProjects,clampInspectorWidth } from '@/lib/projectLibrary';
 
 describe('project library operations',()=>{
   it('normalizes names without changing project identity',()=>{
@@ -10,6 +10,12 @@ describe('project library operations',()=>{
   it('rejects empty and overlong project names',()=>{
     assert.throws(()=>normalizeProjectName('   '),/cannot be empty/);
     assert.throws(()=>normalizeProjectName('A'.repeat(101)),/100 characters/);
+  });
+  it('keeps the inspector width inside usable desktop bounds',()=>{
+    assert.equal(clampInspectorWidth(120),220);
+    assert.equal(clampInspectorWidth(280),280);
+    assert.equal(clampInspectorWidth(600),420);
+    assert.equal(clampInspectorWidth(Number.NaN),280);
   });
   it('sorts projects deterministically without mutating the source array',()=>{
     const source=[
