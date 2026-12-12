@@ -141,3 +141,12 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - **PASS:** Android APK run `48608827845` published `CAM-Studio-debug.apk` to the `android-latest` pre-release.
 - **SKIPPED:** Cloudflare deploy job because `GITHUB_CLOUDFLARE_DEPLOY` is not enabled. Production website is not verified as beta.8.
 - **NOT RUN:** real-phone listening, latency, A/B audition, and subjective formant/artifact acceptance.
+
+
+### Desktop and large-screen workspace refinement — 12 December 2026 (beta.9)
+
+- Expanded the desktop navigation rail to a labelled 224px workspace sidebar at XL widths; tablet and phone navigation retain the existing compact icon rail.
+- Added direct desktop Import Audio and Export Mix actions to the top bar and added CAMX project import to the existing project action menu. All actions reuse the established app action handlers.
+- Refined system typography, full-width root layout, surface treatment, translucent top bar and large-screen workspace gutters.
+- Added Porcelain, Champagne, Sapphire and Forest themes while retaining all six existing theme IDs and the local theme persistence contract.
+- Verification pending: CI, desktop browser visual acceptance, Cloudflare deployment and live build identity check. No audio-engine or source-media behavior changed.
