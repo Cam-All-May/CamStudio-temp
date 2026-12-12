@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   verify:
+    if: github.repository == 'ClassicBrandCo/CamStudio'
     name: Typecheck / Lint / Test / Build
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -53,6 +54,7 @@ jobs:
           test -s dist/manifest.webmanifest
 
   release-spec:
+    if: github.repository == 'ClassicBrandCo/CamStudio'
     name: Validate release version and metadata
     runs-on: ubuntu-latest
     steps:
@@ -80,6 +82,12 @@ jobs:
           if (!readFileSync('docs/CHANGELOG.md', 'utf8').includes(version)) fail('docs/CHANGELOG.md must contain a release entry for ' + version + '.');
           const base = process.env.EVENT_NAME === 'pull_request' ? process.env.BASE_SHA : process.env.BEFORE_SHA;
           if (base && !/^0+$/.test(base)) {
+            const changed = execFileSync('git', ['diff', '--name-only', base + '...HEAD'], { encoding: 'utf8' }).trim().split(/\r?\n/).filter(Boolean);
+            const runtimeChanged = changed.filter((path) => !(path.startsWith('.github/workflows/') || path.startsWith('docs/') || path === 'README.md'));
+            if (runtimeChanged.length === 0) {
+              console.log('Workflow/documentation-only change; no runtime version bump is required.');
+              process.exit(0);
+            }
             const previous = JSON.parse(execFileSync('git', ['show', base + ':package.json'], { encoding: 'utf8' })).version;
             const parse = (value) => {
               const m = /^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$/.exec(value ?? '');
@@ -109,7 +117,7 @@ jobs:
     name: Transfer CI-approved commit to production mirror
     runs-on: ubuntu-latest
     needs: [verify, release-spec]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.repository == 'ClassicBrandCo/CamStudio' && github.event_name == 'push' && github.ref == 'refs/heads/main'
     timeout-minutes: 20
     steps:
       - name: Checkout exact verified source commit
@@ -128,16 +136,7 @@ jobs:
             echo "::error::Add CLASSIC4440_SYNC_TOKEN to ClassicBrandCo/CamStudio repository secrets."
             exit 1
           fi
-          # The Classic4440 repository is a Cloudflare production mirror only.
-          # Disable its Actions workflows before pushing so the exhausted account
-          # does not execute a second CI pipeline for the same source commit.
-          for workflow in ci.yml release-spec.yml icons.yml dependency-refresh.yml; do
-            curl --fail --silent --show-error --request PUT \
-              --header "Authorization: Bearer ${SYNC_TOKEN}" \
-              --header "Accept: application/vnd.github+json" \
-              --header "X-GitHub-Api-Version: 2022-11-28" \
-              "https://api.github.com/repos/Classic4440/CamStudio/actions/workflows/${workflow}/disable"
-          done
+          # Mirror workflow jobs are guarded by github.repository checks; they skip without runners.
           git remote add production "https://x-access-token:${SYNC_TOKEN}@github.com/Classic4440/CamStudio.git"
           git fetch --no-tags production main
           if ! git merge-base --is-ancestor production/main "$SOURCE_SHA"; then
