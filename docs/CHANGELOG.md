@@ -1,3 +1,21 @@
+## 0.1.0-beta.13 — 12 December 2026
+
+### Mobile and Windows transition
+- Promoted the labelled desktop workspace rail to the 1024px breakpoint so standard Windows laptop and desktop widths get the full navigation rather than the compressed tablet rail.
+- Kept the compact 64–76px icon rail for phones and intermediate tablet widths; the phone recording dock and existing thumb-first section tabs remain intact.
+- Clarified the desktop file actions as **Import Audio** and **Export Mix**; the project menu retains audio import, CAMX import, export, backup and session actions.
+- Added restrained theme-aware glass surfaces and subtle desktop navigation feedback, with reduced-transparency and mobile performance fallbacks.
+- Preserved the ten curated themes and local theme persistence.
+
+### Release engineering
+- Kept ClassicBrandCo/CamStudio as the only GitHub Actions verification account and Classic4440/CamStudio as the Cloudflare production mirror.
+- Updated mirror sync to disable Classic4440 repository Actions workflows before pushing production commits, preventing duplicate CI consumption on the exhausted account.
+- Android APK and OTA remain paused.
+
+### Verification
+- Pending source CI, release-spec validation, production mirror sync and Cloudflare Workers Builds for this commit.
+- Manual Windows browser, phone viewport, accessibility and physical-device audio checks remain required.
+
 ## 0.1.0-beta.12 — 12 December 2026
 
 ### Desktop and large-screen UX
