@@ -147,8 +147,6 @@ jobs:
           git push production "$SOURCE_SHA:refs/heads/main"
           echo "Transferred exact CI-approved commit $SOURCE_SHA to Classic4440/CamStudio:main. Waiting for Cloudflare Workers Builds and validating the live bundle."
       - name: Verify live Cloudflare deployment
-        env:
-          EXPECTED_VERSION: ${{ env.EXPECTED_VERSION }}
         run: |
           set -euo pipefail
           BASE_URL="https://camstudio.uwon.workers.dev"
