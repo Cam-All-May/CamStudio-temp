@@ -1,0 +1,62 @@
+name: CAM Studio dependency refresh
+
+on:
+  push:
+    branches: [chore/beta14-dependencies]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cam-studio-dependency-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout dependency branch
+        uses: actions/checkout@v4
+        with:
+          ref: chore/beta14-dependencies
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Pin Wrangler and apply non-breaking security updates
+        run: |
+          set -euo pipefail
+          npm install --save-dev --save-exact wrangler@4.173.1
+          npm audit fix || true
+      - name: Report remaining advisory counts
+        run: |
+          node --input-type=module <<'NODE'
+          import { execFileSync } from 'node:child_process';
+          let report;
+          try {
+            report = JSON.parse(execFileSync('npm', ['audit', '--json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }));
+          } catch (error) {
+            const output = error.stdout?.toString() ?? '';
+            try { report = JSON.parse(output); }
+            catch { console.error(output || error.message); process.exit(1); }
+          }
+          const counts = report.metadata?.vulnerabilities ?? {};
+          console.log('Remaining npm audit findings:', JSON.stringify(counts));
+          for (const [name, item] of Object.entries(report.vulnerabilities ?? {})) {
+            console.log([name, item.severity, item.isDirect ? 'direct' : 'transitive', item.fixAvailable ? 'fix available' : 'no compatible fix'].join(' | '));
+          }
+          NODE
+      - name: Commit lockfile and manifest changes
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          if git diff --cached --quiet; then
+            echo "No dependency changes were produced."
+            exit 0
+          fi
+          git commit -m "chore(deps): pin Wrangler and apply safe audit fixes"
+          git push origin HEAD:chore/beta14-dependencies
