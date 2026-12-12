@@ -29,16 +29,18 @@ jobs:
         run: |
           set -euo pipefail
           npm install --save-dev --save-exact wrangler@4.173.1
-          npm uninstall jspdf xlsx
+          npm uninstall jspdf xlsx @tailwindcss/typography
           npm install --save-exact react-router-dom@latest zod@latest @hookform/resolvers@latest
-          npm install --save-dev --save-exact vite@latest @vitejs/plugin-react@latest @tailwindcss/typography@latest
+          npm install --save-dev --save-exact vite@latest @vitejs/plugin-react@latest
           TAR_VERSION="$(npm view tar version)"
           npm pkg set "overrides.tar=$TAR_VERSION"
+          npm pkg set "overrides.postcss-selector-parser=6.1.5"
           npm install
           npm audit fix || true
       - name: Verify upgraded dependency compatibility
         run: |
           set -euo pipefail
+          npm audit --audit-level=low
           npx tsc -p cam.typecheck.json
           npx eslint src tests --config eslint.config.mjs
           node --test scripts/run-tests.mjs
