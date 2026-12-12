@@ -117,7 +117,7 @@ button{letter-spacing:inherit}
 .app-topbar .btn{border-radius:9px}
 @media(min-width:1280px){.workspace>div:not(.record-page){padding:28px 32px}}
 @media(min-width:1600px){.workspace>div:not(.record-page){padding:36px 44px}}
-@media(max-width:1279px){.app-brand-meta{display:none}}
+@media(max-width:1023px){.app-brand-meta{display:none}}
 @media(max-width:767px){.app-sidebar{width:64px!important}.app-topbar{height:58px;padding-left:8px;padding-right:8px}.app-sidebar nav a{border-radius:7px}}
 /* Additional curated finishes: warm ceramic, champagne, deep sapphire and botanical. */
 [data-theme=porcelain]{color-scheme:light;--background:42 24% 95%;--foreground:222 18% 17%;--panel:42 28% 99%;--raised:40 18% 90%;--subtle:220 8% 43%;--border:38 13% 82%;--primary:215 35% 38%;--primary-foreground:0 0% 100%;--danger:0 65% 45%;--signal:151 48% 32%;--track-a:161 48% 34%;--track-b:33 64% 39%;--track-c:215 55% 43%;--track-d:350 45% 45%}
