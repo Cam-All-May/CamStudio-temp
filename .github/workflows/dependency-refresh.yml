@@ -59,4 +59,6 @@ jobs:
             exit 0
           fi
           git commit -m "chore(deps): pin Wrangler and apply safe audit fixes"
+          git fetch origin chore/beta14-dependencies
+          git rebase origin/chore/beta14-dependencies
           git push origin HEAD:chore/beta14-dependencies
