@@ -1,17 +1,19 @@
-## 0.1.0-beta.11 — 12 December 2026
+## 0.1.0-beta.12 — 12 December 2026
 
-### Improved
-- Desktop and large-screen navigation expands into a labelled workspace rail while preserving compact icon navigation on phones and tablets.
-- Import Audio and Export Mix are first-class desktop top-bar actions; the project menu also exposes CAMX import alongside existing backup/export actions.
-- Refined the application shell with native system typography, full-width layout, calmer spacing, translucent top-bar treatment, consistent surface hierarchy and wider workspace gutters on large monitors.
-- Expanded the curated theme library from six to ten choices: Ink, Midnight, Graphite, Paper, Goldline, Royal, Porcelain, Champagne, Sapphire and Forest. Existing theme identifiers and saved selections remain compatible.
+### Desktop UX and theme refinement
+- Large-screen navigation uses a labelled workspace rail; compact mobile navigation is preserved.
+- Desktop Import Audio and Export Mix actions are visible in the top bar. Project actions include CAMX import.
+- Refined native system typography, full-width desktop layout, spacing, translucent top bar and surface hierarchy.
+- Added Porcelain, Champagne, Sapphire and Forest to the six existing themes.
 
-### Preserved
-- Existing import/export handlers, audio engine, project model, recording workflows, mobile navigation and mobile recording dock remain the source of truth; this update changes access and presentation, not audio processing.
+### Release integrity
+- Both package-lock root version fields are synchronized with package.json.
+- Android APK workflow remains removed while APK/OTA work is paused.
+- No audio engine, recording, project storage or import/export processing behavior was changed.
 
 ### Verification
-- Pending GitHub Actions typecheck, lint, unit tests, production build and offline-worker verification.
-- Desktop browser visual/responsive acceptance and Cloudflare production deployment are not yet verified.
+- GitHub Actions typecheck, lint, tests and production build pending on this release PR.
+- Cloudflare deployment and visual acceptance on real desktop browsers are not yet verified.
 
 ## 0.1.0-beta.8 — 10 December 2026
 
