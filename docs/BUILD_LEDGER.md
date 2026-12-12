@@ -160,3 +160,10 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - Added Porcelain, Champagne, Sapphire and Forest themes while retaining all six existing theme IDs and local theme persistence.
 - APK workflow disabled temporarily as requested; Android packaging is not part of this release.
 - Verification pending: CI, desktop browser visual acceptance, Cloudflare deployment and live build identity check. No audio-engine or source-media behavior changed.
+
+
+### Beta.11 release metadata correction — 12 December 2026
+
+- Corrected both root package version fields in package-lock.json to match package.json at 0.1.0-beta.11. The previous beta.10 update left the nested root package entry at beta.8, which the release-specification gate correctly rejected.
+- The Android APK workflow has been removed temporarily while APK/OTA work is paused.
+- Latest verification remains pending; prior failures are not represented as passing.
