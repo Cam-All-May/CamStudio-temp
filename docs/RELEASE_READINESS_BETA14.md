@@ -84,8 +84,7 @@ The eight historical failures were associated with earlier configuration states:
 
 ## Final beta.14 deployment evidence
 
-- Source repository `ClassicBrandCo/CamStudio:main`: `308dd3d1d2c3e1f733f37d5b304477a4c5e20e99`.
-- Production mirror `Classic4440/CamStudio:main`: the exact same SHA; the fast-forward-only sync succeeded.
+- Initial beta.14 promotion commit in both `ClassicBrandCo/CamStudio:main` and `Classic4440/CamStudio:main`: `308dd3d1d2c3e1f733f37d5b304477a4c5e20e99`; the exact fast-forward-only sync succeeded. Later documentation-only evidence commits are also transferred by the same source CI gate and do not change the beta.14 application bundle.
 - GitHub Actions run `48989228694`: overall **success**, including version validation, TypeScript, ESLint, unit tests, production build, artifact smoke test, offline-worker check, mirror sync and live smoke test.
 - Cloudflare Workers Build `45be0357-56f3-49c5-bb03-088da2e37b1b`: **success**, triggered from the exact mirror SHA.
 - Deployed Worker version `3224e8fa-547b-4457-954a-382b43a1af2e`: **100% traffic**.
