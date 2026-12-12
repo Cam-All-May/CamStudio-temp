@@ -1,7 +1,7 @@
 # CAM Studio beta.14 — Release readiness and deployment evidence
 
 **Target release:** `0.1.0-beta.14`  
-**Status:** Candidate; production release is not complete until the main-branch CI, mirror synchronization, Cloudflare build, and live-bundle smoke test all pass.
+**Status:** Deployed and verified on 12 December 2026. The source CI, exact mirror synchronization, Cloudflare build, 100% Worker deployment and live-bundle smoke test all passed.
 
 ## Repository and deployment ownership
 
@@ -72,15 +72,31 @@ After the exact source commit is pushed to `Classic4440/CamStudio:main`, the sou
 
 The check retries for up to ten minutes to allow the Cloudflare build and deployment to complete. A successful source CI run alone is not treated as proof of a successful Cloudflare deployment.
 
-The live URL was not directly readable through the current web inspection client during this audit. The new GitHub Actions live smoke test is the authoritative runtime check for this release and must pass before beta.14 is marked deployed.
+**Live smoke test PASS:** GitHub Actions run `48989228694` received HTTP 200 from the Worker root, verified the root application element, fetched the referenced JavaScript and CSS assets with HTTP 200, and confirmed the served JavaScript contains `0.1.0-beta.14`. The test passed on attempt 7 (after six polling intervals).
 
 ## Historical Cloudflare build review
 
-The inspected Cloudflare build history contained 103 records: 59 successful, 8 failed, and 36 skipped.
+The inspected Cloudflare build history before beta.14 contained 103 records: 59 successful, 8 failed, and 36 skipped. Beta.14 adds one successful build (104 records total at release completion).
 
 The skipped records inspected had no initialization or running timestamp. Several were grouped around rapid successive pushes and stopped at the same time as a later build. Cloudflare's build-detail response did not expose a specific skip reason, so they are recorded as **not executed**, not reclassified as successful or as deployment failures. They do not require blind retries: the release gate is the newest exact production-mirror commit and its resulting build/deployment.
 
 The eight historical failures were associated with earlier configuration states: stale/deleted build-token use, invalid `_redirects` loops, and a Vite auto-configuration incompatibility. The active production build token is the currently configured `CamStudio Workers Builds - 2026-12-09 23:09`; no token value is stored in this document.
+
+## Final beta.14 deployment evidence
+
+- Initial beta.14 promotion commit in both `ClassicBrandCo/CamStudio:main` and `Classic4440/CamStudio:main`: `308dd3d1d2c3e1f733f37d5b304477a4c5e20e99`; the exact fast-forward-only sync succeeded. Later documentation-only evidence commits are also transferred by the same source CI gate and do not change the beta.14 application bundle.
+- GitHub Actions run `48989228694`: overall **success**, including version validation, TypeScript, ESLint, unit tests, production build, artifact smoke test, offline-worker check, mirror sync and live smoke test.
+- Cloudflare Workers Build `45be0357-56f3-49c5-bb03-088da2e37b1b`: **success**, triggered from the exact mirror SHA.
+- Initial beta.14 Worker version `3224e8fa-547b-4457-954a-382b43a1af2e`: **100% traffic** immediately after the first promotion. Subsequent documentation-only promotions can create a newer Worker version with the same beta.14 bundle.
+- Cloudflare build ran `npm run build && node scripts/smoke-build.mjs`, then `npx --yes wrangler@4.173.1 deploy`; both commands completed successfully.
+- Cloudflare build audit: 662 packages audited, **0 vulnerabilities**.
+- Worker observability was verified after deployment: persistent invocation logs and traces enabled, 10% sampling, query strings redacted.
+
+## Remaining maintenance warnings (not release blockers)
+
+The successful Cloudflare build still reports upstream deprecation/support warnings for `crypto-js@4.2.0`, `three-mesh-bvh@0.7.8`, `recharts@2.15.4`, `eslint@9.39.5`, and transitive `node-domexception@1.0.0`. These are not npm audit vulnerabilities and did not fail the build. Track migration/upgrade work separately; do not force major UI/chart/3D dependency changes into this deployed beta.14 patch.
+
+Vite 8 also reports a non-fatal native config-loader warning for extensionless imports in `vite.config.ts`; production build and deployment completed successfully. This can be cleaned up in a later maintenance patch.
 
 ## Explicitly not claimed
 
