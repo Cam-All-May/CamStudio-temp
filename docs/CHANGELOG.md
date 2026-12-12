@@ -11,10 +11,10 @@
 ### Verification
 - PASS: dependency refresh workflow — TypeScript, ESLint, unit tests, Vite build and artifact smoke test.
 - PASS: npm audit — 0 vulnerabilities across all severities after dependency remediation.
-- PENDING: final beta.14 source CI, exact commit transfer to Classic4440/main, Cloudflare Workers Build/deployment, and the post-deploy live HTTP smoke test.
+- PASS: final beta.14 source CI, exact commit transfer to Classic4440/main, Cloudflare Workers Build/deployment, 100% Worker traffic, and post-deploy live HTTP/version/asset smoke test.
 - NOT RUN: physical-device microphone/audio acceptance, Android install/update, and manual Windows/browser accessibility checks. APK/OTA remain paused.
 
-Full evidence and remaining release gates: [RELEASE_READINESS_BETA14.md](RELEASE_READINESS_BETA14.md).
+Deployment evidence and remaining device-acceptance boundaries: [RELEASE_READINESS_BETA14.md](RELEASE_READINESS_BETA14.md).
 
 ## 0.1.0-beta.13 — 12 December 2026
 
