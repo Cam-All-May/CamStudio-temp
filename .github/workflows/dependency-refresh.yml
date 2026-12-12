@@ -29,6 +29,7 @@ jobs:
         run: |
           set -euo pipefail
           npm install --save-dev --save-exact wrangler@4.173.1
+          npm uninstall jspdf xlsx
           npm audit fix || true
       - name: Report remaining advisory counts
         run: |
