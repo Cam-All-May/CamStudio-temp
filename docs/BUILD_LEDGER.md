@@ -167,3 +167,10 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - Corrected both root package version fields in package-lock.json to match package.json at 0.1.0-beta.11. The previous beta.10 update left the nested root package entry at beta.8, which the release-specification gate correctly rejected.
 - The Android APK workflow has been removed temporarily while APK/OTA work is paused.
 - Latest verification remains pending; prior failures are not represented as passing.
+
+
+### Beta.12 atomic release metadata validation — 12 December 2026
+
+- Prepared a release PR so package.json, both package-lock root version fields, changelog and current-version documentation are validated together against main.
+- This avoids treating sequential single-file API commits as separate incomplete releases.
+- APK workflow remains removed during the requested pause.
