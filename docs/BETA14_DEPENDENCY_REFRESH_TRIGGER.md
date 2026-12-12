@@ -1,1 +1,3 @@
-This temporary marker triggers the controlled dependency refresh workflow. Remove it after the refresh result is reviewed and the dependency changes are merged.
+Controlled beta.14 dependency refresh trigger.
+
+This marker exists only to start the dependency refresh workflow after that workflow is available on the default branch. Remove it after the generated package and lockfile changes are reviewed.
