@@ -140,3 +140,14 @@ The project uses the same source/production-mirror pattern as NoteLab:
 5. The destination GitHub Actions CI is verification-only. It must not run a parallel Cloudflare deployment.
 
 Production Worker: camstudio; config: wrangler.jsonc; assets: ./dist; SPA fallback enabled. The release is live only after the Classic4440 commit is present, Cloudflare's corresponding build succeeds, and the production Worker responds with the expected app shell.
+
+
+## beta.14 release-engineering contract
+
+- Keep `ClassicBrandCo/CamStudio:main` as the only development and CI source. Transfer only the exact validated commit to `Classic4440/CamStudio:main`; use fast-forward-only synchronization.
+- Cloudflare Workers Builds remains the production deploy owner. Wrangler is pinned to `4.173.1` in the package manifest/lockfile and in the Cloudflare deploy command.
+- Cloudflare build must run `npm run build && node scripts/smoke-build.mjs` before deployment. The smoke script validates the generated app entry, referenced JS/CSS files, favicon, PWA manifest and offline worker.
+- The Worker uses persistent invocation logs and traces with 10% sampling and query-string redaction. Keep the matching `observability` block in `wrangler.jsonc` so deployments preserve the setting.
+- After the exact commit is mirrored, source CI waits for the Cloudflare Worker and checks HTTP 200 for the root HTML, referenced JS and CSS, plus the expected app version in the served JavaScript.
+- Do not mark a release complete from GitHub CI alone. Require the mirror sync, Cloudflare build/deployment and live-bundle smoke test to pass.
+- See [beta.14 release readiness](RELEASE_READINESS_BETA14.md) for dependency audit results, historical build counts, and explicit verification boundaries.
