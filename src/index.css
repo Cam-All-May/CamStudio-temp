@@ -101,3 +101,27 @@
  [data-mpanel] .surface{margin-top:0}
  [data-mpanel] select,[data-mpanel] input:not([type="checkbox"]):not([type="range"]){min-height:46px}
 }
+
+/* Desktop-first workstation polish; phone layouts above remain intentionally compact. */
+:root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",sans-serif;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+html,body,#root{width:100%;min-width:320px;min-height:100%;margin:0}
+#root{max-width:none;padding:0;text-align:left}
+body{letter-spacing:-.008em}
+button{letter-spacing:inherit}
+.surface{border-radius:12px;box-shadow:0 1px 0 hsl(var(--foreground)/.025),0 8px 24px hsl(220 20% 2%/.07)}
+.app-sidebar{background:linear-gradient(180deg,hsl(var(--panel)) 0%,hsl(var(--background)) 100%);border-color:hsl(var(--border)/.8)}
+.app-brand{letter-spacing:-.075em}
+.app-nav-link{border-radius:9px}
+.app-nav-link.nav-active{background:hsl(var(--primary)/.11);color:hsl(var(--primary));border-left-color:hsl(var(--primary))}
+.app-topbar{background:hsl(var(--panel)/.94);backdrop-filter:saturate(140%) blur(18px);-webkit-backdrop-filter:saturate(140%) blur(18px)}
+.app-topbar .btn{border-radius:9px}
+@media(min-width:1280px){.workspace>div:not(.record-page){padding:28px 32px}}
+@media(min-width:1600px){.workspace>div:not(.record-page){padding:36px 44px}}
+@media(max-width:1279px){.app-brand-meta{display:none}}
+@media(max-width:767px){.app-sidebar{width:64px!important}.app-topbar{height:58px;padding-left:8px;padding-right:8px}.app-sidebar nav a{border-radius:7px}}
+/* Additional curated finishes: warm ceramic, champagne, deep sapphire and botanical. */
+[data-theme=porcelain]{color-scheme:light;--background:42 24% 95%;--foreground:222 18% 17%;--panel:42 28% 99%;--raised:40 18% 90%;--subtle:220 8% 43%;--border:38 13% 82%;--primary:215 35% 38%;--primary-foreground:0 0% 100%;--danger:0 65% 45%;--signal:151 48% 32%;--track-a:161 48% 34%;--track-b:33 64% 39%;--track-c:215 55% 43%;--track-d:350 45% 45%}
+[data-theme=champagne]{--background:32 15% 9%;--foreground:38 20% 92%;--panel:32 13% 12%;--raised:34 12% 17%;--subtle:35 9% 65%;--border:36 13% 25%;--primary:39 66% 67%;--primary-foreground:28 20% 9%;--signal:147 42% 58%}
+[data-theme=sapphire]{--background:224 32% 8%;--foreground:216 24% 93%;--panel:224 29% 11%;--raised:222 24% 16%;--subtle:218 12% 66%;--border:221 20% 25%;--primary:207 78% 70%;--primary-foreground:225 35% 9%;--signal:158 48% 61%}
+[data-theme=forest]{--background:155 17% 8%;--foreground:145 15% 91%;--panel:155 16% 11%;--raised:155 13% 16%;--subtle:145 8% 64%;--border:151 12% 24%;--primary:143 38% 63%;--primary-foreground:155 25% 8%;--signal:151 48% 58%}
+@media(prefers-reduced-transparency:reduce){.app-topbar{backdrop-filter:none;-webkit-backdrop-filter:none}}
