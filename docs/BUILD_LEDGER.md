@@ -211,7 +211,7 @@ See [beta.14 release readiness and deployment evidence](RELEASE_READINESS_BETA14
 
 ### beta.14 production deployment — verified
 
-- Source `ClassicBrandCo/CamStudio:main` and production mirror `Classic4440/CamStudio:main` both point to `308dd3d1d2c3e1f733f37d5b304477a4c5e20e99`.
+- Initial beta.14 promotion commit in source `ClassicBrandCo/CamStudio:main` and production mirror `Classic4440/CamStudio:main`: `308dd3d1d2c3e1f733f37d5b304477a4c5e20e99`; exact fast-forward sync succeeded. Later documentation-only commits follow the same CI sync gate and do not alter the app bundle.
 - GitHub Actions run `48989228694`: overall PASS; source build/test, release metadata, mirror sync and live deployment smoke all succeeded.
 - Cloudflare build `45be0357-56f3-49c5-bb03-088da2e37b1b`: success.
 - Worker version `3224e8fa-547b-4457-954a-382b43a1af2e`: 100% traffic.
