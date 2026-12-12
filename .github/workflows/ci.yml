@@ -42,6 +42,8 @@ jobs:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || 'https://placeholder.supabase.co' }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || 'placeholder-anon-key' }}
         run: npx vite build
+      - name: Smoke-test production artifacts
+        run: node scripts/smoke-build.mjs
       - name: Verify offline worker
         run: |
           set -euo pipefail
@@ -108,7 +110,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: [verify, release-spec]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout exact verified source commit
         uses: actions/checkout@v4
@@ -129,7 +131,7 @@ jobs:
           # The Classic4440 repository is a Cloudflare production mirror only.
           # Disable its Actions workflows before pushing so the exhausted account
           # does not execute a second CI pipeline for the same source commit.
-          for workflow in ci.yml release-spec.yml icons.yml; do
+          for workflow in ci.yml release-spec.yml icons.yml dependency-refresh.yml; do
             curl --fail --silent --show-error --request PUT \
               --header "Authorization: Bearer ${SYNC_TOKEN}" \
               --header "Accept: application/vnd.github+json" \
@@ -143,4 +145,28 @@ jobs:
             exit 1
           fi
           git push production "$SOURCE_SHA:refs/heads/main"
-          echo "Transferred exact CI-approved commit $SOURCE_SHA to Classic4440/CamStudio:main. Cloudflare Workers Builds remains responsible for production deployment."
+          echo "Transferred exact CI-approved commit $SOURCE_SHA to Classic4440/CamStudio:main. Waiting for Cloudflare Workers Builds and validating the live bundle."
+      - name: Verify live Cloudflare deployment
+        run: |
+          set -euo pipefail
+          BASE_URL="https://camstudio.uwon.workers.dev"
+          EXPECTED_VERSION="$(node -p "JSON.parse(require('fs').readFileSync('package.json','utf8')).version")"
+          for attempt in $(seq 1 60); do
+            STATUS="$(curl --silent --show-error --output /tmp/camstudio-index.html --write-out '%{http_code}' "$BASE_URL/")" || STATUS="000"
+            if [ "$STATUS" = "200" ] && grep -q 'id="root"' /tmp/camstudio-index.html; then
+              JS_ASSET="$(grep -oE '/assets/[^" ]+\.js' /tmp/camstudio-index.html | head -n 1 || true)"
+              CSS_ASSET="$(grep -oE '/assets/[^" ]+\.css' /tmp/camstudio-index.html | head -n 1 || true)"
+              if [ -n "$JS_ASSET" ] && [ -n "$CSS_ASSET" ]; then
+                JS_STATUS="$(curl --silent --show-error --output /tmp/camstudio-app.js --write-out '%{http_code}' "$BASE_URL$JS_ASSET")" || JS_STATUS="000"
+                CSS_STATUS="$(curl --silent --show-error --output /tmp/camstudio-app.css --write-out '%{http_code}' "$BASE_URL$CSS_ASSET")" || CSS_STATUS="000"
+                if [ "$JS_STATUS" = "200" ] && [ "$CSS_STATUS" = "200" ] && grep -Fq "$EXPECTED_VERSION" /tmp/camstudio-app.js; then
+                  echo "PASS: live CAM Studio $EXPECTED_VERSION index, JavaScript and CSS assets are served."
+                  exit 0
+                fi
+              fi
+            fi
+            echo "Waiting for Cloudflare deployment ($attempt/60); HTTP=$STATUS"
+            sleep 10
+          done
+          echo "::error::Cloudflare did not serve the expected CAM Studio $EXPECTED_VERSION bundle within 10 minutes."
+          exit 1

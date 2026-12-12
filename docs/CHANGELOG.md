@@ -1,3 +1,21 @@
+## 0.1.0-beta.14 — 12 December 2026
+
+### Release reliability and security
+- Removed unused `jspdf` and `xlsx` packages, including the critical jsPDF advisory and the vulnerable SheetJS package with no upstream fix available.
+- Removed the unused Tailwind typography package and updated React Router, Zod, the form resolver, Vite and its React plugin to supported patched releases.
+- Pinned Wrangler `4.173.1` exactly in `package.json` and `package-lock.json`; the Cloudflare deploy command uses that same exact version.
+- Added a production artifact smoke test for built JS/CSS references, app entry, PWA manifest, favicon and offline worker.
+- Enabled persistent Cloudflare invocation logs and traces at 10% sampling, with query-string redaction; persisted the same configuration in `wrangler.jsonc`.
+- Added a post-mirror live smoke test that waits for Cloudflare and verifies the served beta version and JavaScript/CSS asset responses.
+
+### Verification
+- PASS: dependency refresh workflow — TypeScript, ESLint, unit tests, Vite build and artifact smoke test.
+- PASS: npm audit — 0 vulnerabilities across all severities after dependency remediation.
+- PENDING: final beta.14 source CI, exact commit transfer to Classic4440/main, Cloudflare Workers Build/deployment, and the post-deploy live HTTP smoke test.
+- NOT RUN: physical-device microphone/audio acceptance, Android install/update, and manual Windows/browser accessibility checks. APK/OTA remain paused.
+
+Full evidence and remaining release gates: [RELEASE_READINESS_BETA14.md](RELEASE_READINESS_BETA14.md).
+
 ## 0.1.0-beta.13 — 12 December 2026
 
 ### Mobile and Windows transition

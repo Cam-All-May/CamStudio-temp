@@ -191,3 +191,19 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - Transfer is fast-forward-only and uses CLASSIC4440_SYNC_TOKEN stored only in ClassicBrandCo repository secrets.
 - Cloudflare Workers Builds watches Classic4440/CamStudio:main; GitHub Actions does not deploy to Cloudflare.
 - Current verification state: pending until the new source workflow runs, mirror sync is observed, and Cloudflare build and live Worker check succeed.
+
+
+## 2026-12-12 — beta.14 release-readiness hardening
+
+- Candidate version: `0.1.0-beta.14`; package manifest and lockfile root metadata must match.
+- Security refresh: removed unused jsPDF, SheetJS and Tailwind typography packages; upgraded React Router DOM, Zod, form resolver, Vite and React plugin; exact Wrangler pin `4.173.1`; patched `tar` and `postcss-selector-parser` overrides.
+- Dependency-refresh workflow passed TypeScript, ESLint, unit tests, Vite build, artifact smoke checks and `npm audit`: **0 vulnerabilities** in every severity class.
+- Added `scripts/smoke-build.mjs` and `npm run smoke:build`; Cloudflare build command runs the smoke check before deploy.
+- Cloudflare Worker observability enabled: persistent invocation logs and traces, 10% sampling, query-string redaction; equivalent settings are in `wrangler.jsonc`.
+- Wrangler production deploy command pinned to `npx --yes wrangler@4.173.1 deploy`.
+- Source CI now performs post-mirror live HTTP checks for the expected app version and its JS/CSS assets, waiting up to ten minutes for Cloudflare.
+- Historical Cloudflare build review: 103 records (59 successful, 8 failed, 36 skipped). Skipped records inspected did not enter initialization or execution; no explicit skip reason was exposed by the API.
+- Final release gate remains: source main CI PASS → exact fast-forward mirror sync PASS → Cloudflare build/deployment PASS → live bundle smoke PASS.
+- Real-device audio acceptance and Android APK/OTA remain outside this release-engineering verification.
+
+See [beta.14 release readiness and deployment evidence](RELEASE_READINESS_BETA14.md).
