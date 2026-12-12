@@ -1,9 +1,9 @@
-## 0.1.0-beta.9 — 12 December 2026
+## 0.1.0-beta.10 — 12 December 2026
 
 ### Improved
-- Desktop and large-screen navigation now expands into a labelled workspace rail while preserving the compact icon navigation on phones and tablets.
-- Import Audio and Export Mix are first-class top-bar actions on desktop; the project menu also exposes CAMX import alongside existing backup/export actions.
-- Refined the application shell with native system typography, calmer spacing, translucent top-bar treatment, consistent surface hierarchy and wider workspace gutters on large monitors.
+- Desktop and large-screen navigation expands into a labelled workspace rail while preserving the compact icon navigation on phones and tablets.
+- Import Audio and Export Mix are first-class desktop top-bar actions; the project menu also exposes CAMX import alongside existing backup/export actions.
+- Refined the application shell with native system typography, full-width layout, calmer spacing, translucent top-bar treatment, consistent surface hierarchy and wider workspace gutters on large monitors.
 - Expanded the curated theme library from six to ten choices: Ink, Midnight, Graphite, Paper, Goldline, Royal, Porcelain, Champagne, Sapphire and Forest. Existing theme identifiers and saved selections remain compatible.
 
 ### Preserved
