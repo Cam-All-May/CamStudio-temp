@@ -16,7 +16,7 @@ Directory boundaries: `types/project.ts` domain; `constants` factory data; `lib/
 - FX: 52 factory presets, user copies, category/name search, favorites, schema-validated JSON import/export; truthful native registry and unavailable effects list.
 - Library: current-project originals, takes, demo and renders; raw preview/download, label rename, timeline reference, checksum verification.
 - Bridge: user-controlled CAMX backup/restore and local transfer history; Settings provides optional private cloud snapshots.
-- Settings: six themes, spacing, low-power display, storage/persistence, optional Supabase Auth/cloud snapshots, recording recovery, diagnostics and executable numerical self-tests.
+- Settings: ten themes, spacing, low-power display, storage/persistence, optional Supabase Auth/cloud snapshots, recording recovery, diagnostics and executable numerical self-tests.
 
 Topbar: project menu, save state, undo/redo, command search and local/audio states. Bottom transport remains visible. Ctrl/Cmd+K is executable command search; selection-dependent operations validate or explain their prerequisite. Shortcuts ignore text fields and dialogs. Mobile is review/quick-capture oriented, not presented as full precision DAW.
 
@@ -24,7 +24,7 @@ Topbar: project menu, save state, undo/redo, command search and local/audio stat
 
 Material metaphor: matte layered console. Fine borders, charcoal depth and compact numeric hierarchy; INK signature gold and restrained track identity. All surfaces use HSL custom properties: `--background`, `--panel`, `--raised`, `--foreground`, `--subtle`, `--border`, `--primary`, `--primary-foreground`, `--danger`, `--signal`, `--track-a` through `--track-d`. Lucide outline icons only. No external font/image/sample download.
 
-INK is default; MIDNIGHT cool dark; GRAPHITE neutral; PAPER warm light; GOLDLINE gold `#D4AF37` represented in HSL; ROYAL uses `#002395`-equivalent active background with lighter accessible text/focus accent. `data-theme` updates immediately; localStorage persists before any sign-in. Preview tiles inherit each theme. `data-density` changes work-surface spacing. Reduced motion follows browser preference; optional low-power display throttles meters/playhead/EQ visuals, never the audio clock.
+INK is default; MIDNIGHT cool dark; GRAPHITE neutral; PAPER warm light; GOLDLINE gold `#D4AF37` represented in HSL; ROYAL uses `#002395`-equivalent active background with lighter accessible text/focus accent. PORCELAIN is warm light ceramic; CHAMPAGNE is dark luxury with restrained gold; SAPPHIRE is deep blue; FOREST is botanical green. `data-theme` updates immediately; localStorage persists before any sign-in. Preview tiles inherit each theme. `data-density` changes work-surface spacing. Reduced motion follows browser preference; optional low-power display throttles meters/playhead/EQ visuals, never the audio clock.
 
 ## 4. Audio engine lifecycle and graph
 
@@ -127,3 +127,16 @@ A workflow file is not proof of execution. The latest commit's Actions result an
 ## 16. Known limitations and next validation gate
 
 Data preservation and honest scope take priority over decorative plugin count. The first gate is listening to an imported source, capture/reopen of a real microphone take, unchanged source checksum after editing, externally opened WAV and a downloaded/restored CAMX round-trip on the target laptop. Then complete automated build checks and performance/accessibility/device failure regressions. Further engineering is needed for the deferred master-spec processors, buses/sends, precision comp/crossfades, PCM capture, cloud preset sync, larger streaming sessions and deeper conflict/offline queue handling. None is silently called complete.
+
+
+## 12. Repository ownership, CI and Cloudflare deployment
+
+The project uses the same source/production-mirror pattern as NoteLab:
+
+1. ClassicBrandCo/CamStudio is the only development source of truth. Work is proposed through pull requests; GitHub Actions verifies type safety, lint, unit tests, production build, offline-worker output and release metadata.
+2. After a successful push to source main, a gated job transfers the exact GITHUB_SHA to Classic4440/CamStudio:main. It authenticates using the source repository secret CLASSIC4440_SYNC_TOKEN.
+3. The transfer is fast-forward-only. It checks that the destination main is an ancestor of the tested source SHA. Divergence fails closed; no force push, cherry-pick or untested file copy is permitted.
+4. Cloudflare Workers Builds is connected to Classic4440/CamStudio, branch main, and owns production build/deploy. The source repository contains no Cloudflare credentials and no Wrangler deploy job.
+5. The destination GitHub Actions CI is verification-only. It must not run a parallel Cloudflare deployment.
+
+Production Worker: camstudio; config: wrangler.jsonc; assets: ./dist; SPA fallback enabled. The release is live only after the Classic4440 commit is present, Cloudflare's corresponding build succeeds, and the production Worker responds with the expected app shell.

@@ -2,7 +2,7 @@
 
 A local-first React/Vite browser studio for real source import, dry compressed microphone capture, non-destructive multitrack editing, native vocal effects, 52 authored starting chains, stereo PCM WAV rendering and portable CAMX backup/restore.
 
-**Current release: 0.1.0-beta.11; not full master-spec completion.** Supabase client integration is implemented as optional manual cloud snapshots against the existing CAM Studio tables and private media bucket. On commit `54c9105`, GitHub Actions run [47910645142](https://github.com/Classic4440/CamStudio/actions/runs/47910645142) passed typecheck, lint, unit tests, production build and offline-worker verification; the Cloudflare deploy step failed because the token has no access to the existing `camstudio` Worker. Android APK run [47910645156](https://github.com/Classic4440/CamStudio/actions/runs/47910645156) passed and published beta.4. Live Auth, RLS, private upload/download and conflict tests remain unverified. Local mode remains the default when build-time Supabase variables are absent.
+**Current release: 0.1.0-beta.12; not full master-spec completion.** Supabase client integration is implemented as optional manual cloud snapshots against the existing CAM Studio tables and private media bucket. On commit `54c9105`, GitHub Actions run [47910645142](https://github.com/Classic4440/CamStudio/actions/runs/47910645142) passed typecheck, lint, unit tests, production build and offline-worker verification; the Cloudflare deploy step failed because the token has no access to the existing `camstudio` Worker. Android APK run [47910645156](https://github.com/Classic4440/CamStudio/actions/runs/47910645156) passed and published beta.4. Live Auth, RLS, private upload/download and conflict tests remain unverified. Local mode remains the default when build-time Supabase variables are absent.
 
 ## Start
 
@@ -18,7 +18,7 @@ Open Studio → import a short supported audio source → Play. Record → arm o
 - `npx vite build` (also writes `dist/sw.js`, the offline worker)
 - Settings → Run local self-tests; then run the manual microphone/speaker/WAV/CAMX checklist.
 
-Use the platform-generated package/lockfile; no protected package source was edited. The test suite requires no Vitest dependency: Node's built-in runner uses Vite to load the TypeScript source and `@/` aliases. GitHub Actions runs typecheck, lint, unit tests and production build on pull requests; pushes to `main` also attempt the Cloudflare Worker deployment. HTTPS and microphone permission are required. Browser storage may be evicted; external backups remain necessary.
+Use the platform-generated package/lockfile; no protected package source was edited. The test suite requires no Vitest dependency: Node's built-in runner uses Vite to load the TypeScript source and `@/` aliases. GitHub Actions in ClassicBrandCo/CamStudio runs typecheck, lint, unit tests, production build and release-spec validation. A successful push to main fast-forward-syncs the exact tested commit to Classic4440/CamStudio. Cloudflare Workers Builds watches Classic4440/CamStudio and owns production build/deployment; GitHub Actions does not deploy to Cloudflare. HTTPS and microphone permission are required. Browser storage may be evicted; external backups remain necessary.
 
 ## Handover
 
@@ -32,3 +32,12 @@ Use the platform-generated package/lockfile; no protected package source was edi
 - [Known gaps and verification gate](docs/RELEASE_GAPS.md)
 
 No external samples, artist presets, mandatory models, automatic audio uploads, paid AI dependency or fabricated cloud state. Unimplemented processors and routing are marked unavailable rather than exposed as fake controls.
+
+
+## Repository ownership and release flow
+
+- Development / CI: ClassicBrandCo/CamStudio. Pull requests and pushes run the full verification and release-spec gates.
+- Production mirror: Classic4440/CamStudio. Only the exact CI-approved source commit is transferred, using a fast-forward-only push.
+- Cloudflare: Workers Builds is connected to Classic4440/CamStudio on main; it builds and deploys the Worker from that repository. No Cloudflare API token is required in the ClassicBrandCo source repository.
+- Required source-repository secret: CLASSIC4440_SYNC_TOKEN, a Classic4440-owned GitHub token with write access to Classic4440/CamStudio (and workflow permission when workflow files are transferred). It is used only by the mirror-sync job.
+- Never force-push the production mirror. If the histories diverge, synchronization stops for reconciliation rather than overwriting production.

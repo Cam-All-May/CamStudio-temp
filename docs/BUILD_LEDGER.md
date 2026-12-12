@@ -8,7 +8,7 @@ This ledger supersedes earlier statements that the Supabase project was disconne
 
 | Area | Repository state | Verification state |
 |---|---|---|
-| React/Vite studio shell and six themes | Implemented | Build must be rerun after this update |
+| React/Vite studio shell and ten themes | Implemented | Build must be rerun after this update |
 | Local project metadata / IndexedDB source storage | Implemented | Browser quota and reload tests still required |
 | Multitrack import, playback, clip editing, undo/redo | Implemented with documented limitations | Manual playback/edit regression NOT RUN |
 | Microphone capture | Browser MediaRecorder dry source; optional processed headphone monitoring through the armed track’s native vocal chain; timeline overdub playback and reference-track monitor controls | Microphone/device-loss and overdub alignment tests NOT RUN |
@@ -46,14 +46,17 @@ The private bucket is `cam-studio-media`. No SQL or Storage configuration was ch
 
 ### CI / deployment contract
 
-GitHub Actions is the active verification and production-deployment pipeline:
-- `CAM Studio CI` runs TypeScript, ESLint, unit tests, production Vite build and offline-worker checks on pull requests.
-- On pushes to `main`, after verification passes, the same workflow builds production assets and deploys the existing Worker with `npx --yes wrangler@4 deploy --config wrangler.jsonc --name camstudio --keep-vars`.
-- The Worker name is `camstudio`; `wrangler.jsonc` publishes `./dist` as static assets with SPA fallback.
-- The deploy job reads `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from GitHub Actions secrets. The account ID must belong to the account that owns the Worker. Cloudflare's current permission model requires `Editor` for the existing Worker (or product-level Workers Editor); granular Wrangler use should use an account-owned API token. If routes/custom domains are changed, add Workers Routes Write for the affected zone.
-- Public Supabase build values are read from GitHub Repository Variables (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`); the workflow falls back to placeholders if they are absent. CI build success therefore does not prove live cloud connectivity.
+The permanent release architecture is a two-repository pipeline:
 
-Latest release verification: CI checks passed on commit `54c9105`; Android APK workflow passed and published `0.1.0-beta.4`. Cloudflare deploy failed with `No access to the specified service` for `camstudio`; the production health check was skipped. Do not mark the website deployed until Wrangler succeeds and the production Worker health check returns HTTP 200.
+- ClassicBrandCo/CamStudio is the development/source repository. GitHub Actions runs TypeScript, ESLint, unit tests, production Vite build, offline-worker verification and release metadata validation on pull requests and pushes to main.
+- Only after all required source checks pass does the source workflow transfer the exact tested commit to Classic4440/CamStudio:main.
+- Transfer uses the ClassicBrandCo repository secret CLASSIC4440_SYNC_TOKEN, a Classic4440-owned GitHub token with write access to the destination repository. The workflow uses a fast-forward-only push; it must stop if destination history has diverged. It never force-pushes.
+- Classic4440/CamStudio is the production mirror. Cloudflare Workers Builds must be connected to this repository, branch main, and Worker camstudio. The build/deploy process is owned by Cloudflare Workers Builds, not by GitHub Actions.
+- The source repository must not contain a Cloudflare deploy job or Cloudflare API token. The destination GitHub Actions workflow also performs verification only; it must not run a second Wrangler deployment.
+- Wrangler configuration is wrangler.jsonc, Worker name camstudio, assets directory ./dist, SPA fallback. Cloudflare Workers Builds should install locked dependencies, run npm run build, and deploy using the repository's Wrangler configuration.
+- Public Supabase build values remain GitHub Repository Variables / Cloudflare build variables as appropriate; CI placeholders do not prove live cloud connectivity.
+
+No production release is considered deployed until source CI passes, the exact commit appears on Classic4440/main, the corresponding Cloudflare Workers Build succeeds, and https://camstudio.uwon.workers.dev/ returns the expected application shell.
 
 ### Outstanding verification gates
 
@@ -167,3 +170,24 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - Corrected both root package version fields in package-lock.json to match package.json at 0.1.0-beta.11. The previous beta.10 update left the nested root package entry at beta.8, which the release-specification gate correctly rejected.
 - The Android APK workflow has been removed temporarily while APK/OTA work is paused.
 - Latest verification remains pending; prior failures are not represented as passing.
+
+
+## Desktop UX and dual-repository pipeline — 12 December 2026 (beta.12)
+
+### Implemented desktop interface changes
+- Sidebar expands to a labelled 224px workspace rail at XL desktop widths; compact phone/tablet navigation is retained.
+- Import Audio and Export Mix are surfaced as direct desktop top-bar actions; CAMX project import is also available in the project actions menu.
+- Added system-font stack, full-width application root, calmer desktop spacing, translucent top bar and wider large-screen workspace gutters.
+- Theme catalogue now contains ten identifiers: Ink, Midnight, Graphite, Paper, Goldline, Royal, Porcelain, Champagne, Sapphire and Forest. Existing six identifiers remain stable.
+
+### Scope preserved
+- No audio-engine/DSP, recording capture, source media persistence, project schema, CAMX format or existing import/export processing was intentionally changed by this desktop-shell pass.
+- Android APK/OTA workflow remains paused; no APK artifact is part of beta.12.
+
+### Repository ownership
+- Development and CI: ClassicBrandCo/CamStudio.
+- Production mirror: Classic4440/CamStudio.
+- Source CI must pass TypeScript, ESLint, unit tests, Vite build, offline-worker and release-spec checks before transferring the exact tested commit.
+- Transfer is fast-forward-only and uses CLASSIC4440_SYNC_TOKEN stored only in ClassicBrandCo repository secrets.
+- Cloudflare Workers Builds watches Classic4440/CamStudio:main; GitHub Actions does not deploy to Cloudflare.
+- Current verification state: pending until the new source workflow runs, mirror sync is observed, and Cloudflare build and live Worker check succeed.

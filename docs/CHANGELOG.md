@@ -1,17 +1,26 @@
-## 0.1.0-beta.11 — 12 December 2026
+## 0.1.0-beta.12 — 12 December 2026
 
-### Improved
-- Desktop and large-screen navigation expands into a labelled workspace rail while preserving compact icon navigation on phones and tablets.
-- Import Audio and Export Mix are first-class desktop top-bar actions; the project menu also exposes CAMX import alongside existing backup/export actions.
-- Refined the application shell with native system typography, full-width layout, calmer spacing, translucent top-bar treatment, consistent surface hierarchy and wider workspace gutters on large monitors.
-- Expanded the curated theme library from six to ten choices: Ink, Midnight, Graphite, Paper, Goldline, Royal, Porcelain, Champagne, Sapphire and Forest. Existing theme identifiers and saved selections remain compatible.
+### Desktop and large-screen UX
+- Expanded navigation into a labelled desktop workspace rail while retaining compact phone/tablet navigation.
+- Added direct desktop Import Audio and Export Mix actions; added CAMX import to the project actions menu.
+- Refined system typography, full-width layout, translucent toolbar, surface hierarchy and large-monitor spacing.
+- Added Porcelain, Champagne, Sapphire and Forest to the existing Ink, Midnight, Graphite, Paper, Goldline and Royal themes.
+
+### Repository and release engineering
+- Established ClassicBrandCo/CamStudio as the development and GitHub Actions verification repository.
+- Established Classic4440/CamStudio as the production mirror watched by Cloudflare Workers Builds.
+- GitHub Actions validates the exact source commit before fast-forward-only transfer to Classic4440/main.
+- Removed direct Wrangler/Cloudflare deployment from GitHub Actions. Cloudflare Workers Builds owns production builds from Classic4440/main.
+- Added release metadata consistency and version-increment checks to the source CI gate.
+- Android APK/OTA packaging remains paused and is not part of this release.
 
 ### Preserved
-- Existing import/export handlers, audio engine, project model, recording workflows, mobile navigation and mobile recording dock remain the source of truth; this update changes access and presentation, not audio processing.
+- Existing mobile navigation, recording workflow, audio engine, project persistence, import/export handlers and CAMX format remain unchanged by this shell/navigation refinement.
 
-### Verification
-- Pending GitHub Actions typecheck, lint, unit tests, production build and offline-worker verification.
-- Desktop browser visual/responsive acceptance and Cloudflare production deployment are not yet verified.
+### Verification status
+- Desktop code and theme changes are present; CI verification and source-to-production transfer are pending.
+- Cloudflare deployment is not marked successful until the Classic4440-triggered Workers Build succeeds and the live Worker is checked.
+- Manual desktop browser acceptance and real-device audio regression remain outstanding.
 
 ## 0.1.0-beta.8 — 10 December 2026
 
