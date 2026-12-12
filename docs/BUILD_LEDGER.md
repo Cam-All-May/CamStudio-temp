@@ -150,3 +150,13 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - Refined system typography, full-width root layout, surface treatment, translucent top bar and large-screen workspace gutters.
 - Added Porcelain, Champagne, Sapphire and Forest themes while retaining all six existing theme IDs and the local theme persistence contract.
 - Verification pending: CI, desktop browser visual acceptance, Cloudflare deployment and live build identity check. No audio-engine or source-media behavior changed.
+
+
+### Desktop and large-screen workspace refinement — 12 December 2026 (beta.10)
+
+- Expanded desktop navigation to a labelled 224px workspace sidebar at XL widths; tablet and phone navigation retain the compact icon rail.
+- Added direct desktop Import Audio and Export Mix actions to the top bar and CAMX project import to the existing project action menu. All actions reuse established app action handlers.
+- Refined system typography, full-width root layout, surface treatment, translucent top bar and large-screen workspace gutters.
+- Added Porcelain, Champagne, Sapphire and Forest themes while retaining all six existing theme IDs and local theme persistence.
+- APK workflow disabled temporarily as requested; Android packaging is not part of this release.
+- Verification pending: CI, desktop browser visual acceptance, Cloudflare deployment and live build identity check. No audio-engine or source-media behavior changed.
