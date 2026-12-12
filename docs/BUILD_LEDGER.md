@@ -207,3 +207,16 @@ No test result is changed from NOT RUN to PASS without a recorded execution resu
 - Real-device audio acceptance and Android APK/OTA remain outside this release-engineering verification.
 
 See [beta.14 release readiness and deployment evidence](RELEASE_READINESS_BETA14.md).
+
+
+### beta.14 production deployment — verified
+
+- Source `ClassicBrandCo/CamStudio:main` and production mirror `Classic4440/CamStudio:main` both point to `308dd3d1d2c3e1f733f37d5b304477a4c5e20e99`.
+- GitHub Actions run `48989228694`: overall PASS; source build/test, release metadata, mirror sync and live deployment smoke all succeeded.
+- Cloudflare build `45be0357-56f3-49c5-bb03-088da2e37b1b`: success.
+- Worker version `3224e8fa-547b-4457-954a-382b43a1af2e`: 100% traffic.
+- Live smoke: HTTP 200 root, JS and CSS; bundle version `0.1.0-beta.14` confirmed.
+- npm audit: zero vulnerabilities; Cloudflare install audited 662 packages and reported zero.
+- Persistent logs/traces, 10% sampling and query-string redaction confirmed after deployment.
+- Remaining non-blocking warnings (deprecated upstream packages and Vite config-loader warning) are documented in `RELEASE_READINESS_BETA14.md`; device/audio acceptance and APK/OTA remain separate work.
+
