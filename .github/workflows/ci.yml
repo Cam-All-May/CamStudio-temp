@@ -42,6 +42,8 @@ jobs:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || 'https://placeholder.supabase.co' }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || 'placeholder-anon-key' }}
         run: npx vite build
+      - name: Smoke-test production artifacts
+        run: node scripts/smoke-build.mjs
       - name: Verify offline worker
         run: |
           set -euo pipefail
