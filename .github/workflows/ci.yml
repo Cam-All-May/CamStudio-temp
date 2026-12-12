@@ -131,7 +131,7 @@ jobs:
           # The Classic4440 repository is a Cloudflare production mirror only.
           # Disable its Actions workflows before pushing so the exhausted account
           # does not execute a second CI pipeline for the same source commit.
-          for workflow in ci.yml release-spec.yml icons.yml; do
+          for workflow in ci.yml release-spec.yml icons.yml dependency-refresh.yml; do
             curl --fail --silent --show-error --request PUT \
               --header "Authorization: Bearer ${SYNC_TOKEN}" \
               --header "Accept: application/vnd.github+json" \
