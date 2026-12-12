@@ -30,7 +30,20 @@ jobs:
           set -euo pipefail
           npm install --save-dev --save-exact wrangler@4.173.1
           npm uninstall jspdf xlsx
+          npm install --save-exact react-router-dom@latest zod@latest @hookform/resolvers@latest
+          npm install --save-dev --save-exact vite@latest @vitejs/plugin-react@latest @tailwindcss/typography@latest
+          TAR_VERSION="$(npm view tar version)"
+          npm pkg set "overrides.tar=$TAR_VERSION"
+          npm install
           npm audit fix || true
+      - name: Verify upgraded dependency compatibility
+        run: |
+          set -euo pipefail
+          npx tsc -p cam.typecheck.json
+          npx eslint src tests --config eslint.config.mjs
+          node --test scripts/run-tests.mjs
+          npx vite build
+          node scripts/smoke-build.mjs
       - name: Report remaining advisory counts
         run: |
           node --input-type=module <<'NODE'
