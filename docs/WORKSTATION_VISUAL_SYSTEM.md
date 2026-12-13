@@ -65,3 +65,5 @@ A green CI run is not a substitute for these physical-device and human acceptanc
 - Short landscape layouts compact topbar, transport and sidebar controls; the application shell no longer enforces a 540px minimum height.
 - Transport footer displays the build-injected application version rather than a hardcoded placeholder.
 - Automated coverage adds 683px/911px Windows scaling approximations and 844×390/932×430 landscape profiles.
+
+- On short coarse-pointer landscape screens, keep the mobile Inspector trigger visible and preserve touch-sized track controls and transport actions.
