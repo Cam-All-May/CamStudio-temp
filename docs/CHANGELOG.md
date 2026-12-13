@@ -10,10 +10,14 @@
 - Keep the Record mobile dock clear of the new bottom navigation and account for device safe-area insets.
 
 ### Verification
-- PENDING: source CI (TypeScript, ESLint, unit tests, production build, artifact smoke, offline worker and release metadata).
-- PENDING: Playwright responsive matrix, bottom-tab route interaction, New Project dialog, independent workspace scrolling and mobile safe-area checks.
-- PENDING: exact source-to-production mirror synchronization, Cloudflare Workers Build and live bundle smoke.
-- NOT RUN: physical Android/iOS, actual Windows scaling, tablet rotation, screen-reader review and hardware/audio acceptance.
+- PASS: source CI — TypeScript, ESLint, unit tests, production build, production-artifact smoke test, offline service worker and release metadata.
+- PASS: dependency audit — `npm audit --audit-level=low`, zero reported vulnerabilities.
+- PASS: Playwright responsive acceptance — 27/27 tests, including 320px–5K viewports, Windows 150%/200% scaling approximations, mobile navigation, Play/Export/New actions, keyboard accessibility, reduced motion and recording flows.
+- PASS: exact source commit `249d9daabeafef3426a75745809f7a95b6c2c60e` fast-forwarded to `Classic4440/CamStudio:main`.
+- PASS: Cloudflare Workers deployment — Worker `camstudio`, version 84, deployment `a403aadd-a651-462c-8520-7a6cc63edb10` (100% traffic).
+- PASS: live `https://camstudio.uwon.workers.dev` index, JavaScript and CSS assets returned HTTP 200 and the JavaScript bundle contained `0.1.0-beta.23`.
+- CI evidence: [CAM Studio CI run #94](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49117741761).
+- NOT RUN: physical Android/iOS, real Windows display scaling, tablet rotation, screen-reader review and hardware/audio acceptance. Browser viewport coverage is not a substitute for device testing.
 
 ## 0.1.0-beta.20 — 13 December 2026
 
