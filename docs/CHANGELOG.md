@@ -8,8 +8,15 @@
 - Preserve the distinction between automated viewport checks and manual real-device/audio/accessibility acceptance.
 
 ### Verification
-- PENDING: lockfile refresh, Playwright Chromium suite, source CI, production mirror sync, Cloudflare build and live smoke.
-- NOT RUN: physical Android/iOS, Windows browser hands-on, screen-reader, keyboard-only and human audio acceptance.
+- PASS: Playwright Chromium — 14/14 tests, ten workspace routes at ten viewport profiles (320px to 3440px), no document/workspace horizontal overflow.
+- PASS: first viewport run detected Studio's 349px phone-width min-content overflow; Studio sizing, compact mobile transport and touch-scrollable timeline toolbar were corrected; all phone profiles passed on rerun.
+- PASS: Record and Settings mobile tabs, tablet/desktop controls, no microphone capture on route load, and reduced-motion behavior.
+- PASS: source CI — TypeScript, ESLint, unit tests, production build, artifact smoke, offline-worker and release metadata checks.
+- PASS: npm audit — zero vulnerabilities.
+- PASS: exact runtime release commit synchronized from ClassicBrandCo/CamStudio to Classic4440/CamStudio.
+- PASS: Cloudflare build d38195fc-0db5-4135-a910-a7d5a3f4c52b succeeded; Worker version 70 received 100% traffic.
+- PASS: post-deployment live HTTP/version/JavaScript/CSS smoke.
+- NOT RUN: physical Android/iOS, hands-on Windows browser, screen-reader, keyboard-only, real microphone/device switching, latency and human audio acceptance.
 
 ## 0.1.0-beta.15 — 13 December 2026
 

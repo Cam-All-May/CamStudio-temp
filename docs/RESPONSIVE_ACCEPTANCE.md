@@ -49,4 +49,11 @@ The responsive-e2e job runs pinned Playwright 1.66.0 with Chromium, typechecks a
 | Audio | Actual microphone permissions, device switching, monitoring, playback, latency, export and CAMX restore |
 | Accessibility | Keyboard-only, screen reader, focus order, contrast and reduced-motion review |
 
+## Beta.16 automated result — 13 December 2026
+
+- Result: 14/14 Playwright tests passed in Chromium.
+- All ten routes passed across all ten viewport profiles.
+- The first run exposed a 349px Studio min-content width on small phones; the follow-up run passed after the Studio layout and timeline toolbar fixes.
+- npm audit in the responsive job reported zero vulnerabilities.
+
 A green Playwright result must never be represented as completion of these manual checks.

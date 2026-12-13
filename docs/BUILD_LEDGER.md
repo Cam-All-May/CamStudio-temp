@@ -246,7 +246,7 @@ See [beta.14 release readiness and deployment evidence](RELEASE_READINESS_BETA14
 - Physical Android/iOS, Windows desktop browser, accessibility and human audio acceptance remain NOT RUN. APK/OTA remain paused.
 
 
-## Beta.16 candidate — responsive browser acceptance — 13 December 2026
+## Beta.16 release verification — responsive browser acceptance — 13 December 2026
 
 - Add Playwright 1.66.0 with a Chromium-only end-to-end suite.
 - Cover all ten workspace routes at ten viewport profiles from 320px phone width through 3440px ultrawide.
@@ -254,4 +254,7 @@ See [beta.14 release readiness and deployment evidence](RELEASE_READINESS_BETA14
 - Check reduced-motion behavior and mobile section-tab interactions.
 - Make the responsive job a required dependency of the production mirror sync job. A failing viewport test therefore blocks production promotion.
 - This suite is browser automation, not proof of physical device, audio hardware, Windows native, accessibility or human listening acceptance.
-- Beta.16 remains a candidate until its Playwright suite, source CI, mirror sync, Cloudflare deployment and live smoke pass.
+- Runtime release commit 2fb05a56c70aafe8d0b8f1a41e02a3c8b7c8fae3 passed source CI, responsive browser acceptance, exact production mirror synchronization and live Cloudflare smoke.
+- Cloudflare Workers Build d38195fc-0db5-4135-a910-a7d5a3f4c52b succeeded; Worker version 70 (5f20022e-a5fd-4c56-afb8-00623747e5b6) receives 100% traffic.
+- Playwright result: 14 passed; all ten routes across ten viewport profiles. npm audit: zero vulnerabilities.
+- Manual Android/iOS, actual Windows, screen-reader, keyboard-only, hardware audio and human listening acceptance remain outstanding.
