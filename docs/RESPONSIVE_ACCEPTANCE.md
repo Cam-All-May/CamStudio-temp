@@ -18,6 +18,7 @@ Prevent responsive regressions across the ten workspace routes before a source c
 | Desktop | 1920 × 1080 | Standard desktop |
 | Large desktop | 2560 × 1440 | High-resolution workstation |
 | Ultrawide | 3440 × 1440 | Wide workstation canvas |
+| 5K workstation | 5120 × 2880 | High-density large display / multi-window workspace |
 
 ## Route coverage
 
@@ -66,3 +67,12 @@ The responsive-e2e job runs pinned Playwright 1.66.0 with Chromium, typechecks a
 - npm audit in the responsive job reported zero vulnerabilities.
 
 A green Playwright result must never be represented as completion of these manual checks.
+
+
+## Beta.18 visual-system additions
+
+- Shared theme-aware visual tokens define control/card/panel radii, elevation, motion timing, focus treatment and glass surfaces without changing the ten existing theme palettes.
+- Shared surface, button, icon-button, form-control, navigation, dialog and notification styling is normalized across workspace routes.
+- 5K viewport coverage (5120 × 2880) is added to the same ten-route overflow matrix and the tablet/desktop control checks.
+- Reduced-motion, reduced-transparency and forced-colors fallbacks are explicit. Recording attention animation remains disabled when reduced motion is requested.
+- These are automated browser regressions only; visual review on physical Windows scaling, Android/iOS, tablet rotation and actual 5K/ultrawide displays remains manual.
