@@ -6,7 +6,13 @@
 - Document the boundary between automated accessibility smoke checks and manual screen-reader, focus, contrast and full keyboard acceptance.
 
 ### Verification
-- Pending: source CI, responsive/accessibility E2E, exact production-mirror synchronization, Cloudflare Workers Build and live smoke verification.
+- PASS: source CI run `49086955874` on commit `da4e37fa168e5f8f75b28f89742c687c175bdc5a` — TypeScript, ESLint, unit tests, production build, artifact smoke and release metadata.
+- PASS: responsive/accessibility E2E — all 14 Playwright tests, including ten workspace routes across ten viewport profiles, visible control accessible-name smoke checks and Studio keyboard Tab-entry smoke check.
+- PASS: npm audit in the browser acceptance job — zero vulnerabilities.
+- PASS: exact CI-approved source commit synchronized to `Classic4440/CamStudio:main`.
+- PASS: Cloudflare Workers Build `5c33a6d7-9562-49c9-b207-8f5c904fcece` succeeded for the exact source commit; live HTTP/version/JavaScript/CSS smoke passed.
+- PASS: Cloudflare Worker version 75 (`47b9ff26-b6df-4f74-804d-6a9bd010a382`) deployed at 100% traffic.
+- NOT RUN: full screen-reader audit, full keyboard traversal, focus-visibility/contrast review, physical Android/iOS/Windows acceptance and real audio-hardware tests.
 - No audio engine, recording, vocal preset, DSP or project format runtime behavior is intentionally changed in this test-and-release-gate update.
 
 ## 0.1.0-beta.16 — 13 December 2026
