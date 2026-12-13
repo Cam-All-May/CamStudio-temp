@@ -5,7 +5,12 @@
 - Scope: add automated accessible-name checks for visible buttons/links on all ten workspace routes and a keyboard Tab-entry smoke check for Studio.
 - Release identity is bumped because the repository release gate requires every non-documentation source/test change to advance SemVer.
 - No audio engine, recording, vocal preset, DSP, project persistence or CAMX format behavior is intentionally changed.
-- Verification status: pending until the matching source CI, responsive/accessibility E2E, exact mirror sync, Cloudflare Workers Build and live smoke checks complete.
+- PASS: source CI run `49086955874` on `da4e37fa168e5f8f75b28f89742c687c175bdc5a`.
+- PASS: responsive/accessibility E2E — 14/14 Playwright tests, ten routes and ten viewport profiles; accessible-name smoke checks and Studio keyboard Tab-entry smoke check.
+- PASS: exact source commit mirrored to `Classic4440/CamStudio:main`.
+- PASS: Cloudflare build `5c33a6d7-9562-49c9-b207-8f5c904fcece`; live versioned app JS/CSS and HTTP smoke passed.
+- PASS: Worker version 75, ID `47b9ff26-b6df-4f74-804d-6a9bd010a382`, at 100% traffic.
+- Manual screen-reader, full keyboard traversal, focus visibility, contrast, Android/iOS/Windows hardware and real audio acceptance remain NOT RUN.
 - Manual screen-reader, full keyboard traversal, contrast, Android/iOS, Windows and real audio-device acceptance remain separate gates.
 
 
