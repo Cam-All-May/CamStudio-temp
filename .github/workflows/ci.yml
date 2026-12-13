@@ -35,7 +35,7 @@ jobs:
       - name: TypeScript
         run: npx tsc -p cam.typecheck.json
       - name: ESLint
-        run: npx eslint src tests --config eslint.config.mjs
+        run: npx eslint src tests e2e playwright.config.ts --config eslint.config.mjs
       - name: Unit tests
         run: node --test scripts/run-tests.mjs
       - name: Production build
@@ -77,6 +77,8 @@ jobs:
           key: playwright-chromium-${{ runner.os }}-1.66.0
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
+      - name: Typecheck browser acceptance suite
+        run: npx tsc -p cam.e2e.typecheck.json
       - name: Verify dependency security
         run: npm audit --audit-level=low
       - name: Run responsive acceptance suite
