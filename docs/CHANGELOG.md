@@ -1,3 +1,16 @@
+## 0.1.0-beta.16 — 13 December 2026
+
+### Responsive acceptance and release gates
+- Add pinned Playwright 1.66.0 browser tests covering all ten workspace routes across ten viewport profiles from 320px phone width through 3440px ultrawide.
+- Assert no document or workspace horizontal overflow, expected sidebar breakpoints, mobile Record/Settings controls, and no microphone capture request during route loading.
+- Add reduced-motion and mobile workspace-tab interaction checks.
+- Gate production mirror synchronization and Cloudflare deployment on the new Chromium responsive acceptance job, in addition to existing typecheck, lint, unit, build, artifact and release-spec gates.
+- Preserve the distinction between automated viewport checks and manual real-device/audio/accessibility acceptance.
+
+### Verification
+- PENDING: lockfile refresh, Playwright Chromium suite, source CI, production mirror sync, Cloudflare build and live smoke.
+- NOT RUN: physical Android/iOS, Windows browser hands-on, screen-reader, keyboard-only and human audio acceptance.
+
 ## 0.1.0-beta.15 — 13 December 2026
 
 ### Build-toolchain cleanup
