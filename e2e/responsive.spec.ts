@@ -112,8 +112,8 @@ test('phone shows the compact command menu and keeps import/export in the projec
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/studio');
   await expect(page.getByRole('button', { name: 'Command menu' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Import audio' })).toBeHidden();
-  await expect(page.getByRole('button', { name: 'Export mix' })).toBeHidden();
+  await expect(page.locator('button.desktop-only[aria-label="Import audio"]')).toBeHidden();
+  await expect(page.locator('button.desktop-only[aria-label="Export mix"]')).toBeHidden();
   await expect(page.getByRole('button', { name: 'Save' })).toBeVisible();
 });
 
