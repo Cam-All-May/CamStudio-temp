@@ -44,9 +44,9 @@ The first run identified a 349px min-content width in Studio on small phones. Th
 - Build outcome: success
 - Build command: npm run build && node scripts/smoke-build.mjs
 - Deploy command: npx --yes wrangler@4.173.1 deploy
-- Worker version: 70
-- Version ID: 5f20022e-a5fd-4c56-afb8-00623747e5b6
-- Traffic allocation: 100%.
+- Runtime release version: 70, initially allocated 100% traffic.
+- Documentation closeout build: `10ad875c-4b59-443e-a56b-63c2f1dd3b33` (commit `a2337aef5e9377c6042f386e49c4907dae8cc3cf`), outcome success.
+- Latest Worker version after closeout: 71; version ID `fdbddc85-54af-4adf-aa84-3251ce1b64b3`; traffic allocation 100%.
 
 Invocation logs and traces remain enabled and persisted, with 10% sampling and query-string redaction.
 
