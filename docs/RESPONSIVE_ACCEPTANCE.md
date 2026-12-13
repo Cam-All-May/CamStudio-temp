@@ -39,7 +39,16 @@ Each route must keep the application shell visible and avoid document-level or w
 
 The responsive-e2e job runs pinned Playwright 1.66.0 with Chromium, typechecks and lints the E2E sources, and runs npm audit at low severity. The npm lockfile is generated and committed by the branch-scoped preparation workflow before PR validation. It is a required dependency of sync-to-classic4440, so failed viewport checks block production mirror transfer and Cloudflare deployment. Failure artifacts retain Playwright traces, screenshots and reports for seven days.
 
-## Automated accessibility smoke checks\n\nThe current browser suite also checks that visible buttons and links on all ten workspace routes expose a programmatically detectable accessible name, and that keyboard Tab enters a visible, enabled control in Studio. These are targeted regression checks, not a full WCAG conformance audit; accessible-name computation is approximated from ARIA labels/references, titles, text and image/SVG labels. Full keyboard traversal, screen-reader announcements, focus visibility, contrast and semantic review remain manual acceptance requirements.\n\n## Manual acceptance still required
+## Automated accessibility smoke checks\n\nThe current browser suite also checks that visible buttons and links on all ten workspace routes expose a programmatically detectable accessible name, and that keyboard Tab enters a visible, enabled control in Studio. These are targeted regression checks, not a full WCAG conformance audit; accessible-name computation is approximated from ARIA labels/references, titles, text and image/SVG labels. Full keyboard traversal, screen-reader announcements, focus visibility, contrast and semantic review remain manual acceptance requirements.\n\n## Beta.17 automated accessibility result — 13 December 2026
+
+- Result: 16/16 Playwright tests passed in Chromium.
+- Existing responsive matrix remains ten workspace routes across ten viewport profiles (320px through 3440px).
+- Visible buttons and links expose detectable accessible names on all ten routes.
+- Keyboard Tab reaches a visible, enabled control in Studio.
+- The phone command-menu test targets the desktop-only topbar actions specifically, avoiding duplicate hidden command-palette controls.
+- These are smoke/regression checks, not full WCAG conformance or physical assistive-technology acceptance.
+
+## Manual acceptance still required
 
 | Area | Manual check |
 |---|---|
