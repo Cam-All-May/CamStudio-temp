@@ -13,7 +13,9 @@
 
 ## 0.1.0-beta.17 — 13 December 2026
 
-### Accessibility regression gates
+### Accessibility and audio-browser regression gates
+- Add a Chromium fake-microphone recording lifecycle test: arm a track, capture, stop, decode and commit a local take.
+- Use synthetic audio input only; this does not replace physical microphone, device-switching, headphone-monitoring or human listening acceptance.
 - Add a workspace-wide accessible-name smoke test for visible buttons and links across all ten routes.
 - Add a keyboard Tab entry smoke test for Studio.
 - Document the boundary between automated accessibility smoke checks and manual screen-reader, focus, contrast and full keyboard acceptance.
