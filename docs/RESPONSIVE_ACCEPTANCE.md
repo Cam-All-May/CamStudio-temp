@@ -80,3 +80,12 @@ A green Playwright result must never be represented as completion of these manua
 - 5K viewport coverage (5120 × 2880) is added to the same ten-route overflow matrix and the tablet/desktop control checks.
 - Reduced-motion, reduced-transparency and forced-colors fallbacks are explicit. Recording attention animation remains disabled when reduced motion is requested.
 - These are automated browser regressions only; visual review on physical Windows scaling, Android/iOS, tablet rotation and actual 5K/ultrawide displays remains manual.
+
+
+## Beta.18 production verification — 13 December 2026
+
+- PASS: 18/18 Playwright tests.
+- PASS: all ten workspace routes at eleven viewport profiles, including 5K 5120 × 2880; no document or workspace horizontal overflow.
+- PASS: tablet/desktop expanded controls through 5120px, phone Record/Settings tabs, compact command menu, accessible names, keyboard Tab entry and reduced-motion recording behavior.
+- PASS: Chromium fake-microphone test arms a track, captures a dry take, stops, decodes and commits one local source with duration, channel count and browser-supported MIME type.
+- This synthetic microphone test verifies the browser capture/commit path only. Physical microphones, switching, headphone monitoring latency and human listening remain manual acceptance.
