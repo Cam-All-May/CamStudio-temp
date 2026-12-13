@@ -102,3 +102,5 @@ A green Playwright result must never be represented as completion of these manua
 - The app shell and transport must remain inside the visible height on 844×390 and 932×430 landscape viewports; no hidden footer caused by a fixed 540px minimum height.
 - Windows 150%/200% scaling is approximated with 911px and 683px CSS logical widths. This does not replace testing the actual Windows display-scaling setting.
 - Touch targets in the timeline track header are at least 44px on touch layouts.
+
+- Coarse-pointer phone landscape must retain the Inspect trigger and its bottom sheet; tablet/touch track-header actions keep 44px targets.
