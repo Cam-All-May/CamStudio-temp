@@ -6,7 +6,12 @@
 - This is a build-toolchain cleanup only; it does not claim that deprecated upstream packages have been replaced or that physical-device acceptance is complete.
 
 ### Verification
-- PENDING: source CI, artifact smoke test, Cloudflare build, live version/asset smoke test.
+- PASS: source CI — TypeScript, ESLint, unit tests, Vite production build, artifact smoke test, offline-worker verification, and release metadata validation.
+- PASS: exact source commit synchronized to `Classic4440/CamStudio:main`.
+- PASS: Cloudflare build `9aca86c7-21c4-4ca4-8a28-6e44b07c0162`; Worker version 65 deployed at 100% traffic.
+- PASS: live HTTP/version/JavaScript/CSS smoke test.
+- PASS: npm audit — zero vulnerabilities; Vite native config-loader extension warning no longer appears in the Cloudflare build log.
+- NOT RUN: real-device audio, Windows/browser accessibility, and manual responsive viewport acceptance.
 - NOT RUN: real-device audio, Windows/browser accessibility, and manual responsive viewport acceptance.
 
 ## 0.1.0-beta.14 — 12 December 2026
