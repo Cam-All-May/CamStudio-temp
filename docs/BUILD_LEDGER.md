@@ -2,7 +2,7 @@
 
 ## Release candidate 0.1.0-beta.20 — 13 December 2026
 
-- Scope: touch-first Studio inspector, timeline touch targets, mobile-tab keyboard navigation, short-landscape shell fit, dynamic build label and Windows scaling/landscape acceptance.
+- Scope: touch-first Studio inspector, timeline touch targets, mobile-tab keyboard navigation, short-landscape shell fit, dynamic build label and Windows scaling/landscape acceptance, including coarse-pointer phone landscape.
 - No audio engine, recording, DSP, project persistence, vocal preset or CAMX behavior is intentionally changed.
 - PENDING: source CI, responsive/inspector tests, exact production mirror synchronization, Cloudflare build and live smoke.
 
