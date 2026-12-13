@@ -75,3 +75,5 @@ A green CI run is not a substitute for these physical-device and human acceptanc
 - Route changes use short Framer Motion transitions and respect reduced-motion preferences.
 - The mobile tab bar uses theme-derived frosted glass with a solid-surface fallback for reduced-transparency preferences and safe-area inset padding.
 - Save remains available in the sticky project header; New is always reachable from the bottom thumb zone. Audio playback/recording controls retain their existing route-specific ownership.
+
+- Mobile quick actions pin Play/Pause and Export above the tab bar; New Project remains the raised center action and Save remains in the sticky header. These controls reuse existing project/audio/export flows and do not add a second audio engine.
