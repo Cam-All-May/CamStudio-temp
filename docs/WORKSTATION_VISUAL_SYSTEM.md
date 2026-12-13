@@ -54,3 +54,14 @@ Automated gates: TypeScript, ESLint, unit tests, production build, artifact smok
 Manual gates still required: real Android/iOS touch and safe-area review; Windows Edge/Chrome at 100–200% scaling with keyboard/mouse; tablet rotation; 3440px/5120px physical display review; full keyboard traversal; screen reader announcements; measured contrast; microphone/device switching; latency; playback, export and CAMX restore listening tests.
 
 A green CI run is not a substitute for these physical-device and human acceptance gates.
+
+
+## Beta.20 interaction and short-screen refinements
+
+- Studio exposes the track/clip inspector as a Radix dialog bottom sheet on phone layouts; keyboard focus is trapped/restored by the dialog primitive.
+- Clip movement remains pointer-based, so touch input can move clips; the mobile helper copy now accurately describes the available controls.
+- Track-header actions receive 44px touch targets on touch layouts.
+- Mobile section tabs use roving focus and ArrowLeft/ArrowRight/Home/End navigation.
+- Short landscape layouts compact topbar, transport and sidebar controls; the application shell no longer enforces a 540px minimum height.
+- Transport footer displays the build-injected application version rather than a hardcoded placeholder.
+- Automated coverage adds 683px/911px Windows scaling approximations and 844×390/932×430 landscape profiles.
