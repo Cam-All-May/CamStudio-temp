@@ -230,3 +230,16 @@ See [beta.14 release readiness and deployment evidence](RELEASE_READINESS_BETA14
 - Follow-up candidate beta.15 adds explicit `.ts` extensions to Vite config imports to remove the native-config-loader compatibility warning.
 - Remaining deprecation notices for `crypto-js`, `three-mesh-bvh`, `recharts`, and ESLint are non-vulnerability maintenance items. They are not being blindly upgraded in this patch; each requires import/usage and compatibility review.
 - Beta.15 verification and deployment are pending. No device/browser acceptance is inferred from CI.
+
+
+## Beta.15 release verification — 13 December 2026
+
+- Source commit: `958e07f47a91493ee89e7f6b2bce81ba46b4c44d`.
+- The exact commit is present on both `ClassicBrandCo/CamStudio:main` and `Classic4440/CamStudio:main`.
+- GitHub Actions run `49073585905` passed release metadata validation, TypeScript, ESLint, unit tests, production build, artifact smoke test and offline-worker verification. The mirror transfer and live deployment smoke step also passed.
+- Cloudflare Workers Build `9aca86c7-21c4-4ca4-8a28-6e44b07c0162` succeeded using Node 22.24.0, npm 10.9.2, `npm run build && node scripts/smoke-build.mjs`, and pinned `wrangler@4.173.1`.
+- npm audit reported zero vulnerabilities. The Vite 8 native config-loader warning from beta.14 is absent after adding explicit `.ts` extensions in `vite.config.ts`.
+- Cloudflare deployed Worker version 65 (`9e2dea1a-304e-466e-940f-b70e91d0a7bc`) with 100% traffic.
+- Persistent invocation logs and traces remain enabled at 10% sampling, with query-string redaction.
+- Upstream deprecation notices for `crypto-js`, `three-mesh-bvh`, `recharts`, ESLint and `node-domexception` remain non-blocking maintenance work. They are not counted as npm security vulnerabilities; major replacements require separate usage and regression review.
+- Physical Android/iOS, Windows desktop browser, accessibility and human audio acceptance remain NOT RUN. APK/OTA remain paused.
