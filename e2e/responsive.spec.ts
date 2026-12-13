@@ -11,6 +11,7 @@ const viewports = [
   { name: 'desktop', width: 1920, height: 1080 },
   { name: 'large desktop', width: 2560, height: 1440 },
   { name: 'ultrawide', width: 3440, height: 1440 },
+  { name: '5K workstation', width: 5120, height: 2880 },
 ] as const;
 
 const routes = [
@@ -98,7 +99,7 @@ test('phone recording and settings tabs switch their active sections', async ({ 
 });
 
 test('tablet and desktop use the expanded workspace controls', async ({ page }) => {
-  for (const width of [768, 1024, 1366, 1920, 3440]) {
+  for (const width of [768, 1024, 1366, 1920, 2560, 3440, 5120]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/record');
     await expect(page.locator('.record-mobile-tabs')).toBeHidden();
