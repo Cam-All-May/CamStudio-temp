@@ -12,13 +12,17 @@ Prevent responsive regressions across the ten workspace routes before a source c
 | Compact Android | 360 × 800 | Small Android handset |
 | Standard phone | 390 × 844 | Current phone baseline |
 | Large phone | 430 × 932 | Large handset |
+| Windows 200% scaling | 683 × 768 | Narrow logical viewport at high display scaling |
 | Tablet portrait | 768 × 1024 | Compact sidebar / tablet transition |
 | Small laptop | 1024 × 768 | Full desktop navigation breakpoint |
+| Windows 150% scaling | 911 × 768 | Medium logical viewport at high display scaling |
 | Windows laptop | 1366 × 768 | Common Windows notebook |
 | Desktop | 1920 × 1080 | Standard desktop |
 | Large desktop | 2560 × 1440 | High-resolution workstation |
 | Ultrawide | 3440 × 1440 | Wide workstation canvas |
 | 5K workstation | 5120 × 2880 | High-density large display / multi-window workspace |
+| Phone landscape compact | 844 × 390 | Short-height landscape phone layout |
+| Phone landscape large | 932 × 430 | Large landscape phone layout |
 
 ## Route coverage
 
@@ -89,3 +93,12 @@ A green Playwright result must never be represented as completion of these manua
 - PASS: tablet/desktop expanded controls through 5120px, phone Record/Settings tabs, compact command menu, accessible names, keyboard Tab entry and reduced-motion recording behavior.
 - PASS: Chromium fake-microphone test arms a track, captures a dry take, stops, decodes and commits one local source with duration, channel count and browser-supported MIME type.
 - This synthetic microphone test verifies the browser capture/commit path only. Physical microphones, switching, headphone monitoring latency and human listening remain manual acceptance.
+
+
+## Beta.20 additions
+
+- Mobile Studio inspector bottom sheet must expose the selected track/clip fields, close through the accessible dialog control and respect safe-area insets.
+- Phone section tabs support ArrowLeft/ArrowRight/Home/End with roving focus.
+- The app shell and transport must remain inside the visible height on 844×390 and 932×430 landscape viewports; no hidden footer caused by a fixed 540px minimum height.
+- Windows 150%/200% scaling is approximated with 911px and 683px CSS logical widths. This does not replace testing the actual Windows display-scaling setting.
+- Touch targets in the timeline track header are at least 44px on touch layouts.
