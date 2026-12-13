@@ -1,5 +1,6 @@
 import { Square,Volume2,Timer,Headphones } from 'lucide-react';
 import { useClock } from '@/hooks/useClock';
+import { BUILD } from '@/lib/buildInfo';
 import { useSession } from '@/hooks/useSession';
 import { engine } from '@/lib/audio/engine';
 import { time } from '@/lib/utils';
@@ -8,7 +9,7 @@ interface Props {onAction:(a:string)=>void}
 export default function Transport({onAction}:Props){
  const s=useSession(),clock=useClock(),n=Number(s.project.signature.split('/')[0]),den=Number(s.project.signature.split('/')[1]),beat=clock.time/(60/s.project.bpm*4/den),bar=Math.floor(beat/n)+1;
  const sessionControls=!engine.playbackOwner||['studio','edit','mixer','record'].includes(engine.playbackOwner);
- return <footer className="z-30 shrink-0 border-t bg-panel">
+ return <footer data-app-transport className="app-transport z-30 shrink-0 border-t bg-panel">
   <div className="flex min-h-[68px] flex-wrap items-center gap-3 px-3 py-2 lg:gap-5 lg:px-6">
    <button className="btn min-h-[36px] border-danger/30 text-danger" onClick={()=>engine.stop()} disabled={engine.state==='STOPPED'} title="Emergency stop the active playback source. Recording capture is controlled in Record." aria-label="Emergency stop playback"><Square size={14}/>Stop playback</button>
    <div className="min-w-[130px]"><div className="font-mono text-lg tracking-wide numeric">{time(clock.time)}{sessionControls&&<span className="ml-2 text-xs text-subtle">{String(bar).padStart(3,'0')}.{Math.floor(beat%n)+1}</span>}</div><div className="mt-1 text-[9px] font-medium tracking-[.12em] text-subtle">{s.recording?'RECORDING':clock.state}{sessionControls?' · '+s.project.name:''}</div></div>
@@ -18,6 +19,6 @@ export default function Transport({onAction}:Props){
    <div className="desktop-only ml-auto w-36"><div className="mb-2 flex items-center justify-between text-[9px] tracking-widest text-subtle"><span>MASTER</span><Volume2 size={12}/></div><Meter getAnalyser={()=>engine.master}/></div>
    <button className="desktop-only icon-btn" aria-label="Audio settings" title="Audio settings" onClick={()=>onAction('settings')}><Headphones size={19}/></button>
   </div>
-  <div className="flex h-6 items-center justify-between border-t px-4 text-[9px] text-subtle lg:px-6"><span>CAM STUDIO <span className="ml-2 opacity-60">LOCAL-FIRST · BUILD 0.1</span></span><span className="hidden min-w-0 truncate sm:inline">{engine.playbackContext?engine.playbackContext+' · '+engine.playbackOwner:'No active playback source'}{sessionControls?' · '+s.project.name:''}</span><button className="hover:text-primary" onClick={()=>onAction('help')}>Shortcuts & help</button></div>
+  <div className="flex h-6 items-center justify-between border-t px-4 text-[9px] text-subtle lg:px-6"><span>CAM STUDIO <span className="ml-2 opacity-60">LOCAL-FIRST · {BUILD.version}</span></span><span className="hidden min-w-0 truncate sm:inline">{engine.playbackContext?engine.playbackContext+' · '+engine.playbackOwner:'No active playback source'}{sessionControls?' · '+s.project.name:''}</span><button className="hover:text-primary" onClick={()=>onAction('help')}>Shortcuts & help</button></div>
  </footer>;
 }
