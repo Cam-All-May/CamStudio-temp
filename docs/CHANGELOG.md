@@ -9,6 +9,17 @@
 - PASS: branch-scoped npm lockfile regeneration workflow run 49088495476; package and lockfile root versions both read `0.1.0-beta.19`; no `crypto-js` package remains in the lockfile.
 - PENDING: source CI, npm audit, exact production-mirror synchronization, Cloudflare Workers Build and live smoke verification.
 
+## 0.1.0-beta.19 — 13 December 2026
+
+### Dependency cleanup
+- Remove the unused direct `crypto-js` dependency after the source audit found no application, script, test or configuration imports.
+- Regenerate `package-lock.json` from the package manifest with npm; the package is absent from the beta.19 lockfile.
+- No application source, audio engine, recording, vocal DSP, project persistence or CAMX behavior is intentionally changed.
+
+### Verification
+- PASS: branch-scoped npm lockfile regeneration workflow run 49088495476; package and lockfile root versions both read `0.1.0-beta.19`; no `crypto-js` package remains in the lockfile.
+- PENDING: source CI, npm audit, exact production-mirror synchronization, Cloudflare Workers Build and live smoke verification.
+
 ## 0.1.0-beta.18 — 13 December 2026
 
 ### Unified workstation visual system
