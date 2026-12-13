@@ -20,14 +20,19 @@
 - Cloudflare Workers Build: `6337fa6b-74bf-40ab-9bbb-bf993f8808ca` — success.
 - Worker version: 79; version ID `ba8c8cdf-35c3-46ae-af0f-08fa0eb3d359`; 100% traffic.
 
-## Beta.19 verification status
+## Beta.19 production verification
 
 - PASS: package manifest version and dependency removal.
 - PASS: lockfile root version and removal of the package.
-- PASS: npm lockfile regeneration workflow.
-- PENDING: full source CI (TypeScript, ESLint, unit tests, production build and artifact smoke).
-- PENDING: responsive/accessibility/audio browser E2E and `npm audit --audit-level=low`.
-- PENDING: exact source commit synchronization to `Classic4440/CamStudio:main`.
-- PENDING: Cloudflare Workers Build success, active Worker version at 100% traffic and live HTTP/versioned asset smoke.
+- PASS: npm lockfile regeneration workflow run `49088495476`.
+- PASS: source CI run `49089483512` — TypeScript, ESLint, unit tests, production build, artifact smoke and release metadata.
+- PASS: responsive/accessibility/audio browser E2E — 18/18 tests; includes 5K viewport and synthetic microphone capture/decode/local commit.
+- PASS: `npm audit --audit-level=low` — zero vulnerabilities.
+- PASS: exact source commit `3852b5f91955c8fc2e58c18f6b9047a962218a0e` synchronized to `Classic4440/CamStudio:main`.
+- PASS: Cloudflare Workers Build `9078d1c4-1486-4c1b-a499-d7a34d8d0fe0` — success for the exact source commit.
+- PASS: Worker version 81, version ID `bd93f35a-71a8-46da-b56c-b4c13f521cc8`, deployment `db03a051-fe13-4a6b-8703-57e4c134140a`, 100% traffic.
+- PASS: live smoke served beta.19 HTML, versioned JavaScript and CSS.
 
-No release or production deployment is claimed until all pending gates pass.
+## Remaining manual acceptance
+
+Physical Android/iOS/Windows, screen-reader, full keyboard traversal, contrast measurement, real microphone/device switching, monitoring latency and human listening acceptance remain NOT RUN. This release makes no claim that those hardware and manual tests have passed.
