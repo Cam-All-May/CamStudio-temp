@@ -123,7 +123,7 @@ test('visible workspace buttons and links expose accessible names', async ({ pag
     const unnamed = await page.locator('button:visible, a:visible').evaluateAll(elements => {
       return elements.flatMap(element => {
         const labelledBy = element.getAttribute('aria-labelledby')
-          ?.split(/\\s+/)
+          ?.split(/\s+/)
           .map(id => document.getElementById(id)?.textContent ?? '')
           .join(' ');
         const imageAlt = Array.from(element.querySelectorAll('img[alt]'))
