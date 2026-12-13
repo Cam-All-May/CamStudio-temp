@@ -120,7 +120,7 @@ test('mobile bottom navigation routes and exposes the primary New action', async
   await expect(page.getByRole('button', { name: 'Play session' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Export mix' })).toBeVisible();
   await nav.getByRole('link', { name: 'Record' }).click();
-  await expect(page).toHaveURL(/\\/record$/);
+  await expect(page).toHaveURL('/record');
   await nav.getByRole('button', { name: 'New project' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
 });
