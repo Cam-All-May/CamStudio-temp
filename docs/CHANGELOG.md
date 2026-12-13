@@ -1,3 +1,14 @@
+## 0.1.0-beta.17 — 13 December 2026
+
+### Accessibility regression gates
+- Add a workspace-wide accessible-name smoke test for visible buttons and links across all ten routes.
+- Add a keyboard Tab entry smoke test for Studio.
+- Document the boundary between automated accessibility smoke checks and manual screen-reader, focus, contrast and full keyboard acceptance.
+
+### Verification
+- Pending: source CI, responsive/accessibility E2E, exact production-mirror synchronization, Cloudflare Workers Build and live smoke verification.
+- No audio engine, recording, vocal preset, DSP or project format runtime behavior is intentionally changed in this test-and-release-gate update.
+
 ## 0.1.0-beta.16 — 13 December 2026
 
 ### Responsive acceptance and release gates
