@@ -48,6 +48,10 @@ The responsive-e2e job runs pinned Playwright 1.66.0 with Chromium, typechecks a
 - The phone command-menu test targets the desktop-only topbar actions specifically, avoiding duplicate hidden command-palette controls.
 - These are smoke/regression checks, not full WCAG conformance or physical assistive-technology acceptance.
 
+## Fake-microphone recording lifecycle check
+
+The Chromium suite runs one end-to-end recording flow with a generated fake microphone and an explicitly granted microphone permission. It arms the default track, starts MediaRecorder capture, records for more than two seconds, stops and commits the take, then verifies that one recorded source appears in the local take library with a decoded duration, channel count and browser-supported audio MIME type. This validates the browser capture/commit/storage path with synthetic input; it does not validate physical microphones, device switching, headphone monitoring latency, acoustic feedback or human listening quality.
+
 ## Manual acceptance still required
 
 | Area | Manual check |
