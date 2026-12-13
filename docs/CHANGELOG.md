@@ -7,6 +7,8 @@
 - Add explicit reduced-transparency and forced-colors fallbacks while preserving reduced-motion behavior and the existing recording attention cue rules.
 - Preserve all ten existing themes and leave audio engine, recording, DSP, project persistence and CAMX behavior unchanged.
 
+### Audio-browser regression gate
+
 ### Verification
 - PASS: source CI run 49088256515 — TypeScript, ESLint, unit tests, production build, artifact smoke, offline worker and release metadata validation.
 - PASS: Playwright Chromium — 18/18 tests, ten workspace routes across eleven viewport profiles from 320px phone width through 5120px 5K.
@@ -20,7 +22,7 @@
 
 ## 0.1.0-beta.17 — 13 December 2026
 
-### Accessibility and audio-browser regression gates
+### Accessibility regression gates
 - Add a Chromium fake-microphone recording lifecycle test: arm a track, capture, stop, decode and commit a local take.
 - Use synthetic audio input only; this does not replace physical microphone, device-switching, headphone-monitoring or human listening acceptance.
 - Add a workspace-wide accessible-name smoke test for visible buttons and links across all ten routes.
