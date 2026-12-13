@@ -252,7 +252,7 @@ test('mobile section tabs support arrow-key navigation and roving focus', async 
 });
 
 
-test('landscape touch devices can open the mobile Studio inspector', async ({ browser }) => {
+test('short landscape viewports can open the mobile Studio inspector', async ({ browser }) => {
   const context = await browser.newContext({ hasTouch: true, viewport: { width: 844, height: 390 } });
   const page = await context.newPage();
   try {
