@@ -23,7 +23,13 @@
 
 ### Verification
 - PASS: branch-scoped npm lockfile regeneration workflow run 49088495476; package and lockfile root versions both read `0.1.0-beta.19`; no `crypto-js` package remains in the lockfile.
-- PENDING: source CI, npm audit, exact production-mirror synchronization, Cloudflare Workers Build and live smoke verification.
+- PASS: source CI run 49089483512 — TypeScript, ESLint, unit tests, production build, artifact smoke, offline-worker and release metadata gates.
+- PASS: Playwright Chromium 18/18, including all ten workspace routes, 5K viewport, accessible-name/keyboard checks and synthetic-microphone capture/commit.
+- PASS: npm audit — zero vulnerabilities; 150-file source scan found no `crypto-js` or `CryptoJS` references; package absent from `package.json` and `package-lock.json`.
+- PASS: exact source commit 3852b5f91955c8fc2e58c18f6b9047a962218a0e synchronized to Classic4440/CamStudio:main.
+- PASS: Cloudflare Workers Build 9078d1c4-1486-4c1b-a499-d7a34d8d0fe0 succeeded; Worker version 81 (bd93f35a-71a8-46da-b56c-b4c13f521cc8) received 100% traffic; production HTML/JavaScript/CSS live smoke passed.
+- PASS: observability logs/traces enabled with 10% head sampling and query-string redaction.
+- NOT RUN: physical Android/iOS, Windows scaling/input, tablet rotation, full screen-reader traversal, physical microphone/device switching, monitoring latency and human audio acceptance.
 
 ## 0.1.0-beta.18 — 13 December 2026
 
