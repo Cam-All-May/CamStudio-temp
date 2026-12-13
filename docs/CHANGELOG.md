@@ -1,3 +1,16 @@
+## 0.1.0-beta.18 — 13 December 2026
+
+### Unified workstation visual system
+- Add shared theme-aware design tokens for control/card/panel geometry, elevation, motion timing and keyboard focus treatment.
+- Normalize the visual finish of shared surfaces, buttons, icon controls, form controls, navigation, dialogs and notifications across the workspace.
+- Add high-density 5K viewport acceptance at 5120 × 2880 alongside phone, tablet, Windows laptop, desktop and ultrawide profiles.
+- Add explicit reduced-transparency and forced-colors fallbacks while preserving reduced-motion behavior and the existing recording attention cue rules.
+- Preserve all ten existing themes and leave audio engine, recording, DSP, project persistence and CAMX behavior unchanged.
+
+### Verification
+- PENDING: source CI, responsive 5K acceptance, exact production-mirror synchronization, Cloudflare Workers Build and live smoke verification.
+- NOT RUN: physical Android/iOS, Windows scaling and input, tablet rotation, human visual review, real microphone/device switching, latency and human audio acceptance.
+
 ## 0.1.0-beta.17 — 13 December 2026
 
 ### Accessibility regression gates
