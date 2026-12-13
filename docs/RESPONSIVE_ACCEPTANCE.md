@@ -37,7 +37,7 @@ Each route must keep the application shell visible and avoid document-level or w
 
 ## Required CI contract
 
-The responsive-e2e job runs pinned Playwright 1.66.0 with Chromium. It is a required dependency of sync-to-classic4440, so failed viewport checks block production mirror transfer and Cloudflare deployment. Failure artifacts retain Playwright traces, screenshots and reports for seven days.
+The responsive-e2e job runs pinned Playwright 1.66.0 with Chromium. The npm lockfile is generated and committed by the branch-scoped preparation workflow before PR validation. It is a required dependency of sync-to-classic4440, so failed viewport checks block production mirror transfer and Cloudflare deployment. Failure artifacts retain Playwright traces, screenshots and reports for seven days.
 
 ## Manual acceptance still required
 
