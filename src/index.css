@@ -277,3 +277,7 @@ button:focus-visible,a:focus-visible,[role=tab]:focus-visible{
   .record-mobile-tabs button{min-height:40px}
   .record-mobile-dock{bottom:calc(72px + env(safe-area-inset-bottom))}
 }
+
+@media(max-height:480px) and (orientation:landscape) and (pointer:coarse){
+  .mobile-inspector-trigger{display:inline-flex}
+}
