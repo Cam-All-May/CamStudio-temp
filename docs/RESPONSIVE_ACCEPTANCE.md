@@ -104,3 +104,11 @@ A green Playwright result must never be represented as completion of these manua
 - Touch targets in the timeline track header are at least 44px on touch layouts.
 
 - Coarse-pointer phone landscape must retain the Inspect trigger and its bottom sheet; tablet/touch track-header actions keep 44px targets.
+
+## Beta.21 responsive shell assertions
+- Phone widths below 768px must hide the desktop sidebar and expose five bottom navigation links plus the raised New Project action.
+- Tablet widths from 768px use the compact 76px workspace rail; desktop widths from 1024px use a 232px expanded rail by default.
+- The desktop sidebar collapse state is persisted locally; the mobile navigation is independent of that preference.
+- The app header and transport remain anchored outside the routed workspace scroll region. Each route owns its vertical scroll area.
+- Verify that the New Project action opens the existing project dialog and that navigation remains keyboard-accessible.
+- Safe-area padding is applied to the bottom tab bar; reduced-transparency and reduced-motion preferences remain respected.
