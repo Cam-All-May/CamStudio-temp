@@ -250,3 +250,18 @@ test('mobile section tabs support arrow-key navigation and roving focus', async 
   await expect(tabs.last()).toHaveAttribute('aria-selected', 'true');
   await expect(tabs.last()).toBeFocused();
 });
+
+
+test('landscape touch devices can open the mobile Studio inspector', async ({ browser }) => {
+  const context = await browser.newContext({ hasTouch: true, viewport: { width: 844, height: 390 } });
+  const page = await context.newPage();
+  try {
+    await page.goto('/studio');
+    const trigger = page.getByRole('button', { name: 'Open mobile inspector' });
+    await expect(trigger).toBeVisible();
+    await trigger.click();
+    await expect(page.getByRole('dialog', { name: 'Track and clip inspector' })).toBeVisible();
+  } finally {
+    await context.close();
+  }
+});
