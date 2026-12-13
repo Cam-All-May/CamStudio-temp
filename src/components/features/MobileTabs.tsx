@@ -28,8 +28,19 @@ export default function MobileTabs({ tabs, value, onChange, label }: Props) {
           type="button"
           role="tab"
           aria-selected={value === tab.id}
+          tabIndex={value === tab.id ? 0 : -1}
+          data-tab-id={tab.id}
           className={value === tab.id ? 'active' : ''}
           onClick={() => onChange(tab.id)}
+          onKeyDown={(event) => {
+            if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+            event.preventDefault();
+            const current = tabs.findIndex((item) => item.id === value);
+            const nextIndex = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (current + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+            onChange(tabs[nextIndex].id);
+            const buttons = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+            buttons?.[nextIndex]?.focus();
+          }}
         >
           {tab.icon && <span aria-hidden="true">{tab.icon}</span>}
           {tab.label}
