@@ -5,7 +5,7 @@
 - Scope: add automated accessible-name checks for visible buttons/links on all ten workspace routes and a keyboard Tab-entry smoke check for Studio.
 - Release identity is bumped because the repository release gate requires every non-documentation source/test change to advance SemVer.
 - No audio engine, recording, vocal preset, DSP, project persistence or CAMX format behavior is intentionally changed.
-- Verification status: pending until the matching source CI, responsive/accessibility E2E, exact mirror sync, Cloudflare Workers Build and live smoke checks complete.
+- PASS: source CI run 49086955874; Playwright 16/16; npm audit zero vulnerabilities; exact source/mirror commit match; Cloudflare build 5c33a6d7-9562-49c9-b207-8f5c904fcece; Worker version 75 at 100%; live HTTP/version/asset smoke passed. Manual device, audio and full accessibility acceptance remain NOT RUN.
 - Manual screen-reader, full keyboard traversal, contrast, Android/iOS, Windows and real audio-device acceptance remain separate gates.
 
 
