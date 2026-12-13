@@ -23,6 +23,7 @@ Use the platform-generated package/lockfile; no protected package source was edi
 
 ## Handover
 
+- [Unified workstation visual system, tokens, breakpoints and device acceptance](docs/WORKSTATION_VISUAL_SYSTEM.md)
 - [Architecture, workflow, tokens, audio graph, schema, full preset catalogue, export/backup/deployment guides](docs/ARCHITECTURE.md)
 - [Build ledger, acceptance evidence, unrun tests and known limitations](docs/BUILD_LEDGER.md)
 - [Offline mode: what is cached, how updates work, how to verify](docs/OFFLINE.md)
