@@ -9,7 +9,6 @@ permissions:
 
 jobs:
   lockfile:
-    if: ${{ github.event.head_commit.message != 'ci: refresh Playwright lockfile' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -20,11 +19,14 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - name: Update lockfile for the pinned Playwright runner
-        run: npm install --package-lock-only --ignore-scripts --save-dev --save-exact @playwright/test@1.66.0 --no-audit --no-fund
-      - name: Commit and push lockfile
+      - name: Generate and commit the pinned Playwright lockfile once
         run: |
           set -euo pipefail
+          if [ "$(git log -1 --format=%s)" = "ci: refresh Playwright lockfile" ]; then
+            echo "Lockfile refresh commit already exists; no further mutation required."
+            exit 0
+          fi
+          npm install --package-lock-only --ignore-scripts --save-dev --save-exact @playwright/test@1.66.0 --no-audit --no-fund
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add package.json package-lock.json
