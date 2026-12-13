@@ -67,3 +67,11 @@ A green CI run is not a substitute for these physical-device and human acceptanc
 - Automated coverage adds 683px/911px Windows scaling approximations and 844×390/932×430 landscape profiles.
 
 - On short coarse-pointer landscape screens, keep the mobile Inspector trigger visible and preserve touch-sized track controls and transport actions.
+
+## Beta.21 shell and navigation
+- Phones use a sticky five-destination bottom tab bar (Home, Studio, Record, Mixer, Library) and a raised New Project action; the desktop side rail is hidden below 768px.
+- Tablet navigation uses a 76px icon rail. Desktop navigation expands to 232px and can collapse to 76px; the preference persists locally.
+- The project header and transport remain outside the routed scroll viewport. Each workspace route scrolls independently inside the fixed-height shell.
+- Route changes use short Framer Motion transitions and respect reduced-motion preferences.
+- The mobile tab bar uses theme-derived frosted glass with a solid-surface fallback for reduced-transparency preferences and safe-area inset padding.
+- Save remains available in the sticky project header; New is always reachable from the bottom thumb zone. Audio playback/recording controls retain their existing route-specific ownership.
