@@ -7,7 +7,7 @@
 - Add roving keyboard focus and arrow/Home/End navigation to mobile section tabs.
 - Remove the app shell's 540px minimum-height trap and compact topbar/transport/navigation on short landscape screens.
 - Replace the stale hardcoded transport build label with the injected release version.
-- Extend responsive coverage to Windows 150%/200% logical viewports and phone landscape sizes.
+- Extend responsive coverage to Windows 150%/200% logical viewports and phone landscape sizes, including coarse-pointer inspector access.
 - No audio engine, recording, DSP, project persistence, vocal preset or CAMX behavior is intentionally changed.
 
 ### Verification
