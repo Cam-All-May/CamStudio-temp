@@ -262,6 +262,9 @@ button:focus-visible,a:focus-visible,[role=tab]:focus-visible{
 
 
 /* Beta.20: touch-first inspection and short-landscape workspace behavior. */
+.mobile-inspector-trigger{display:none}
+@media(max-width:767px){.mobile-inspector-trigger{display:inline-flex}}
+
 .clip{touch-action:pan-y}
 .mobile-inspector-sheet{
   max-height:min(72dvh,680px);
@@ -279,7 +282,7 @@ button:focus-visible,a:focus-visible,[role=tab]:focus-visible{
 }
 
 @media(max-height:480px) and (orientation:landscape){
-  .mobile-inspector-trigger{display:inline-flex!important}
+  .mobile-inspector-trigger{display:inline-flex}
   .studio-mobile-hint{display:block!important}
   .app-transport .btn{min-height:44px}
 }
