@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   lockfile:
-    if: !contains(github.event.head_commit.message, 'ci: refresh Playwright lockfile')
+    if: ${{ github.event.head_commit.message != 'ci: refresh Playwright lockfile' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
