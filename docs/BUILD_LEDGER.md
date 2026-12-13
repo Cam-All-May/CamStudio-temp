@@ -1,5 +1,14 @@
 # CAM Studio — build ledger
 
+## Release candidate 0.1.0-beta.17 — 13 December 2026
+
+- Scope: add automated accessible-name checks for visible buttons/links on all ten workspace routes and a keyboard Tab-entry smoke check for Studio.
+- Release identity is bumped because the repository release gate requires every non-documentation source/test change to advance SemVer.
+- No audio engine, recording, vocal preset, DSP, project persistence or CAMX format behavior is intentionally changed.
+- Verification status: pending until the matching source CI, responsive/accessibility E2E, exact mirror sync, Cloudflare Workers Build and live smoke checks complete.
+- Manual screen-reader, full keyboard traversal, contrast, Android/iOS, Windows and real audio-device acceptance remain separate gates.
+
+
 ## Current repository review — 30 November 2026
 
 This ledger supersedes earlier statements that the Supabase project was disconnected or that the CAM Studio schema did not exist. The live database was inspected read-only during this review. No database mutation was performed.

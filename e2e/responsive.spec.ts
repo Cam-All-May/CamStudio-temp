@@ -117,6 +117,52 @@ test('phone shows the compact command menu and keeps import/export in the projec
   await expect(page.getByRole('button', { name: 'Save' })).toBeVisible();
 });
 
+test('visible workspace buttons and links expose accessible names', async ({ page }) => {
+  for (const route of routes) {
+    await page.goto(route);
+    const unnamed = await page.locator('button:visible, a:visible').evaluateAll(elements => {
+      return elements.flatMap(element => {
+        const labelledBy = element.getAttribute('aria-labelledby')
+          ?.split(/\s+/)
+          .map(id => document.getElementById(id)?.textContent ?? '')
+          .join(' ');
+        const imageAlt = Array.from(element.querySelectorAll('img[alt]'))
+          .map(image => image.getAttribute('alt') ?? '')
+          .join(' ');
+        const svgLabel = Array.from(element.querySelectorAll('svg[aria-label], svg title'))
+          .map(svg => svg.getAttribute('aria-label') ?? svg.textContent ?? '')
+          .join(' ');
+        const name = [
+          element.getAttribute('aria-label'),
+          labelledBy,
+          element.getAttribute('title'),
+          element.textContent,
+          imageAlt,
+          svgLabel,
+        ].some(value => Boolean(value?.trim()));
+        return name ? [] : [element.tagName.toLowerCase() + '.' + String(element.className).slice(0, 80)];
+      });
+    });
+    expect(unnamed, route + ' contains visible buttons or links without an accessible name').toEqual([]);
+  }
+});
+
+test('keyboard Tab reaches a visible control in the Studio workspace', async ({ page }) => {
+  await page.goto('/studio');
+  await page.keyboard.press('Tab');
+  const focus = await page.evaluate(() => {
+    const element = document.activeElement;
+    return {
+      tagName: element?.tagName ?? '',
+      visible: Boolean(element && element.getClientRects().length),
+      disabled: element instanceof HTMLButtonElement ? element.disabled : false,
+    };
+  });
+  expect(['A', 'BUTTON', 'INPUT', 'SELECT', 'TEXTAREA']).toContain(focus.tagName);
+  expect(focus.visible).toBe(true);
+  expect(focus.disabled).toBe(false);
+});
+
 test('reduced-motion preference disables recording attention animation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/record');
