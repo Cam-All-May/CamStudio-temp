@@ -1,3 +1,20 @@
+## 0.1.0-beta.21 — 13 December 2026
+
+### Responsive workstation shell and navigation
+- Replace the persistent mobile side rail with a five-destination sticky bottom tab bar sized for thumb reach, including a raised New Project action.
+- Hide the desktop navigation rail on phones; retain the full workspace navigation on tablet and desktop.
+- Add a collapsible desktop sidebar with persistent user preference and an expanded 232px / compact 76px layout.
+- Keep the project header anchored above the workspace and add reduced-motion-aware Framer Motion route transitions.
+- Give each routed workspace its own vertical scroll container so content movement stays inside the work surface.
+- Preserve existing recording transport, save behavior, themes, audio workflows and local-first data handling.
+- Keep the Record mobile dock clear of the new bottom navigation and account for device safe-area insets.
+
+### Verification
+- PENDING: source CI (TypeScript, ESLint, unit tests, production build, artifact smoke, offline worker and release metadata).
+- PENDING: Playwright responsive matrix, bottom-tab route interaction, New Project dialog, independent workspace scrolling and mobile safe-area checks.
+- PENDING: exact source-to-production mirror synchronization, Cloudflare Workers Build and live bundle smoke.
+- NOT RUN: physical Android/iOS, actual Windows scaling, tablet rotation, screen-reader review and hardware/audio acceptance.
+
 ## 0.1.0-beta.20 — 13 December 2026
 
 ### Mobile workstation interactions and short-screen layouts
