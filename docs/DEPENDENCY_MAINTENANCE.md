@@ -1,6 +1,7 @@
 # Dependency maintenance audit
 
-**Baseline:** CAM Studio `0.1.0-beta.16`  
+**Review baseline:** CAM Studio `0.1.0-beta.16`  
+**Latest disposition:** CAM Studio `0.1.0-beta.18` candidate  
 **Reviewed:** 13 December 2026  
 **Scope:** direct dependencies, the dependency lockfile, tracked TypeScript/JavaScript application sources, and current Cloudflare Workers Build output.
 
@@ -14,7 +15,7 @@
 
 | Package | Locked version | Dependency path / use | Disposition |
 |---|---:|---|---|
-| `crypto-js` | 4.2.0 | Direct dependency. No `crypto-js` or `CryptoJS` reference was found in the 150 tracked TypeScript/JavaScript source files reviewed, including the app, scripts, tests and configuration. | Candidate for removal. Remove it in a dedicated lockfile-backed PR, then run typecheck, lint, unit tests, production build, responsive E2E, npm audit and Cloudflare deployment. |
+| `crypto-js` | 4.2.0 (removed from beta.18 manifest) | Direct dependency. No `crypto-js` or `CryptoJS` reference was found in the 150 tracked TypeScript/JavaScript source files reviewed, including the app, scripts, tests and configuration. | Removed from the beta.18 manifest. Lockfile refresh and full promotion checks are pending; the deprecation warning is not considered resolved until the Cloudflare build confirms the package is absent. |
 | `node-domexception` | 1.0.0 | Transitive: `wrangler@4.173.1 → cloudflare@5.2.0 → formdata-node@4.4.1 → node-domexception@1.0.0`. | Do not add a direct dependency or override. Reassess when upgrading Wrangler and its `cloudflare` SDK dependency chain. |
 | `three-mesh-bvh` | 0.7.8 | Transitive: `@react-three/drei@9.122.0 → three-mesh-bvh@^0.7.8`. The installed package warns that 0.8.0 is preferred for the current Three.js compatibility line, but the parent range does not admit 0.8.x. | Do not force an override against the declared parent range. Evaluate a compatible Drei/R3F/Three dependency set or a tested parent upgrade in an isolated branch. Include 3D scene and interaction regression tests before promotion. |
 | `recharts` | 2.15.4 | Direct dependency and used by `src/components/ui/chart.tsx`. | Retain for now. Recharts 3 is a major migration; inventory chart props, tooltip/legend behavior, responsive sizing and visual output before upgrading. |
@@ -22,7 +23,7 @@
 
 ## Required remediation sequence
 
-1. Remove the unused direct `crypto-js` dependency and regenerate `package-lock.json` with npm; do not hand-edit lockfile internals.
+1. DONE in beta.18 manifest: remove unused direct `crypto-js`; regenerate `package-lock.json` with npm and verify the final install/build before promotion.
 2. Review the Wrangler → `cloudflare` → `formdata-node` chain before attempting to eliminate `node-domexception`.
 3. Test the Drei / React Three Fiber / Three.js / `three-mesh-bvh` compatibility set together. Avoid an isolated override that violates the parent package range.
 4. Plan Recharts 3 as a separate migration with chart-by-chart visual and interaction acceptance.
