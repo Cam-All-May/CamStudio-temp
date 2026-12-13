@@ -53,6 +53,45 @@ jobs:
           grep -q '"/assets/' dist/sw.js
           test -s dist/manifest.webmanifest
 
+  responsive-e2e:
+    if: github.repository == 'ClassicBrandCo/CamStudio'
+    name: Responsive viewport acceptance
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout source commit
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Cache Playwright Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-1.66.0
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Verify dependency security
+        run: npm audit --audit-level=low
+      - name: Run responsive acceptance suite
+        run: npm run test:e2e
+      - name: Upload Playwright diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cam-studio-responsive-playwright
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
   release-spec:
     if: github.repository == 'ClassicBrandCo/CamStudio'
     name: Validate release version and metadata
@@ -116,7 +155,7 @@ jobs:
   sync-to-classic4440:
     name: Transfer CI-approved commit to production mirror
     runs-on: ubuntu-latest
-    needs: [verify, release-spec]
+    needs: [verify, release-spec, responsive-e2e]
     if: github.repository == 'ClassicBrandCo/CamStudio' && github.event_name == 'push' && github.ref == 'refs/heads/main'
     timeout-minutes: 20
     steps:
