@@ -272,12 +272,14 @@ button:focus-visible,a:focus-visible,[role=tab]:focus-visible{
   .app-topbar{height:52px}
   .app-transport>div:first-child{min-height:48px;padding-top:4px;padding-bottom:4px}
   .app-transport>div:last-child{height:18px}
-  .app-sidebar .app-nav-link{min-height:42px}
+  .app-sidebar .app-nav-link{min-height:44px}
   .app-settings-link{height:48px}
-  .record-mobile-tabs button{min-height:40px}
+  .record-mobile-tabs button{min-height:44px}
   .record-mobile-dock{bottom:calc(72px + env(safe-area-inset-bottom))}
 }
 
 @media(max-height:480px) and (orientation:landscape) and (pointer:coarse){
   .mobile-inspector-trigger{display:inline-flex}
+  .studio-mobile-hint{display:block}
+  .app-transport .btn{min-height:44px}
 }
