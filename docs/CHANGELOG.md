@@ -1,3 +1,14 @@
+## 0.1.0-beta.18 — 13 December 2026
+
+### Dependency hygiene
+- Remove the unused direct `crypto-js` dependency after a repository-wide scan found no application, script, test or configuration imports.
+- Regenerate the npm lockfile with npm in CI; no lockfile internals are edited manually.
+- Preserve the existing audio, project, chart, 3D and recording dependencies unchanged.
+
+### Verification
+- Pending: lockfile regeneration, source CI, responsive/accessibility E2E, npm audit, exact production-mirror synchronization, Cloudflare Workers Build and live smoke verification.
+- Expected result: remove the CryptoJS deprecation notice without changing application behavior. Other transitive/major-version deprecation notices remain under the dependency maintenance plan.
+
 ## 0.1.0-beta.17 — 13 December 2026
 
 ### Accessibility regression gates
