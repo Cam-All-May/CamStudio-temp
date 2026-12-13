@@ -2,7 +2,7 @@
 
 A local-first React/Vite browser studio for real source import, dry compressed microphone capture, non-destructive multitrack editing, native vocal effects, 52 authored starting chains, stereo PCM WAV rendering and portable CAMX backup/restore.
 
-**Current production release: 0.1.0-beta.15.** Beta.15 is deployed on `camstudio.uwon.workers.dev`. Source and production mirror are synchronized at `958e07f47a91493ee89e7f6b2bce81ba46b4c44d`; Cloudflare build `9aca86c7-21c4-4ca4-8a28-6e44b07c0162` succeeded and Worker version 65 receives 100% traffic. Source CI, artifact smoke, offline-worker checks, mirror sync and live HTTP/version/JS/CSS smoke all passed. npm audit reports zero vulnerabilities. Vite's native config-loader warning is resolved. Remaining upstream deprecation notices are documented as maintenance follow-ups, not security advisories. See [beta.15 release evidence](docs/RELEASE_READINESS_BETA15.md) and [beta.14 dependency/security evidence](docs/RELEASE_READINESS_BETA14.md).
+**Current production release: 0.1.0-beta.15.** Beta.15 is deployed on `camstudio.uwon.workers.dev`. The runtime release change and its documentation-only closeout both passed source CI, exact production-mirror synchronization, Cloudflare Workers Builds, and the live HTTP/version/JavaScript/CSS smoke test. The Worker received 100% traffic after each deployment. npm audit reports zero vulnerabilities. Vite's native config-loader warning is resolved. Remaining upstream deprecation notices are documented as maintenance follow-ups, not security advisories. See [beta.15 release evidence](docs/RELEASE_READINESS_BETA15.md) and [beta.14 dependency/security evidence](docs/RELEASE_READINESS_BETA14.md).
 
 ## Start
 

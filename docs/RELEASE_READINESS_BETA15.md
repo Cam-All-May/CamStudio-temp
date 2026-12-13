@@ -7,8 +7,10 @@
 
 - Source: `ClassicBrandCo/CamStudio:main`
 - Production mirror: `Classic4440/CamStudio:main`
-- Exact shared commit: `958e07f47a91493ee89e7f6b2bce81ba46b4c44d`
-- GitHub Actions run: [49073585905](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49073585905)
+- Beta.15 runtime release commit: `958e07f47a91493ee89e7f6b2bce81ba46b4c44d`.
+- A subsequent documentation-only closeout was also synchronized through the same source-to-mirror pipeline. Use the latest `main` refs and Cloudflare build metadata for the current deployment SHA rather than treating the runtime commit as the current repository head.
+- Runtime release GitHub Actions run: [49073585905](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49073585905).
+- Documentation closeout GitHub Actions run: [49073815475](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49073815475); all checks, mirror sync and live smoke passed.
 - Pull request: [#6](https://github.com/ClassicBrandCo/CamStudio/pull/6)
 
 ## CI evidence
@@ -34,8 +36,8 @@ PASS:
 - Build commit: `958e07f47a91493ee89e7f6b2bce81ba46b4c44d`
 - Build command: `npm run build && node scripts/smoke-build.mjs`
 - Deploy command: `npx --yes wrangler@4.173.1 deploy`
-- Worker version: 65 (`9e2dea1a-304e-466e-940f-b70e91d0a7bc`)
-- Traffic allocation: 100%.
+- Runtime release Worker version: 65 (`9e2dea1a-304e-466e-940f-b70e91d0a7bc`), 100% traffic.
+- Documentation closeout build: `b7f3979c-d8fe-4268-81c9-e14090abd3a0`, successful; Worker version 66 (`343ac638-7ecb-4592-88cf-c519ce580dda`) received 100% traffic.
 
 Cloudflare invocation logs and traces are enabled and persisted, with 10% head sampling and query-string redaction. The same configuration is committed in `wrangler.jsonc`.
 

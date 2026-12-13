@@ -234,12 +234,13 @@ See [beta.14 release readiness and deployment evidence](RELEASE_READINESS_BETA14
 
 ## Beta.15 release verification — 13 December 2026
 
-- Source commit: `958e07f47a91493ee89e7f6b2bce81ba46b4c44d`.
-- The exact commit is present on both `ClassicBrandCo/CamStudio:main` and `Classic4440/CamStudio:main`.
+- Beta.15 runtime release commit: `958e07f47a91493ee89e7f6b2bce81ba46b4c44d`.
+- That runtime release commit was transferred to `Classic4440/CamStudio:main`. A subsequent documentation-only closeout was also synced through the same pipeline; consult the latest `main` refs for the current shared head rather than pinning a moving branch to an older SHA.
 - GitHub Actions run `49073585905` passed release metadata validation, TypeScript, ESLint, unit tests, production build, artifact smoke test and offline-worker verification. The mirror transfer and live deployment smoke step also passed.
+- Documentation closeout run `49073815475` also passed all source checks, fast-forward mirror synchronization and live deployment smoke.
 - Cloudflare Workers Build `9aca86c7-21c4-4ca4-8a28-6e44b07c0162` succeeded using Node 22.24.0, npm 10.9.2, `npm run build && node scripts/smoke-build.mjs`, and pinned `wrangler@4.173.1`.
 - npm audit reported zero vulnerabilities. The Vite 8 native config-loader warning from beta.14 is absent after adding explicit `.ts` extensions in `vite.config.ts`.
-- Cloudflare deployed Worker version 65 (`9e2dea1a-304e-466e-940f-b70e91d0a7bc`) with 100% traffic.
+- Cloudflare deployed runtime Worker version 65 (`9e2dea1a-304e-466e-940f-b70e91d0a7bc`) with 100% traffic. The subsequent documentation closeout build `b7f3979c-d8fe-4268-81c9-e14090abd3a0` also succeeded and deployed Worker version 66 (`343ac638-7ecb-4592-88cf-c519ce580dda`) with 100% traffic.
 - Persistent invocation logs and traces remain enabled at 10% sampling, with query-string redaction.
 - Upstream deprecation notices for `crypto-js`, `three-mesh-bvh`, `recharts`, ESLint and `node-domexception` remain non-blocking maintenance work. They are not counted as npm security vulnerabilities; major replacements require separate usage and regression review.
 - Physical Android/iOS, Windows desktop browser, accessibility and human audio acceptance remain NOT RUN. APK/OTA remain paused.
