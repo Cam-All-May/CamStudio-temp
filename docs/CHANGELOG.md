@@ -1,4 +1,4 @@
-## 0.1.0-beta.21 — 13 December 2026
+## 0.1.0-beta.22 — 13 December 2026
 
 ### Responsive workstation shell and navigation
 - Replace the persistent mobile side rail with a five-destination sticky bottom tab bar sized for thumb reach, including a raised New Project action.
