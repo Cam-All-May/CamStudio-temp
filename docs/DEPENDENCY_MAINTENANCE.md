@@ -6,15 +6,15 @@
 
 ## Security status
 
-- The beta.18 production lockfile reports **zero npm audit vulnerabilities** (source CI run `49088256515`).
-- The beta.19 lockfile is regenerated and queued for the same required `npm audit --audit-level=low` gate before promotion.
+- The beta.19 production lockfile reports **zero npm audit vulnerabilities** (source CI run `49089483512`).
+- The required `npm audit --audit-level=low` gate passed after the unused direct dependency was removed.
 - Deprecation warnings are maintenance signals. They are not npm vulnerability findings and must not be reported as security advisories.
 
 ## Findings and disposition
 
 | Package | Locked version | Dependency path / use | Disposition |
 |---|---:|---|---|
-| `crypto-js` | 4.2.0 (removed) | Previously direct and unused. No `crypto-js` or `CryptoJS` reference was found in the 150 tracked TypeScript/JavaScript source files. Removed from `package.json`; npm regenerated the beta.19 lockfile and the package is absent from it. | Resolved in beta.19; final source CI, audit and deployment gates pending. |
+| `crypto-js` | 4.2.0 (removed) | Previously direct and unused. No `crypto-js` or `CryptoJS` reference was found in the 150 tracked TypeScript/JavaScript source files. Removed from `package.json`; npm regenerated the beta.19 lockfile and the package is absent from it. | Resolved and production-verified in beta.19; npm audit zero vulnerabilities. |
 | `node-domexception` | 1.0.0 | Transitive: `wrangler@4.173.1 → cloudflare@5.2.0 → formdata-node@4.4.1 → node-domexception@1.0.0`. | Do not add a direct dependency or override. Reassess when upgrading Wrangler and its `cloudflare` SDK dependency chain. |
 | `three-mesh-bvh` | 0.7.8 | Transitive: `@react-three/drei@9.122.0 → three-mesh-bvh@^0.7.8`. The installed package warns that 0.8.0 is preferred for the current Three.js compatibility line, but the parent range does not admit 0.8.x. | Do not force an override against the declared parent range. Evaluate a compatible Drei/R3F/Three dependency set or a tested parent upgrade in an isolated branch. Include 3D scene and interaction regression tests before promotion. |
 | `recharts` | 2.15.4 | Direct dependency and used by `src/components/ui/chart.tsx`. | Retain for now. Recharts 3 is a major migration; inventory chart props, tooltip/legend behavior, responsive sizing and visual output before upgrading. |
