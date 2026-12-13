@@ -7,7 +7,14 @@
 
 ### Verification
 - PASS: branch-scoped npm lockfile regeneration workflow run 49088495476; package and lockfile root versions both read `0.1.0-beta.19`; no `crypto-js` package remains in the lockfile.
-- PENDING: source CI, npm audit, exact production-mirror synchronization, Cloudflare Workers Build and live smoke verification.
+- PASS: source CI run 49089483512 — TypeScript, ESLint, unit tests, production build, artifact smoke, offline worker and release metadata.
+- PASS: Playwright 18/18 across ten workspace routes and eleven viewport profiles through 5120 × 2880; accessibility, keyboard and synthetic microphone lifecycle checks.
+- PASS: npm audit — zero vulnerabilities.
+- PASS: exact source/production mirror commit `3852b5f91955c8fc2e58c18f6b9047a962218a0e`.
+- PASS: Cloudflare Workers Build `9078d1c4-1486-4c1b-a499-d7a34d8d0fe0`; Worker version 81 (`bd93f35a-71a8-46da-b56c-b4c13f521cc8`) received 100% traffic.
+- PASS: post-deployment live HTTP/versioned JavaScript/CSS smoke verification.
+- PASS: Cloudflare build no longer reports the `crypto-js` deprecation warning.
+- Remaining upstream deprecation notices: `node-domexception`, `three-mesh-bvh`, `recharts` and `eslint`; none are npm vulnerability findings.
 
 ## 0.1.0-beta.18 — 13 December 2026
 
