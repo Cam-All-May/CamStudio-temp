@@ -15,6 +15,6 @@ export default function WorkspaceTransport({workspace,label,project,trackIds,cli
  return <div className="flex items-center gap-2" aria-label={label}>
   <button className={compact?'btn min-h-[36px] px-3':'btn-primary min-h-[40px]'} onClick={play} disabled={!project||!project.clips.length||preparing} title={playing?'Pause this workspace source':paused?'Resume this workspace source':'Play this workspace source'} aria-label={playing?'Pause '+label:'Play '+label}>{playing?<Pause size={14}/>:<Play size={14}/>}<span>{preparing?'Preparing…':playing?'Pause':paused?'Resume':'Play'}</span></button>
   <button className="btn min-h-[36px] px-3" onClick={stop} disabled={!owned||snapshot.state==='STOPPED'} title={'Stop '+label} aria-label={'Stop '+label}><Square size={13}/><span>Stop</span></button>
-  <span className="text-[10px] text-subtle" role="status">{owned?snapshot.state:'Workspace source'}</span>
+  <span className={compact?"hidden sm:inline text-[10px] text-subtle":"text-[10px] text-subtle"} role="status">{owned?snapshot.state:'Workspace source'}</span>
  </div>;
 }

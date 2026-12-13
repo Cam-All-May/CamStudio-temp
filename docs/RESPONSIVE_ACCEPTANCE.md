@@ -1,0 +1,52 @@
+# CAM Studio responsive acceptance plan
+
+## Purpose
+
+Prevent responsive regressions across the ten workspace routes before a source commit can reach the production mirror or Cloudflare Worker. This is a Chromium browser acceptance layer; it supplements rather than replaces manual device and audio testing.
+
+## Automated viewport matrix
+
+| Profile | CSS viewport | Breakpoint intent |
+|---|---:|---|
+| Minimum phone | 320 × 640 | Narrowest supported layout |
+| Compact Android | 360 × 800 | Small Android handset |
+| Standard phone | 390 × 844 | Current phone baseline |
+| Large phone | 430 × 932 | Large handset |
+| Tablet portrait | 768 × 1024 | Compact sidebar / tablet transition |
+| Small laptop | 1024 × 768 | Full desktop navigation breakpoint |
+| Windows laptop | 1366 × 768 | Common Windows notebook |
+| Desktop | 1920 × 1080 | Standard desktop |
+| Large desktop | 2560 × 1440 | High-resolution workstation |
+| Ultrawide | 3440 × 1440 | Wide workstation canvas |
+
+## Route coverage
+
+Every profile loads Home, Studio, Edit, Record, Vocal Studio, Mixer, Effects, Library, Import & Backup and Settings.
+
+Each route must keep the application shell visible and avoid document-level or workspace-level horizontal overflow.
+
+## Responsive behavior assertions
+
+- Sidebar width is 64px below 768px, 76px from 768px through 1023px, and 224px from 1024px.
+- Record mobile tabs and the mobile recording dock are visible only below 768px.
+- Settings mobile tabs are visible only below 768px.
+- The compact command-menu button is visible on phone widths; desktop import/export actions appear at tablet/desktop widths.
+- Mobile Record and Settings tabs change the active workspace section.
+- Loading workspace routes does not call getUserMedia; microphone capture remains explicitly user-initiated.
+- Reduced-motion preference disables CSS animation on recording attention cues.
+
+## Required CI contract
+
+The responsive-e2e job runs pinned Playwright 1.66.0 with Chromium, typechecks and lints the E2E sources, and runs npm audit at low severity. The npm lockfile is generated and committed by the branch-scoped preparation workflow before PR validation. It is a required dependency of sync-to-classic4440, so failed viewport checks block production mirror transfer and Cloudflare deployment. Failure artifacts retain Playwright traces, screenshots and reports for seven days.
+
+## Manual acceptance still required
+
+| Area | Manual check |
+|---|---|
+| Android / iOS | Real touch, safe areas, browser chrome, rotation, virtual keyboard and device pixel ratio |
+| Windows | Edge and Chrome on actual Windows laptop/desktop, scaling 100–200%, keyboard and mouse |
+| Large / ultrawide | Real monitor scaling, window resize, multi-monitor placement and text legibility |
+| Audio | Actual microphone permissions, device switching, monitoring, playback, latency, export and CAMX restore |
+| Accessibility | Keyboard-only, screen reader, focus order, contrast and reduced-motion review |
+
+A green Playwright result must never be represented as completion of these manual checks.

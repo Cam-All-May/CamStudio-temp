@@ -1,7 +1,7 @@
 {
   "name": "vite_react_shadcn_ts",
   "private": true,
-  "version": "0.1.0-beta.15",
+  "version": "0.1.0-beta.16",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,7 +11,8 @@
     "preview": "vite preview",
     "android:sync": "vite build && cap sync android",
     "android:assets": "python3 scripts/render-android-assets.py",
-    "smoke:build": "node scripts/smoke-build.mjs"
+    "smoke:build": "node scripts/smoke-build.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",
@@ -94,6 +95,7 @@
   "devDependencies": {
     "@capacitor/cli": "^8.6.3",
     "@eslint/js": "^9.9.0",
+    "@playwright/test": "1.66.0",
     "@types/node": "^22.5.5",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
