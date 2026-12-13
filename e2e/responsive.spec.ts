@@ -235,3 +235,18 @@ test('short landscape keeps the app shell and transport inside the visible viewp
     expect(transport!.y + transport!.height).toBeLessThanOrEqual(viewport.height + 1);
   }
 });
+
+
+test('mobile section tabs support arrow-key navigation and roving focus', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/vocals');
+  const tabs = page.locator('.mtabs [role="tab"]');
+  await expect(tabs.first()).toBeVisible();
+  await tabs.nth(0).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+  await expect(tabs.nth(1)).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(tabs.last()).toHaveAttribute('aria-selected', 'true');
+  await expect(tabs.last()).toBeFocused();
+});
