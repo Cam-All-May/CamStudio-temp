@@ -190,7 +190,7 @@ test('fake microphone capture commits a local dry take', async ({ browser }) => 
     await expect(page.getByText('Armed: Audio 01')).toBeVisible();
 
     await page.getByRole('button', { name: 'Record dry take' }).click();
-    await expect(page.getByText('RECORDING')).toBeVisible();
+    await expect(page.locator('[data-record-panel="record"]').getByText('RECORDING', { exact: true })).toBeVisible();
     await page.waitForTimeout(2_200);
 
     await page.getByRole('button', { name: 'Stop & keep dry take' }).click();
