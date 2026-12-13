@@ -1,33 +1,39 @@
-# CAM Studio 0.1.0-beta.19 — release readiness
+# CAM Studio 0.1.0-beta.19 — production release evidence
 
-**Scope:** remove unused direct `crypto-js` package. No application source, audio engine, recording, vocal DSP, project persistence or CAMX behavior is intentionally changed.
+**Release date:** 13 December 2026  
+**Worker:** [camstudio.uwon.workers.dev](https://camstudio.uwon.workers.dev)  
+**Release scope:** dependency maintenance only; no application source or audio behavior changes.
 
-## Dependency evidence
+## Source and production identity
 
-- Previous direct dependency: `crypto-js@4.2.0`.
-- Source audit: no `crypto-js` or `CryptoJS` references across 150 tracked TypeScript/JavaScript source, script, test and configuration files.
-- `package.json`: version `0.1.0-beta.19`; no direct `crypto-js` dependency.
-- `package-lock.json`: root version `0.1.0-beta.19`; no `node_modules/crypto-js` entry or dependency path.
-- Lockfile regeneration: branch-scoped GitHub Actions run `49088495476` — success, using `npm install --package-lock-only --ignore-scripts --no-audit --no-fund`.
-- Temporary lockfile helper workflow was removed from the release branch after the lockfile was generated.
+- Pull request: [ClassicBrandCo/CamStudio#19 — remove unused crypto-js](https://github.com/ClassicBrandCo/CamStudio/pull/19).
+- Current source and production mirror commit: `3852b5f91955c8fc2e58c18f6b9047a962218a0e`.
+- `ClassicBrandCo/CamStudio:main` and `Classic4440/CamStudio:main` are identical.
+- Release flow: source CI → fast-forward-only production mirror → Cloudflare Workers Builds. APK/OTA packaging remains paused.
 
-## Production baseline
+## Dependency and security evidence
 
-- Previous production release: beta.18.
-- Source commit: `42a3eda2c0586eb59a40924e490bc94afd09dbfb`.
-- Source CI: run `49088256515` — success, including 18/18 Playwright tests and zero npm audit vulnerabilities.
-- Production mirror: exact source commit synchronized.
-- Cloudflare Workers Build: `6337fa6b-74bf-40ab-9bbb-bf993f8808ca` — success.
-- Worker version: 79; version ID `ba8c8cdf-35c3-46ae-af0f-08fa0eb3d359`; 100% traffic.
+- Removed unused direct dependency `crypto-js@4.2.0`.
+- Source scan: no `crypto-js` or `CryptoJS` references across 150 tracked TypeScript/JavaScript source, script, test and configuration files.
+- `crypto-js` is absent from `package.json` and the regenerated `package-lock.json`.
+- Source CI run `49089483512` passed `npm audit --audit-level=low` with **zero vulnerabilities**.
+- Remaining dependency deprecation notices are tracked separately; they are not npm vulnerability findings.
 
-## Beta.19 verification status
+## Automated verification
 
-- PASS: package manifest version and dependency removal.
-- PASS: lockfile root version and removal of the package.
-- PASS: npm lockfile regeneration workflow.
-- PENDING: full source CI (TypeScript, ESLint, unit tests, production build and artifact smoke).
-- PENDING: responsive/accessibility/audio browser E2E and `npm audit --audit-level=low`.
-- PENDING: exact source commit synchronization to `Classic4440/CamStudio:main`.
-- PENDING: Cloudflare Workers Build success, active Worker version at 100% traffic and live HTTP/versioned asset smoke.
+- GitHub Actions run: `49089483512` — TypeScript, ESLint, unit tests, Vite production build, artifact smoke, offline-worker checks, release metadata and production sync all passed.
+- Playwright Chromium: **18/18 passed**.
+- Responsive coverage: ten workspace routes across the existing phone, tablet, Windows laptop, desktop, ultrawide and 5K viewport profiles.
+- Synthetic microphone capture/commit and keyboard/accessibility smoke checks passed. These do not replace physical device or full WCAG acceptance.
 
-No release or production deployment is claimed until all pending gates pass.
+## Cloudflare production evidence
+
+- Workers Build: `9078d1c4-1486-4c1b-a499-d7a34d8d0fe0` — `build_outcome: success`.
+- Built commit: `3852b5f91955c8fc2e58c18f6b9047a962218a0e`.
+- Worker version: **81**, version ID `bd93f35a-71a8-46da-b56c-b4c13f521cc8`, deployed at **100% traffic**.
+- Production sync job passed live HTML, versioned JavaScript and CSS smoke checks.
+- Worker logs and traces are enabled with 10% head sampling and query-string redaction.
+
+## Manual acceptance still outstanding
+
+Physical Android/iOS, actual Windows 100–200% scaling and input, tablet rotation, full screen-reader traversal, measured contrast, physical microphone/device switching, headphone monitoring latency, playback/export and CAMX restore listening tests remain manual gates.
