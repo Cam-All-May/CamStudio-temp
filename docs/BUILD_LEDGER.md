@@ -244,3 +244,14 @@ See [beta.14 release readiness and deployment evidence](RELEASE_READINESS_BETA14
 - Persistent invocation logs and traces remain enabled at 10% sampling, with query-string redaction.
 - Upstream deprecation notices for `crypto-js`, `three-mesh-bvh`, `recharts`, ESLint and `node-domexception` remain non-blocking maintenance work. They are not counted as npm security vulnerabilities; major replacements require separate usage and regression review.
 - Physical Android/iOS, Windows desktop browser, accessibility and human audio acceptance remain NOT RUN. APK/OTA remain paused.
+
+
+## Beta.16 candidate — responsive browser acceptance — 13 December 2026
+
+- Add Playwright 1.66.0 with a Chromium-only end-to-end suite.
+- Cover all ten workspace routes at ten viewport profiles from 320px phone width through 3440px ultrawide.
+- Check document/workspace horizontal overflow, expected 64/76/224px sidebar breakpoints, phone-only Record/Settings controls, and that route loading does not request microphone capture.
+- Check reduced-motion behavior and mobile section-tab interactions.
+- Make the responsive job a required dependency of the production mirror sync job. A failing viewport test therefore blocks production promotion.
+- This suite is browser automation, not proof of physical device, audio hardware, Windows native, accessibility or human listening acceptance.
+- Beta.16 remains a candidate until its Playwright suite, source CI, mirror sync, Cloudflare deployment and live smoke pass.
