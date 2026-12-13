@@ -1,5 +1,18 @@
 # CAM Studio — build ledger
 
+## Production release 0.1.0-beta.18 — 13 December 2026
+
+- Scope: establish shared theme-aware visual foundations across the workspace and extend responsive acceptance to 5120 × 2880; preserve the ten existing themes and audio/project runtime behavior.
+- PR: [#17 — unified workstation visual system and 5K acceptance](https://github.com/ClassicBrandCo/CamStudio/pull/17), merged as runtime commit 6ea9a7690905d1dfa42f79e700cc49126e2e733c.
+- Follow-on test/documentation commit: 42a3eda2c0586eb59a40924e490bc94afd09dbfb. This adds synthetic-microphone capture acceptance and is the current exact source/production mirror SHA.
+- PASS: source CI run 49088256515 — TypeScript, ESLint, unit tests, Vite production build, artifact smoke, offline-worker and release metadata gates.
+- PASS: Playwright 18/18, including all ten workspace routes at eleven viewport sizes (320–5120 CSS px), accessibility smoke checks, reduced-motion and phone-tab behavior, plus fake-microphone capture/commit.
+- PASS: npm audit — zero vulnerabilities.
+- PASS: exact current source commit synchronized to Classic4440/CamStudio:main.
+- PASS: Cloudflare build 6337fa6b-74bf-40ab-9bbb-bf993f8808ca; Worker version 79 at 100% traffic; production live HTML/JavaScript/CSS smoke passed.
+- NOT RUN: physical Android/iOS, real Windows browser scaling/input, tablet rotation, screen-reader/full keyboard traversal, contrast measurement, physical microphone/device switching, monitoring latency and human listening.
+- No APK/OTA packaging was included. No audio engine, recording, DSP, project persistence, vocal preset or CAMX behavior was intentionally changed.
+
 ## Release candidate 0.1.0-beta.17 — 13 December 2026
 
 - Scope: add automated accessible-name checks for visible buttons/links on all ten workspace routes and a keyboard Tab-entry smoke check for Studio.
