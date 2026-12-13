@@ -3,8 +3,8 @@ import react from '@vitejs/plugin-react';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
-import { camOffline } from './build/offlinePlugin';
-import { releaseChannel, type BuildInfo } from './src/lib/release';
+import { camOffline } from './build/offlinePlugin.ts';
+import { releaseChannel, type BuildInfo } from './src/lib/release.ts';
 
 // package.json has "type": "module" so __dirname is undefined at config
 // runtime. Derive the project root explicitly from import.meta.url instead.

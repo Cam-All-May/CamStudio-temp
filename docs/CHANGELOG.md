@@ -1,3 +1,14 @@
+## 0.1.0-beta.15 — 13 December 2026
+
+### Build-toolchain cleanup
+- Added explicit `.ts` extensions to the Vite configuration's local TypeScript imports so Vite 8's native config loader no longer emits its extensionless-import compatibility warning.
+- Kept the beta.14 dependency remediation intact: Wrangler remains pinned, and the audited dependency graph remains the baseline.
+- This is a build-toolchain cleanup only; it does not claim that deprecated upstream packages have been replaced or that physical-device acceptance is complete.
+
+### Verification
+- PENDING: source CI, artifact smoke test, Cloudflare build, live version/asset smoke test.
+- NOT RUN: real-device audio, Windows/browser accessibility, and manual responsive viewport acceptance.
+
 ## 0.1.0-beta.14 — 12 December 2026
 
 ### Release reliability and security

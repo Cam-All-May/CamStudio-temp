@@ -220,3 +220,13 @@ See [beta.14 release readiness and deployment evidence](RELEASE_READINESS_BETA14
 - Persistent logs/traces, 10% sampling and query-string redaction confirmed after deployment.
 - Remaining non-blocking warnings (deprecated upstream packages and Vite config-loader warning) are documented in `RELEASE_READINESS_BETA14.md`; device/audio acceptance and APK/OTA remain separate work.
 
+
+
+## Beta.15 build-toolchain cleanup — 13 December 2026
+
+- Beta.14 production release is confirmed live on Cloudflare Worker `camstudio`, with source and production mirror at the same commit and Worker version 64 receiving 100% traffic.
+- Cloudflare observability is enabled: persistent invocation logs and traces, 10% head sampling, and query-string redaction.
+- The beta.14 Cloudflare build reported zero npm vulnerabilities and passed the generated-artifact smoke test.
+- Follow-up candidate beta.15 adds explicit `.ts` extensions to Vite config imports to remove the native-config-loader compatibility warning.
+- Remaining deprecation notices for `crypto-js`, `three-mesh-bvh`, `recharts`, and ESLint are non-vulnerability maintenance items. They are not being blindly upgraded in this patch; each requires import/usage and compatibility review.
+- Beta.15 verification and deployment are pending. No device/browser acceptance is inferred from CI.
