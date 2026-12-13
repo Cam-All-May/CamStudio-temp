@@ -55,7 +55,14 @@ test.describe('responsive workspace matrix', () => {
 
       for (const route of routes) {
         await page.goto(route);
-        await expect(page.locator('.app-sidebar')).toBeVisible();
+        if (viewport.width < 768) {
+          await expect(page.locator('.app-sidebar')).toBeHidden();
+          await expect(page.locator('.mobile-tab-bar')).toBeVisible();
+          await expect(page.locator('.mobile-tab-link')).toHaveCount(5);
+        } else {
+          await expect(page.locator('.app-sidebar')).toBeVisible();
+          await expect(page.locator('.mobile-tab-bar')).toBeHidden();
+        }
         await expect(page.locator('.app-topbar')).toBeVisible();
         await expect(page.locator('main.workspace')).toBeVisible();
         await expect(page.getByText('Opening workspace…')).toHaveCount(0);
@@ -77,9 +84,11 @@ test.describe('responsive workspace matrix', () => {
       const mediaCalls = await page.evaluate(() => Number(sessionStorage.getItem('cam-e2e-getusermedia-calls') || '0'));
       expect(mediaCalls, 'route loading must not request microphone capture').toBe(0);
 
-      const expectedSidebarWidth = viewport.width < 768 ? 64 : viewport.width < 1024 ? 76 : 224;
-      const actualSidebarWidth = await page.locator('.app-sidebar').evaluate(element => Math.round(element.getBoundingClientRect().width));
-      expect(actualSidebarWidth).toBe(expectedSidebarWidth);
+      if (viewport.width >= 768) {
+        const expectedSidebarWidth = viewport.width < 1024 ? 76 : 232;
+        const actualSidebarWidth = await page.locator('.app-sidebar').evaluate(element => Math.round(element.getBoundingClientRect().width));
+        expect(actualSidebarWidth).toBe(expectedSidebarWidth);
+      }
     });
   }
 });
@@ -100,6 +109,18 @@ test('phone recording and settings tabs switch their active sections', async ({ 
   await settingsTabs.getByRole('button', { name: 'Storage' }).click();
   await expect(page.locator('[data-settings-workspace]')).toHaveAttribute('data-settings-workspace', 'storage');
   await expect(page.locator('[data-settings-section="storage"]')).toBeVisible();
+});
+
+
+test('mobile bottom navigation routes and exposes the primary New action', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/studio');
+  const nav = page.locator('.mobile-tab-bar');
+  await expect(nav).toBeVisible();
+  await nav.getByRole('link', { name: 'Record' }).click();
+  await expect(page).toHaveURL(/\\/record$/);
+  await nav.getByRole('button', { name: 'New project' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
 });
 
 test('tablet and desktop use the expanded workspace controls', async ({ page }) => {
