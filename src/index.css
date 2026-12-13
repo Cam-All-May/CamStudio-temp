@@ -279,7 +279,7 @@ button:focus-visible,a:focus-visible,[role=tab]:focus-visible{
 }
 
 @media(max-height:480px) and (orientation:landscape){
-  .mobile-inspector-trigger{display:inline-flex}
-  .studio-mobile-hint{display:block}
+  .mobile-inspector-trigger{display:inline-flex!important}
+  .studio-mobile-hint{display:block!important}
   .app-transport .btn{min-height:44px}
 }
