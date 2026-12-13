@@ -176,3 +176,32 @@ test('reduced-motion preference disables recording attention animation', async (
   });
   expect(animation).toBe('none');
 });
+
+
+test('fake microphone capture commits a local dry take', async ({ browser }) => {
+  const context = await browser.newContext({ permissions: ['microphone'] });
+  const page = await context.newPage();
+  await page.setViewportSize({ width: 1366, height: 900 });
+
+  try {
+    await page.goto('/record');
+    const trackSetup = page.locator('[data-record-panel="setup"]').nth(1);
+    await trackSetup.getByRole('button', { name: /Audio 01/ }).click();
+    await expect(page.getByText('Armed: Audio 01')).toBeVisible();
+
+    await page.getByRole('button', { name: 'Record dry take' }).click();
+    await expect(page.getByText('RECORDING')).toBeVisible();
+    await page.waitForTimeout(2_200);
+
+    await page.getByRole('button', { name: 'Stop & keep dry take' }).click();
+
+    const takes = page.locator('[data-record-panel="takes"]');
+    await expect(takes).toContainText('1 preserved sources', { timeout: 20_000 });
+    const take = takes.locator('article');
+    await expect(take).toHaveCount(1);
+    await expect(take).toContainText(/\d+\.\d{2} s · [1-9]\d* ch ·/);
+    await expect(take).toContainText(/audio\/(webm|ogg|mp4)/);
+  } finally {
+    await context.close();
+  }
+});
