@@ -337,6 +337,7 @@ button:focus-visible,a:focus-visible,[role=tab]:focus-visible{
 }
 
 /* Mobile edge actions: playback and export stay reachable without leaving the active workspace. */
+.mobile-edge-actions{display:none}
 @media(max-width:767px){
  .workspace>*{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
  .mobile-edge-actions{position:fixed;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:44;display:flex;align-items:center;gap:8px}
