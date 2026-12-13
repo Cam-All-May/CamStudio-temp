@@ -112,3 +112,6 @@ A green Playwright result must never be represented as completion of these manua
 - The app header and transport remain anchored outside the routed workspace scroll region. Each route owns its vertical scroll area.
 - Verify that the New Project action opens the existing project dialog and that navigation remains keyboard-accessible.
 - Safe-area padding is applied to the bottom tab bar; reduced-transparency and reduced-motion preferences remain respected.
+
+- On phone widths, the floating Play/Pause and Export controls remain visible above the bottom navigation, while New Project remains centered in the tab bar and Save remains in the header.
+- The mobile playback action uses the existing audio engine and must not request microphone access; it is disabled during recording or preparation.
