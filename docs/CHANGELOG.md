@@ -8,8 +8,15 @@
 - Preserve all ten existing themes and leave audio engine, recording, DSP, project persistence and CAMX behavior unchanged.
 
 ### Verification
-- PENDING: source CI, responsive 5K acceptance, exact production-mirror synchronization, Cloudflare Workers Build and live smoke verification.
-- NOT RUN: physical Android/iOS, Windows scaling and input, tablet rotation, human visual review, real microphone/device switching, latency and human audio acceptance.
+- PASS: source CI run 49088256515 — TypeScript, ESLint, unit tests, production build, artifact smoke, offline worker and release metadata validation.
+- PASS: Playwright Chromium — 18/18 tests, ten workspace routes across eleven viewport profiles from 320px phone width through 5120px 5K.
+- PASS: accessible-name and keyboard Tab smoke checks; reduced-motion behavior; phone section navigation; no microphone request during route loading.
+- PASS: synthetic microphone lifecycle — arm, capture, stop, decode and commit a local dry take.
+- PASS: npm audit — zero vulnerabilities.
+- PASS: exact source commit 42a3eda2c0586eb59a40924e490bc94afd09dbfb synchronized to Classic4440/CamStudio:main; beta.18 runtime merge commit 6ea9a7690905d1dfa42f79e700cc49126e2e733c is its ancestor.
+- PASS: Cloudflare Workers Build 6337fa6b-74bf-40ab-9bbb-bf993f8808ca succeeded; Worker version 79 (ba8c8cdf-35c3-46ae-af0f-08fa0eb3d359) received 100% traffic.
+- PASS: production sync job verified the live HTML, versioned JavaScript bundle and CSS responses.
+- NOT RUN: physical Android/iOS, Windows scaling and input, tablet rotation, screen-reader/full keyboard traversal, measured contrast, physical microphone/device switching, monitoring latency and human audio acceptance.
 
 ## 0.1.0-beta.17 — 13 December 2026
 
