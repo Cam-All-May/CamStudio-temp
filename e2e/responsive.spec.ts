@@ -117,6 +117,8 @@ test('mobile bottom navigation routes and exposes the primary New action', async
   await page.goto('/studio');
   const nav = page.locator('.mobile-tab-bar');
   await expect(nav).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Play session' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Export mix' })).toBeVisible();
   await nav.getByRole('link', { name: 'Record' }).click();
   await expect(page).toHaveURL(/\\/record$/);
   await nav.getByRole('button', { name: 'New project' }).click();
