@@ -32,7 +32,8 @@ test.describe('responsive workspace matrix', () => {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
       await page.addInitScript(() => {
         const target = window as Window & { __camGetUserMediaCalls?: number };
-        target.__camGetUserMediaCalls = 0;
+        const counterKey = 'cam-e2e-getusermedia-calls';
+        target.__camGetUserMediaCalls = Number(sessionStorage.getItem(counterKey) || '0');
         const devices = navigator.mediaDevices;
         if (devices) {
           const original = devices.getUserMedia.bind(devices);
@@ -40,6 +41,7 @@ test.describe('responsive workspace matrix', () => {
             configurable: true,
             value: (...args: Parameters<MediaDevices['getUserMedia']>) => {
               target.__camGetUserMediaCalls = (target.__camGetUserMediaCalls ?? 0) + 1;
+              sessionStorage.setItem(counterKey, String(target.__camGetUserMediaCalls));
               return original(...args);
             },
           });
@@ -67,7 +69,7 @@ test.describe('responsive workspace matrix', () => {
         expect(metrics.workspaceScrollWidth, route + ' workspace overflow at ' + viewport.width + 'px').toBeLessThanOrEqual(metrics.workspaceWidth + 1);
       }
 
-      const mediaCalls = await page.evaluate(() => (window as Window & { __camGetUserMediaCalls?: number }).__camGetUserMediaCalls ?? 0);
+      const mediaCalls = await page.evaluate(() => Number(sessionStorage.getItem('cam-e2e-getusermedia-calls') || '0'));
       expect(mediaCalls, 'route loading must not request microphone capture').toBe(0);
 
       const expectedSidebarWidth = viewport.width < 768 ? 64 : viewport.width < 1024 ? 76 : 224;
