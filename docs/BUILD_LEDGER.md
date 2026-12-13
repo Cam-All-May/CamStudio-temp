@@ -1,5 +1,11 @@
 # CAM Studio — build ledger
 
+## Release candidate 0.1.0-beta.20 — 13 December 2026
+
+- Scope: touch-first Studio inspector, timeline touch targets, mobile-tab keyboard navigation, short-landscape shell fit, dynamic build label and Windows scaling/landscape acceptance.
+- No audio engine, recording, DSP, project persistence, vocal preset or CAMX behavior is intentionally changed.
+- PENDING: source CI, responsive/inspector tests, exact production mirror synchronization, Cloudflare build and live smoke.
+
 ## Production release 0.1.0-beta.19 — 13 December 2026
 
 - Scope: remove unused direct `crypto-js@4.2.0`; no application source, audio engine, recording, vocal DSP, project persistence or CAMX behavior is intentionally changed.
