@@ -1,0 +1,130 @@
+import { expect, test } from '@playwright/test';
+
+const viewports = [
+  { name: 'minimum phone', width: 320, height: 640 },
+  { name: 'compact Android', width: 360, height: 800 },
+  { name: 'standard phone', width: 390, height: 844 },
+  { name: 'large phone', width: 430, height: 932 },
+  { name: 'tablet portrait', width: 768, height: 1024 },
+  { name: 'small laptop', width: 1024, height: 768 },
+  { name: 'Windows laptop', width: 1366, height: 768 },
+  { name: 'desktop', width: 1920, height: 1080 },
+  { name: 'large desktop', width: 2560, height: 1440 },
+  { name: 'ultrawide', width: 3440, height: 1440 },
+] as const;
+
+const routes = [
+  '/home',
+  '/studio',
+  '/edit',
+  '/record',
+  '/vocals',
+  '/mixer',
+  '/fx',
+  '/library',
+  '/bridge',
+  '/settings',
+] as const;
+
+test.describe('responsive workspace matrix', () => {
+  for (const viewport of viewports) {
+    test(viewport.name + ' (' + viewport.width + '×' + viewport.height + ') keeps all workspaces inside the viewport', async ({ page }) => {
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      await page.addInitScript(() => {
+        const target = window as Window & { __camGetUserMediaCalls?: number };
+        target.__camGetUserMediaCalls = 0;
+        const devices = navigator.mediaDevices;
+        if (devices) {
+          const original = devices.getUserMedia.bind(devices);
+          Object.defineProperty(devices, 'getUserMedia', {
+            configurable: true,
+            value: (...args: Parameters<MediaDevices['getUserMedia']>) => {
+              target.__camGetUserMediaCalls = (target.__camGetUserMediaCalls ?? 0) + 1;
+              return original(...args);
+            },
+          });
+        }
+      });
+
+      for (const route of routes) {
+        await page.goto(route);
+        await expect(page.locator('.app-sidebar')).toBeVisible();
+        await expect(page.locator('.app-topbar')).toBeVisible();
+        await expect(page.locator('main.workspace')).toBeVisible();
+        await expect(page.getByText('Opening workspace…')).toHaveCount(0);
+
+        const metrics = await page.evaluate(() => {
+          const root = document.documentElement;
+          const body = document.body;
+          const workspace = document.querySelector('main.workspace');
+          return {
+            documentWidth: Math.max(root.scrollWidth, body.scrollWidth),
+            workspaceWidth: workspace?.clientWidth ?? 0,
+            workspaceScrollWidth: workspace?.scrollWidth ?? 0,
+          };
+        });
+        expect(metrics.documentWidth, route + ' document overflow at ' + viewport.width + 'px').toBeLessThanOrEqual(viewport.width + 1);
+        expect(metrics.workspaceScrollWidth, route + ' workspace overflow at ' + viewport.width + 'px').toBeLessThanOrEqual(metrics.workspaceWidth + 1);
+      }
+
+      const mediaCalls = await page.evaluate(() => (window as Window & { __camGetUserMediaCalls?: number }).__camGetUserMediaCalls ?? 0);
+      expect(mediaCalls, 'route loading must not request microphone capture').toBe(0);
+
+      const expectedSidebarWidth = viewport.width < 768 ? 64 : viewport.width < 1024 ? 76 : 224;
+      const actualSidebarWidth = await page.locator('.app-sidebar').evaluate(element => Math.round(element.getBoundingClientRect().width));
+      expect(actualSidebarWidth).toBe(expectedSidebarWidth);
+    });
+  }
+});
+
+test('phone recording and settings tabs switch their active sections', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  await page.goto('/record');
+  const recordTabs = page.locator('.record-mobile-tabs');
+  await expect(recordTabs).toBeVisible();
+  await recordTabs.getByRole('button', { name: 'Takes' }).click();
+  await expect(page.locator('[data-record-workspace]')).toHaveAttribute('data-record-workspace', 'takes');
+  await expect(page.locator('[data-record-panel="takes"]')).toBeVisible();
+
+  await page.goto('/settings');
+  const settingsTabs = page.locator('.settings-mobile-tabs');
+  await expect(settingsTabs).toBeVisible();
+  await settingsTabs.getByRole('button', { name: 'Storage' }).click();
+  await expect(page.locator('[data-settings-workspace]')).toHaveAttribute('data-settings-workspace', 'storage');
+  await expect(page.locator('[data-settings-section="storage"]')).toBeVisible();
+});
+
+test('tablet and desktop use the expanded workspace controls', async ({ page }) => {
+  for (const width of [768, 1024, 1366, 1920, 3440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/record');
+    await expect(page.locator('.record-mobile-tabs')).toBeHidden();
+    await expect(page.locator('.record-mobile-dock')).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Import audio' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Export mix' })).toBeVisible();
+  }
+});
+
+test('phone shows the compact command menu and keeps import/export in the project menu', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/studio');
+  await expect(page.getByRole('button', { name: 'Command menu' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Import audio' })).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Export mix' })).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Save' })).toBeVisible();
+});
+
+test('reduced-motion preference disables recording attention animation', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/record');
+  const animation = await page.evaluate(() => {
+    const marker = document.createElement('div');
+    marker.className = 'rec-ring';
+    document.body.append(marker);
+    const value = getComputedStyle(marker).animationName;
+    marker.remove();
+    return value;
+  });
+  expect(animation).toBe('none');
+});
