@@ -1,3 +1,19 @@
+## 0.1.0-beta.20 — 13 December 2026
+
+### Mobile workstation interactions and short-screen layouts
+- Add a touch-first mobile track/clip inspector bottom sheet with accessible dialog semantics and safe-area padding.
+- Clarify Studio mobile editing: clip selection and pointer-based drag remain available, while exact track/clip values are exposed through Inspect.
+- Raise touch targets for timeline track selection, M/S/R controls and track actions.
+- Add roving keyboard focus and arrow/Home/End navigation to mobile section tabs.
+- Remove the app shell's 540px minimum-height trap and compact topbar/transport/navigation on short landscape screens.
+- Replace the stale hardcoded transport build label with the injected release version.
+- Extend responsive coverage to Windows 150%/200% logical viewports and phone landscape sizes, including coarse-pointer inspector access.
+- No audio engine, recording, DSP, project persistence, vocal preset or CAMX behavior is intentionally changed.
+
+### Verification
+- PENDING: source CI, scaled-Windows/landscape responsive suite, mobile inspector interaction, exact mirror synchronization, Cloudflare Workers Build and live smoke.
+- NOT RUN: physical Android/iOS, actual Windows display scaling, tablet rotation, full screen-reader review, microphone hardware and human audio acceptance.
+
 ## 0.1.0-beta.19 — 13 December 2026
 
 ### Dependency cleanup

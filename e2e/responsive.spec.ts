@@ -5,13 +5,17 @@ const viewports = [
   { name: 'compact Android', width: 360, height: 800 },
   { name: 'standard phone', width: 390, height: 844 },
   { name: 'large phone', width: 430, height: 932 },
+  { name: 'Windows 200% scaling', width: 683, height: 768 },
   { name: 'tablet portrait', width: 768, height: 1024 },
+  { name: 'Windows 150% scaling', width: 911, height: 768 },
   { name: 'small laptop', width: 1024, height: 768 },
   { name: 'Windows laptop', width: 1366, height: 768 },
   { name: 'desktop', width: 1920, height: 1080 },
   { name: 'large desktop', width: 2560, height: 1440 },
   { name: 'ultrawide', width: 3440, height: 1440 },
   { name: '5K workstation', width: 5120, height: 2880 },
+  { name: 'phone landscape compact', width: 844, height: 390 },
+  { name: 'phone landscape large', width: 932, height: 430 },
 ] as const;
 
 const routes = [
@@ -202,6 +206,61 @@ test('fake microphone capture commits a local dry take', async ({ browser }) => 
     await expect(take).toHaveCount(1);
     await expect(take).toContainText(/\d+\.\d{2} s · [1-9]\d* ch ·/);
     await expect(take).toContainText(/audio\/(webm|ogg|mp4)/);
+  } finally {
+    await context.close();
+  }
+});
+
+
+test('Studio mobile inspector opens as an accessible bottom sheet', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/studio');
+  await page.getByRole('button', { name: 'Open mobile inspector' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Track and clip inspector' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByText('Track inspector')).toBeVisible();
+  await dialog.getByRole('button', { name: 'Close' }).click();
+  await expect(dialog).toBeHidden();
+});
+
+test('short landscape keeps the app shell and transport inside the visible viewport', async ({ page }) => {
+  for (const viewport of [{ width: 844, height: 390 }, { width: 932, height: 430 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/studio');
+    const shell = await page.locator('[data-app-shell]').boundingBox();
+    const transport = await page.locator('[data-app-transport]').boundingBox();
+    expect(shell).not.toBeNull();
+    expect(transport).not.toBeNull();
+    expect(shell!.height).toBeLessThanOrEqual(viewport.height + 1);
+    expect(transport!.y + transport!.height).toBeLessThanOrEqual(viewport.height + 1);
+  }
+});
+
+
+test('mobile section tabs support arrow-key navigation and roving focus', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/vocals');
+  const tabs = page.locator('.mtabs [role="tab"]');
+  await expect(tabs.first()).toBeVisible();
+  await tabs.nth(0).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+  await expect(tabs.nth(1)).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(tabs.last()).toHaveAttribute('aria-selected', 'true');
+  await expect(tabs.last()).toBeFocused();
+});
+
+
+test('short landscape viewports can open the mobile Studio inspector', async ({ browser }) => {
+  const context = await browser.newContext({ hasTouch: true, viewport: { width: 844, height: 390 } });
+  const page = await context.newPage();
+  try {
+    await page.goto('/studio');
+    const trigger = page.getByRole('button', { name: 'Open mobile inspector' });
+    await expect(trigger).toBeVisible();
+    await trigger.click();
+    await expect(page.getByRole('dialog', { name: 'Track and clip inspector' })).toBeVisible();
   } finally {
     await context.close();
   }

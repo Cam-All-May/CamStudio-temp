@@ -259,3 +259,30 @@ button:focus-visible,a:focus-visible,[role=tab]:focus-visible{
   .surface,.btn,.icon-btn,input,select,textarea{border:1px solid CanvasText}
   button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid Highlight}
 }
+
+
+/* Beta.20: touch-first inspection and short-landscape workspace behavior. */
+.mobile-inspector-trigger{display:none}
+@media(max-width:767px){.mobile-inspector-trigger{display:inline-flex}}
+
+.clip{touch-action:pan-y}
+.mobile-inspector-sheet{
+  max-height:min(72dvh,680px);
+  padding-bottom:env(safe-area-inset-bottom);
+  border-radius:20px 20px 0 0;
+}
+@media(max-height:480px) and (orientation:landscape){
+  .app-topbar{height:52px}
+  .app-transport>div:first-child{min-height:48px;padding-top:4px;padding-bottom:4px}
+  .app-transport>div:last-child{height:18px}
+  .app-sidebar .app-nav-link{min-height:44px}
+  .app-settings-link{height:48px}
+  .record-mobile-tabs button{min-height:44px}
+  .record-mobile-dock{bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+
+@media(max-height:480px) and (orientation:landscape){
+  .mobile-inspector-trigger{display:inline-flex}
+  .studio-mobile-hint{display:block!important}
+  .app-transport .btn{min-height:44px}
+}
