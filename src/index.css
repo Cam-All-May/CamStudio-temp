@@ -286,3 +286,52 @@ button:focus-visible,a:focus-visible,[role=tab]:focus-visible{
   .studio-mobile-hint{display:block!important}
   .app-transport .btn{min-height:44px}
 }
+
+/* Beta.21 responsive workstation shell: desktop rail, independent workspace scroll, mobile thumb navigation. */
+[data-app-shell]{isolation:isolate}
+.app-sidebar-expanded{width:232px}
+.app-sidebar-collapsed{width:76px}
+.sidebar-link-expanded{justify-content:flex-start}
+.sidebar-link-collapsed{justify-content:center;padding-inline:0}
+.app-sidebar-collapsed .sidebar-link-label,.app-sidebar-collapsed .sidebar-section-label,.app-sidebar-collapsed .app-brand-meta{display:none}
+.app-sidebar-collapsed .app-brand{display:none}
+.app-sidebar-collapsed>div:first-child{justify-content:center;padding-inline:0}
+.app-topbar{position:sticky;top:0;z-index:40}
+.workspace{min-width:0;min-height:0;overflow:hidden;overscroll-behavior:contain}
+.workspace>*{height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable}
+.mobile-tab-bar{display:none}
+@media(min-width:768px) and (max-width:1023px){
+ .app-sidebar-expanded,.app-sidebar-collapsed{width:76px}
+ .app-sidebar .sidebar-link-label,.app-sidebar .sidebar-section-label,.app-sidebar .app-brand-meta{display:none}
+ .app-sidebar .app-brand{display:none}
+ .app-sidebar>div:first-child{justify-content:center;padding-inline:0}
+ .sidebar-link-expanded{justify-content:center;padding-inline:0}
+}
+@media(max-width:767px){
+ [data-app-shell]{height:100dvh;min-height:0}
+ .app-sidebar{display:none!important}
+ .app-topbar{height:56px;min-height:56px;padding-inline:10px}
+ .workspace{flex:1 1 0;min-height:0}
+ .workspace>*{scrollbar-width:thin;padding-bottom:12px}
+ .app-transport{position:relative;z-index:36}
+ .app-transport>div:first-child{min-height:54px;padding:5px 10px;gap:8px}
+ .app-transport>div:first-child>button:first-child{min-height:40px;padding-inline:10px;font-size:11px}
+ .app-transport>div:first-child>div:nth-child(2){min-width:0}
+ .app-transport>div:first-child>div:nth-child(2)>div:first-child{font-size:15px}
+ .app-transport>div:last-child{height:19px;padding-inline:10px}
+ .mobile-tab-bar{position:relative;z-index:45;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:2px;min-height:64px;padding:5px 8px calc(5px + env(safe-area-inset-bottom));border-top:1px solid hsl(var(--border)/.8);background:hsl(var(--panel)/.94);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);box-shadow:0 -8px 28px hsl(var(--background)/.18)}
+ .mobile-tab-link{display:flex;min-width:0;min-height:48px;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:12px;color:hsl(var(--subtle));font-size:10px;font-weight:600;text-decoration:none;transition:background-color .16s ease,color .16s ease}
+ .mobile-tab-link.active{background:hsl(var(--primary)/.12);color:hsl(var(--primary))}
+ .mobile-tab-new{justify-self:center;display:flex;width:48px;height:48px;align-items:center;justify-content:center;margin-top:-18px;border:4px solid hsl(var(--background));border-radius:17px;background:hsl(var(--primary));color:hsl(var(--primary-foreground));box-shadow:0 8px 24px hsl(var(--primary)/.28);transition:transform .16s ease}
+ .mobile-tab-new:active{transform:scale(.94)}
+ .record-mobile-dock{bottom:calc(145px + env(safe-area-inset-bottom));left:10px;right:10px}
+}
+@media(prefers-reduced-transparency:reduce){.mobile-tab-bar{backdrop-filter:none;-webkit-backdrop-filter:none;background:hsl(var(--panel))}}
+@media(prefers-reduced-motion:reduce){.app-sidebar,.mobile-tab-link,.mobile-tab-new{transition:none!important}}
+@media(max-height:480px) and (orientation:landscape){
+ .mobile-tab-bar{min-height:52px;padding-top:2px;padding-bottom:calc(2px + env(safe-area-inset-bottom))}
+ .mobile-tab-link{min-height:42px;gap:1px;font-size:9px}
+ .mobile-tab-link svg{width:17px;height:17px}
+ .mobile-tab-new{width:40px;height:40px;margin-top:-12px;border-radius:14px}
+ .app-transport>div:first-child{min-height:46px}
+}
