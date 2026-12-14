@@ -172,6 +172,15 @@ test('visible workspace buttons and links expose accessible names', async ({ pag
       });
     });
     expect(unnamed, route + ' contains visible buttons or links without an accessible name').toEqual([]);
+    const undersized = await page.locator('button:visible').evaluateAll(elements => elements.flatMap(element => {
+      const rect = element.getBoundingClientRect();
+      return rect.width >= 44 && rect.height >= 44 ? [] : [{
+        label: element.getAttribute('aria-label') || element.textContent?.trim() || 'unnamed',
+        width: Math.round(rect.width),
+        height: Math.round(rect.height),
+      }];
+    }));
+    expect(undersized, route + ' contains visible buttons below the 44×44px target').toEqual([]);
   }
 });
 
