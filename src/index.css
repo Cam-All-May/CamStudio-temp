@@ -350,3 +350,59 @@ button:focus-visible,a:focus-visible,[role=tab]:focus-visible{
  .mobile-edge-action{min-height:40px;padding-inline:10px}
 }
 @media(prefers-reduced-transparency:reduce){.mobile-edge-action{backdrop-filter:none;-webkit-backdrop-filter:none;background:hsl(var(--raised))}}
+
+
+/* Beta.24 Apple HIG workstation controls, thumb-zone actions and dashboard panel layout. */
+.app-transport{position:sticky;top:64px;z-index:38;border-bottom:1px solid hsl(var(--border));background:hsl(var(--panel)/.9);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)}
+.app-transport>div:first-child{min-height:64px}
+.transport-tempo{display:flex;align-items:center;gap:8px}
+.transport-tempo input{min-height:44px;min-width:68px;padding:4px 8px;border:1px solid hsl(var(--border)/.8);border-radius:9px;background:hsl(var(--raised)/.7)}
+.home-dashboard,.mixer-dashboard{min-height:0;min-width:0}
+.home-dashboard-grid,.mixer-dashboard-grid{min-height:0;min-width:0}
+@media(min-width:1024px){
+ .home-dashboard{display:grid;grid-template-rows:auto minmax(0,1fr);gap:20px;overflow:hidden!important}
+ .home-dashboard-header{margin-bottom:0!important}
+ .home-dashboard-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);overflow:hidden}
+ .home-dashboard-projects,.home-dashboard-grid>aside{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+ .mixer-dashboard{display:grid;grid-template-rows:auto auto auto minmax(0,1fr);gap:14px;overflow:hidden!important}
+ .mixer-dashboard-header,.mixer-dashboard>div:nth-child(2){margin-bottom:0!important}
+ .mixer-dashboard-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,280px);overflow:hidden}
+ .mixer-track-panel,.mixer-master-panel{min-height:0;max-height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+ .mixer-master-panel{align-self:stretch!important}
+}
+@media(min-width:768px){
+ .app-transport{top:64px}
+ .app-transport .transport-tempo{display:flex}
+}
+@media(max-width:767px){
+ .app-transport{position:fixed;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom));top:auto;z-index:43;border-top:1px solid hsl(var(--border));border-bottom:0;background:hsl(var(--panel)/.92);box-shadow:0 -8px 28px hsl(var(--background)/.2)}
+ .app-transport>div:first-child{min-height:58px;padding:5px 10px;gap:7px;flex-wrap:nowrap}
+ .app-transport>div:first-child>button:first-child{min-height:44px;min-width:44px;padding-inline:10px}
+ .app-transport>div:first-child>div:nth-child(2){flex:1;min-width:0}
+ .app-transport>div:first-child>div:nth-child(2)>div:first-child{font-size:14px}
+ .app-transport .transport-tempo{display:flex;flex-direction:column;gap:1px;flex:0 0 70px;min-width:70px;font-size:8px}
+ .app-transport .transport-tempo input{width:68px;min-height:44px;font-size:16px;text-align:center}
+ .app-transport>div:last-child{height:18px;padding-inline:10px}
+ .mobile-tab-bar{position:fixed;left:0;right:0;bottom:0;z-index:45;padding-bottom:calc(5px + env(safe-area-inset-bottom))}
+ .mobile-edge-actions{position:fixed;right:10px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:46;gap:6px}
+ .mobile-edge-action{min-width:68px;min-height:44px;padding:0 10px;border-radius:13px}
+ .workspace>*{padding-bottom:calc(224px + env(safe-area-inset-bottom))!important}
+ .record-mobile-dock{bottom:calc(222px + env(safe-area-inset-bottom))!important}
+ .home-dashboard,.mixer-dashboard{overflow:auto!important;display:block}
+ .home-dashboard-grid,.mixer-dashboard-grid{display:grid;overflow:visible}
+ .home-dashboard-projects,.home-dashboard-grid>aside,.mixer-track-panel,.mixer-master-panel{max-height:none;overflow:visible}
+}
+@media(max-height:480px) and (orientation:landscape) and (max-width:900px){
+ .app-transport{bottom:calc(50px + env(safe-area-inset-bottom))}
+ .app-transport>div:first-child{min-height:48px}
+ .app-transport>div:last-child{display:none}
+ .mobile-edge-actions{bottom:calc(102px + env(safe-area-inset-bottom))}
+ .mobile-edge-action{min-height:40px}
+ .workspace>*{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
+}
+@media(prefers-reduced-transparency:reduce){.app-transport{backdrop-filter:none;-webkit-backdrop-filter:none;background:hsl(var(--panel))}}
+/* Enforce Apple HIG's 44pt minimum interactive button target without enlarging non-button controls. */
+button{min-height:44px}
+.icon-btn{width:44px;height:44px;min-width:44px;min-height:44px;padding:8px}
+.sidebar-collapse-button{width:44px;height:44px}
+@media(forced-colors:active){.app-transport,.mobile-edge-action,.mobile-tab-bar{border:1px solid CanvasText}}
