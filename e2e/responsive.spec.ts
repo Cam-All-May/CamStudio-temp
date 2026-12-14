@@ -288,3 +288,44 @@ test('short landscape viewports can open the mobile Studio inspector', async ({ 
     await context.close();
   }
 });
+
+test('mobile thumb zone exposes Play, Save, Export and BPM with 44px targets', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/studio');
+  const transport = page.locator('[data-app-transport]');
+  await expect(transport).toBeVisible();
+  await expect(transport.getByRole('spinbutton', { name: 'Tempo BPM' })).toBeVisible();
+  for (const name of ['Play session', 'Save project', 'Export mix']) {
+    const action = page.getByRole('button', { name });
+    await expect(action).toBeVisible();
+    const box = await action.boundingBox();
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+  }
+  const nav = page.locator('.mobile-tab-bar');
+  await expect(nav).toBeVisible();
+  const navBox = await nav.boundingBox();
+  const transportBox = await transport.boundingBox();
+  expect(navBox).not.toBeNull();
+  expect(transportBox).not.toBeNull();
+  expect(transportBox!.y).toBeLessThan(navBox!.y);
+});
+
+test('desktop transport remains sticky below the project header', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/studio');
+  const transport = page.locator('[data-app-transport]');
+  await expect(transport).toBeVisible();
+  await expect(transport).toHaveCSS('position', 'sticky');
+  await expect(transport).toHaveCSS('backdrop-filter', /blur/);
+});
+
+test('Home and Mixer expose bounded desktop dashboard panels', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/home');
+  await expect(page.locator('.home-dashboard-grid')).toBeVisible();
+  await expect(page.locator('.home-dashboard-projects')).toHaveCSS('overflow-y', 'auto');
+  await page.goto('/mixer');
+  await expect(page.locator('.mixer-dashboard-grid')).toBeVisible();
+  await expect(page.locator('.mixer-track-panel')).toHaveCSS('overflow', 'auto');
+  await expect(page.locator('.mixer-master-panel')).toHaveCSS('overflow', 'auto');
+});
