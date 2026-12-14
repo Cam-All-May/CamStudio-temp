@@ -406,3 +406,14 @@ button{min-height:44px!important;min-width:44px!important}
 .icon-btn{width:44px;height:44px;min-width:44px;min-height:44px;padding:8px}
 .sidebar-collapse-button{width:44px;height:44px}
 @media(forced-colors:active){.app-transport,.mobile-edge-action,.mobile-tab-bar{border:1px solid CanvasText}}
+
+/* Desktop primary actions stay anchored to the lower-right thumb/reach zone. */
+.desktop-edge-actions{display:none}
+@media(min-width:768px){
+ .desktop-edge-actions{position:fixed;right:24px;bottom:18px;z-index:46;display:flex;align-items:center;gap:8px;padding:7px;border:1px solid hsl(var(--border)/.85);border-radius:17px;background:hsl(var(--panel)/.94);box-shadow:0 12px 34px hsl(var(--background)/.32);backdrop-filter:blur(20px) saturate(145%);-webkit-backdrop-filter:blur(20px) saturate(145%)}
+ .desktop-edge-action{display:inline-flex;min-width:88px;min-height:48px;align-items:center;justify-content:center;gap:8px;padding:0 14px;border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--raised));color:hsl(var(--foreground));font-size:12px;font-weight:700}
+ .desktop-play-action{border-color:hsl(var(--primary)/.45);background:hsl(var(--primary));color:hsl(var(--primary-foreground))}
+ .desktop-edge-action:disabled{opacity:.45}
+ .workspace>*{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
+}
+@media(prefers-reduced-transparency:reduce){.desktop-edge-actions{backdrop-filter:none;-webkit-backdrop-filter:none;background:hsl(var(--panel))}}
