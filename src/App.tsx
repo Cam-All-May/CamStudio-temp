@@ -25,6 +25,7 @@ export default function App(){
   <Sidebar collapsed={sidebarCollapsed} onToggle={toggleSidebar}/>
   <div className="flex min-h-0 min-w-0 flex-1 flex-col">
    <Topbar onAction={a.onAction}/>
+   <Transport onAction={a.onAction}/>
    {a.working&&<div className="shrink-0 border-b bg-primary/10 px-6 py-2 text-xs text-primary" role="status">{a.working} Indeterminate progress; original files remain unchanged.</div>}
    <AnimatePresence mode="wait" initial={false}>
     <motion.main key={location.pathname} className="workspace min-h-0 flex-1 overflow-hidden" initial={reduceMotion?false:{opacity:0,y:7}} animate={{opacity:1,y:0}} exit={reduceMotion?undefined:{opacity:0,y:-4}} transition={{duration:reduceMotion?0:.18,ease:[.2,.75,.25,1]}}>
@@ -46,7 +47,6 @@ export default function App(){
      </Suspense>
     </motion.main>
    </AnimatePresence>
-   <Transport onAction={a.onAction}/>
    <MobileTabBar onAction={a.onAction}/>
   </div>
   <input type="file" multiple accept="audio/*,.wav,.mp3,.flac,.m4a,.ogg,.webm" className="hidden" ref={a.audioInput} onChange={e=>{if(e.target.files)void s.importFiles(e.target.files);e.target.value='';}}/>
