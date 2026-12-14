@@ -1,3 +1,20 @@
+## 0.1.0-beta.24 — 14 December 2026
+
+### Apple HIG responsive workstation controls
+- Move the global transport directly below the sticky desktop project header; retain it as a frosted, sticky control strip while workspace content scrolls independently.
+- Anchor mobile transport above the safe-area-aware bottom navigation and expose editable BPM in the mobile thumb zone.
+- Add mobile Save alongside Play and Export in the floating action dock; move the header Save action to desktop-only presentation.
+- Enforce 44px minimum button hit areas and normalize icon-only controls to 44×44px.
+- Convert Home and Mixer desktop layouts into CSS Grid dashboards with independently scrollable project, track and master panels.
+- Preserve playback ownership, recording capture, session persistence, export flows, and the existing five-destination mobile navigation.
+- Add responsive acceptance coverage for the new mobile controls, desktop sticky transport, dashboard panel scrolling and button target dimensions.
+
+### Verification
+- PENDING: Classic4440 source CI, responsive Playwright suite, production build and artifact smoke.
+- BLOCKED: ClassicBrandCo CI and mirror synchronization. The existing immutable workflow only accepts ClassicBrandCo → Classic4440; no reverse sync was attempted.
+- PENDING: Cloudflare Workers Build and live bundle verification for beta.24.
+- NOT RUN: physical iOS/Android devices, real Windows display scaling, tablet rotation, screen-reader review and hardware/audio acceptance.
+
 ## 0.1.0-beta.23 — 13 December 2026
 
 ### Responsive workstation shell and navigation
