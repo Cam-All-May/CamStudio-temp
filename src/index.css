@@ -402,7 +402,7 @@ button:focus-visible,a:focus-visible,[role=tab]:focus-visible{
 }
 @media(prefers-reduced-transparency:reduce){.app-transport{backdrop-filter:none;-webkit-backdrop-filter:none;background:hsl(var(--panel))}}
 /* Enforce Apple HIG's 44pt minimum interactive button target without enlarging non-button controls. */
-button{min-height:44px;min-width:44px}
+button{min-height:44px!important;min-width:44px!important}
 .icon-btn{width:44px;height:44px;min-width:44px;min-height:44px;padding:8px}
 .sidebar-collapse-button{width:44px;height:44px}
 @media(forced-colors:active){.app-transport,.mobile-edge-action,.mobile-tab-bar{border:1px solid CanvasText}}
