@@ -142,7 +142,7 @@ test('phone shows the compact command menu and keeps import/export in the projec
   await expect(page.getByRole('button', { name: 'Command menu' })).toBeVisible();
   await expect(page.locator('button.desktop-only[aria-label="Import audio"]')).toBeHidden();
   await expect(page.locator('button.desktop-only[aria-label="Export mix"]')).toBeHidden();
-  await expect(page.getByRole('button', { name: 'Save' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Save project' })).toBeVisible();
 });
 
 test('visible workspace buttons and links expose accessible names', async ({ page }) => {
@@ -317,6 +317,21 @@ test('mobile thumb zone exposes Play, Save, Export and BPM with 44px targets', a
   expect(navBox).not.toBeNull();
   expect(transportBox).not.toBeNull();
   expect(transportBox!.y).toBeLessThan(navBox!.y);
+});
+
+test('desktop primary actions remain anchored in the bottom action dock', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/studio');
+  const dock = page.locator('.desktop-edge-actions');
+  await expect(dock).toBeVisible();
+  for (const name of ['Play session', 'Save project', 'Export mix']) {
+    const action = dock.getByRole('button', { name });
+    await expect(action).toBeVisible();
+    const box = await action.boundingBox();
+    expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+  }
+  await expect(page.locator('.app-topbar').getByRole('button', { name: 'Export mix' })).toHaveCount(0);
 });
 
 test('desktop transport remains sticky below the project header', async ({ page }) => {
