@@ -1,6 +1,6 @@
 import { useEffect,useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { House,AudioLines,Mic,SlidersHorizontal,FolderOpen,Plus,Play,Pause,FileDown } from 'lucide-react';
+import { House,AudioLines,Mic,SlidersHorizontal,FolderOpen,Plus,Play,Pause,FileDown,Save } from 'lucide-react';
 import { toast } from 'sonner';
 import { useSession } from '@/hooks/useSession';
 import { engine } from '@/lib/audio/engine';
@@ -13,6 +13,7 @@ export default function MobileTabBar({onAction}:Props){
  return <>
   <div className="mobile-edge-actions" aria-label="Quick actions">
    <button className="mobile-edge-action mobile-play-action" onClick={togglePlayback} disabled={s.recording||s.busy||playState==='PREPARING'} aria-label={playState==='PLAYING'?'Pause session':'Play session'} title={playState==='PLAYING'?'Pause session':'Play session'}>{playState==='PLAYING'?<Pause size={19}/>:<Play size={19} fill="currentColor"/>}<span>{playState==='PLAYING'?'Pause':'Play'}</span></button>
+   <button className="mobile-edge-action mobile-save-action" onClick={()=>s.save().then(()=>toast.success('Project saved and verified locally.')).catch(error=>toast.error(error instanceof Error?error.message:'Unable to save project.'))} disabled={s.recording||s.busy} aria-label="Save project" title="Save project"><Save size={18}/><span>Save</span></button>
    <button className="mobile-edge-action mobile-export-action" onClick={()=>onAction('export')} disabled={s.recording||s.busy} aria-label="Export mix" title="Export mix"><FileDown size={18}/><span>Export</span></button>
   </div>
   <nav className="mobile-tab-bar" aria-label="Main navigation">
