@@ -1,19 +1,22 @@
 ## 0.1.0-beta.24 — 14 December 2026
 
 ### Apple HIG responsive workstation controls
-- Move the global transport directly below the sticky desktop project header; retain it as a frosted, sticky control strip while workspace content scrolls independently.
+- Move the global transport directly below the sticky desktop project header; retain a frosted sticky control strip while workspace content scrolls independently.
 - Anchor mobile transport above the safe-area-aware bottom navigation and expose editable BPM in the mobile thumb zone.
-- Add mobile Save alongside Play and Export in the floating action dock; move the header Save action to desktop-only presentation.
-- Enforce 44px minimum button hit areas and normalize icon-only controls to 44×44px.
-- Convert Home and Mixer desktop layouts into CSS Grid dashboards with independently scrollable project, track and master panels.
-- Preserve playback ownership, recording capture, session persistence, export flows, and the existing five-destination mobile navigation.
-- Add responsive acceptance coverage for the new mobile controls, desktop sticky transport, dashboard panel scrolling and button target dimensions.
+- Add mobile Play, Save and Export to the floating thumb-zone action dock.
+- Add a desktop bottom action dock for Play, Save and Export; remove primary Save and Export buttons from the top header.
+- Enforce 44×44px minimum button hit areas, including icon-only controls and buttons previously constrained by smaller utility classes.
+- Convert Home and Mixer into desktop CSS Grid dashboards with independently scrollable project, track and master panels.
+- Preserve playback ownership, recording capture, session persistence, export flows, the collapsible desktop sidebar and five-destination mobile navigation.
+- Add responsive acceptance tests for mobile/desktop action docks, BPM placement, sticky transport, dashboard scrolling and 44×44px button targets.
 
 ### Verification
-- PENDING: Classic4440 source CI, responsive Playwright suite, production build and artifact smoke.
-- BLOCKED: ClassicBrandCo CI and mirror synchronization. The existing immutable workflow only accepts ClassicBrandCo → Classic4440; no reverse sync was attempted.
-- PENDING: Cloudflare Workers Build and live bundle verification for beta.24.
-- NOT RUN: physical iOS/Android devices, real Windows display scaling, tablet rotation, screen-reader review and hardware/audio acceptance.
+- PASS: Cloudflare Workers Build `83eac0c0-8064-4fbc-922d-b2e7dd363314` for source commit `5ed3569335b191bd9032f81188f67dfea2ebdf2e`; `npm ci` completed, dependency audit reported zero vulnerabilities, Vite production build completed (2,246 modules), and production artifact smoke test passed.
+- PASS: Cloudflare deployment — Worker `camstudio`, version 89 (`c01e4db8-f5b9-42f4-83f4-720464bcd4e8`), deployment `b40802f0-9df5-4dd6-b51e-39904f5365e4`, 100% traffic.
+- NOT RUN: GitHub Actions CI for the Classic4440 source commit. The existing workflow's CI jobs are repository-guarded for ClassicBrandCo; no check runs were reported for the source commit.
+- BLOCKED: ClassicBrandCo mirror synchronization. Its existing workflow only supports ClassicBrandCo → Classic4440. No reverse sync or workflow modification was attempted.
+- NOT RUN: ESLint, TypeScript CI gate, unit tests and Playwright responsive suite. The configured Cloudflare build command runs production build and artifact smoke only; acceptance tests were added but not executed in this run.
+- NOT RUN: physical iOS/Android, actual Windows display scaling, tablet rotation, screen-reader review and hardware/audio acceptance.
 
 ## 0.1.0-beta.23 — 13 December 2026
 
