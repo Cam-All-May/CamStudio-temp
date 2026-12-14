@@ -1,6 +1,5 @@
-import { ChevronDown,Undo2,Redo2,Search,HardDrive,Check,Menu,FileUp,FileDown } from 'lucide-react';
+import { ChevronDown,Undo2,Redo2,Search,HardDrive,Check,Menu,FileUp } from 'lucide-react';
 import { useState } from 'react';
-import { toast } from 'sonner';
 import { useSession } from '@/hooks/useSession';
 import { useClock } from '@/hooks/useClock';
 interface Props {onAction:(action:string)=>void}
