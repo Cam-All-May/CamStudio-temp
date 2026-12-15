@@ -5,19 +5,19 @@ export const MIDI_PITCH_MIN=0;
 export const MIDI_PITCH_MAX=127;
 export const MIDI_VELOCITY_MIN=1;
 export const MIDI_VELOCITY_MAX=127;
+export const MIDI_MIN_NOTE_DURATION=1/64;
 
 export function quantizeBeat(beat:number,division=0.25):number {
   if(!Number.isFinite(beat)||!Number.isFinite(division)||division<=0)throw new Error('Beat and quantization division must be finite; division must be positive.');
   return Math.max(0,Math.round(beat/division)*division);
 }
 export function createMidiNote(pitch:number,startBeat:number,durationBeats:number,velocity=100,channel=0):MidiNote {
-  const note={id:uid(),pitch:Math.round(pitch),startBeat,durationBeats,velocity:Math.round(velocity),channel};
-  if(!Number.isInteger(note.pitch)||note.pitch<MIDI_PITCH_MIN||note.pitch>MIDI_PITCH_MAX)throw new Error('MIDI pitch must be an integer from 0 to 127.');
+  if(!Number.isInteger(pitch)||pitch<MIDI_PITCH_MIN||pitch>MIDI_PITCH_MAX)throw new Error('MIDI pitch must be an integer from 0 to 127.');
   if(!Number.isFinite(startBeat)||startBeat<0)throw new Error('MIDI note start must be a non-negative beat position.');
-  if(!Number.isFinite(durationBeats)||durationBeats<=0)throw new Error('MIDI note duration must be positive.');
-  if(!Number.isInteger(note.velocity)||note.velocity<MIDI_VELOCITY_MIN||note.velocity>MIDI_VELOCITY_MAX)throw new Error('MIDI velocity must be an integer from 1 to 127.');
+  if(!Number.isFinite(durationBeats)||durationBeats<MIDI_MIN_NOTE_DURATION)throw new Error('MIDI note duration must be at least 1/64 beat.');
+  if(!Number.isInteger(velocity)||velocity<MIDI_VELOCITY_MIN||velocity>MIDI_VELOCITY_MAX)throw new Error('MIDI velocity must be an integer from 1 to 127.');
   if(!Number.isInteger(channel)||channel<0||channel>15)throw new Error('MIDI channel must be an integer from 0 to 15.');
-  return note;
+  return {id:uid(),pitch,startBeat,durationBeats,velocity,channel};
 }
 export function moveMidiNote(note:MidiNote,patch:{startBeat?:number;pitch?:number},clipDuration:number):MidiNote {
   const next={...note,...patch};
@@ -26,7 +26,7 @@ export function moveMidiNote(note:MidiNote,patch:{startBeat?:number;pitch?:numbe
   return next;
 }
 export function resizeMidiNote(note:MidiNote,durationBeats:number,clipDuration:number):MidiNote {
-  if(!Number.isFinite(durationBeats)||durationBeats<=0||note.startBeat+durationBeats>clipDuration+1e-7)throw new Error('Resized note must remain inside its MIDI clip.');
+  if(!Number.isFinite(durationBeats)||durationBeats<MIDI_MIN_NOTE_DURATION||note.startBeat+durationBeats>clipDuration+1e-7)throw new Error('Resized note must remain inside its MIDI clip and be at least 1/64 beat.');
   return {...note,durationBeats};
 }
 export function setMidiVelocity(note:MidiNote,velocity:number):MidiNote {
