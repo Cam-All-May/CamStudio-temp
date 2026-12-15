@@ -3,7 +3,7 @@
 **Last verified:** 15 December 2026  
 **Source application version:** `0.1.0-beta.25` (beta.26 candidate on feature branch)  
 **Verified production application version:** `0.1.0-beta.24`  
-**Beta.24 release-evidence baseline commit:** `28d012140a94ddc55682c17b5237b4f35ce23ee3` (later documentation-only closeouts may advance the shared `main` head without changing the app version)
+**Beta.25 release commit:** `71065b09ef6c5ca9bfc03be1f51c3d43f82fd87a` (source and production mirror main refs match)
 
 ## 1. Repository and deployment topology
 
@@ -21,7 +21,7 @@ ClassicBrandCo/CamStudio:main
 - Production mirror: `Classic4440/CamStudio`.
 - Sync direction: source → mirror only. The source workflow uses `CLASSIC4440_SYNC_TOKEN` to push the exact CI-approved SHA. It refuses non-fast-forward mirror updates.
 - Cloudflare deployment owner: Workers Builds connected to the production mirror's `main`. GitHub Actions does not deploy directly to Cloudflare.
-- Initial beta.24 production verification (15 December): Worker version 90, version ID `519535bb-0056-4041-af5d-3efd6038ee3f`, deployment ID `308453ea-88ab-44fe-a775-5447020ee65d`, 100% traffic. Later documentation-only deployments can advance the Worker version without changing the application version; check the latest Cloudflare deployment before reporting the current Worker version.
+- Beta.25 production verification (15 December): Worker version 94, version ID `5a8897c2-54d0-4af3-ab6b-aa46696c7c47`, deployment ID `85806205-f06e-4caf-9c87-f742da4b4d5e`, 100% traffic. Later documentation-only deployments can advance the Worker version without changing the application version; check the latest Cloudflare deployment before reporting the current Worker version.
 - The beta.24 source/mirror history was reconciled on 15 December by fast-forwarding source `main` to the existing mirror head. All 20 mirror commits were preserved. Subsequent documentation-only commits are transferred through the same source-to-mirror CI gate; inspect both live `main` refs for the current shared head.
 
 ## 2. Runtime stack
@@ -98,7 +98,7 @@ Other workflows under `.github/workflows/` handle dependency refresh, icon gener
 - Worker name: `camstudio`.
 - Public URL: `https://camstudio.uwon.workers.dev`.
 - Configuration: `wrangler.jsonc`; static build output is `dist` with SPA fallback.
-- Current production release: beta.24 / Worker version 90 / 100% traffic.
+- Current production release: beta.25 / Worker version 94 / 100% traffic.
 - The 12 December account audit reported no Worker secrets or resource bindings for CamStudio. The 15 December settings inspection confirms no bindings, with persisted invocation logs and traces enabled at 10% sampling and query-string redaction. These settings match `wrangler.jsonc`. The Worker serves static assets; optional Supabase credentials belong to the app's configured public runtime environment and must never include service-role secrets in client bundles.
 - R2 was not enabled in the audited account; this app's current local-first release does not depend on R2.
 

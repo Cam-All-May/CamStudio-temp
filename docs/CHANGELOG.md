@@ -20,7 +20,11 @@
 - Preserve free movement when snapping is disabled; no audio engine, recording, project schema or CAMX format changes.
 
 ### Verification
-- PENDING: canonical source CI, responsive browser acceptance, source-to-mirror synchronization, Cloudflare Workers Build and live bundle verification.
+- PASS: canonical source CI run [#111](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49567769282) on exact source commit `71065b09ef6c5ca9bfc03be1f51c3d43f82fd87a` — TypeScript, ESLint, unit tests, production build, release metadata and responsive Playwright acceptance.
+- PASS: exact source commit synchronized fast-forward-only to `Classic4440/CamStudio:main`; both main refs match `71065b09ef6c5ca9bfc03be1f51c3d43f82fd87a`.
+- PASS: Cloudflare Workers Build `5c86860b-f707-41d1-af34-97e2cb922879` succeeded from the Classic4440 main push.
+- PASS: Worker `camstudio`, version 94 (`5a8897c2-54d0-4af3-ab6b-aa46696c7c47`), deployment `85806205-f06e-4caf-9c87-f742da4b4d5e`, 100% traffic.
+- PASS: live beta.25 HTML, versioned JavaScript and CSS assets returned HTTP 200; release workflow confirmed the JavaScript bundle contains `0.1.0-beta.25`.
 - NOT RUN: physical Android/iOS, real Windows display scaling, tablet rotation, external MIDI/audio hardware and human audio acceptance.
 
 ## 0.1.0-beta.24 — 14 December 2026
