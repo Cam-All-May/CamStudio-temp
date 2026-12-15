@@ -410,6 +410,14 @@ test('Library source preview stays available across workspace navigation', async
   await expect(dock).toBeVisible();
   await page.locator('a[href="/studio"]').first().click();
   await expect(dock).toBeVisible();
+  const actionDock = page.locator('.desktop-edge-actions');
+  await expect(actionDock).toBeVisible();
+  const overlap = await page.evaluate(() => {
+    const preview = document.querySelector('[data-asset-preview-dock]')?.getBoundingClientRect();
+    const actions = document.querySelector('.desktop-edge-actions')?.getBoundingClientRect();
+    return Boolean(preview && actions && preview.left < actions.right && preview.right > actions.left && preview.top < actions.bottom && preview.bottom > actions.top);
+  });
+  expect(overlap, 'desktop primary actions must not cover the persistent preview controls').toBe(false);
   await dock.getByRole('button', { name: 'Pause preview' }).click();
   await expect(dock.getByText(/Preview paused/)).toBeVisible();
   await dock.getByRole('button', { name: 'Stop preview' }).click();

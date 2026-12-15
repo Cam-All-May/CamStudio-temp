@@ -417,3 +417,10 @@ button{min-height:44px!important;min-width:44px!important}
  .workspace>*{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
 }
 @media(prefers-reduced-transparency:reduce){.desktop-edge-actions{backdrop-filter:none;-webkit-backdrop-filter:none;background:hsl(var(--panel))}}
+
+/* Keep desktop primary actions clear of the persistent Library preview dock. */
+@media(min-width:768px){
+ [data-app-shell]:has([data-asset-preview-dock]) .desktop-edge-actions{
+  bottom:calc(88px + env(safe-area-inset-bottom));
+ }
+}
