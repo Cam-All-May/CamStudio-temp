@@ -1,7 +1,8 @@
 # CAM Studio — system map
 
 **Last verified:** 15 December 2026  
-**Application version:** `0.1.0-beta.24`  
+**Source application version:** `0.1.0-beta.25` (beta.26 candidate on feature branch)  
+**Verified production application version:** `0.1.0-beta.24`  
 **Beta.24 release-evidence baseline commit:** `28d012140a94ddc55682c17b5237b4f35ce23ee3` (later documentation-only closeouts may advance the shared `main` head without changing the app version)
 
 ## 1. Repository and deployment topology
@@ -103,6 +104,6 @@ Other workflows under `.github/workflows/` handle dependency refresh, icon gener
 
 ## 8. Current validation boundary
 
-Beta.24 canonical CI run #102 passed 31/31 Playwright tests, TypeScript, ESLint, unit tests, production build, artifact/offline-worker smoke, release metadata and npm audit (zero vulnerabilities). The live Worker served the beta.24 HTML/JavaScript/CSS bundle successfully.
+Production beta.24 canonical CI run #102 passed 31/31 Playwright tests, TypeScript, ESLint, unit tests, production build, artifact/offline-worker smoke, release metadata and npm audit (zero vulnerabilities). The live Worker served the beta.24 HTML/JavaScript/CSS bundle successfully. Beta.25 is merged to ClassicBrandCo source main at `71065b09ef6c5ca9bfc03be1f51c3d43f82fd87a`; source CI run #111 has passed the main verify and release-metadata jobs, with responsive browser acceptance still in progress at this checkpoint. Classic4440 production mirror remains at `7ac8fd07525031bc45f69f2b3b55e7e56e5a9945`; beta.25 synchronization and Cloudflare promotion are pending.
 
 Still separate NOT RUN gates: physical Android/iOS, actual Windows scaling/input, tablet rotation, complete screen-reader and keyboard traversal, measured contrast, physical microphone/device switching, monitoring latency and human listening. Product gaps such as MIDI editing, buses/sends, automation and advanced mastering are tracked in `docs/RELEASE_GAPS.md`; this app must not be described as a complete professional DAW.

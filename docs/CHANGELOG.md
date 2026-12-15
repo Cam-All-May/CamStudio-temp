@@ -1,3 +1,16 @@
+## 0.1.0-beta.26 — 15 December 2026
+
+### Persistent source-preview dock
+- Keep the active Library source preview visible above mobile navigation and across workspace route changes.
+- Add persistent play/pause, stop and seek controls while retaining the shared AudioEngine as the only playback owner.
+- Require explicit confirmation before a source preview replaces another active playback source.
+- Keep preview playback scoped to the selected source asset; do not add a second audio engine or duplicate source media.
+- Preserve local-only source ownership; no automatic upload, sample-pack catalogue, licensing claims or project schema changes.
+
+### Verification
+- PENDING: source CI, responsive browser acceptance, exact source-to-mirror sync, Cloudflare Workers Build and live bundle verification.
+- NOT RUN: physical Android/iOS, real Windows scaling/input, tablet rotation, external audio/MIDI hardware and human listening acceptance.
+
 ## 0.1.0-beta.25 — 15 December 2026
 
 ### Timeline snap-grid controls

@@ -1,3 +1,10 @@
+## Release candidate 0.1.0-beta.26 — 15 December 2026
+
+- Scope: persistent asset-preview dock across routes, shared-engine pause/resume/stop/seek controls and explicit confirmation before replacing another active playback source.
+- No second AudioContext/audio engine, media duplication, project schema change, CAMX change or automatic upload.
+- PENDING: source CI, responsive browser acceptance, source-to-mirror synchronization, Cloudflare Workers Build and live bundle verification.
+- NOT RUN: physical devices, real audio/MIDI hardware and human listening acceptance.
+
 ## Release candidate 0.1.0-beta.25 — 15 December 2026
 
 - Scope: selectable timeline snap grid (1 Bar, 1/2 Bar, 1 Beat, 1/2 Beat, 1/4 Beat, Free), calculated from project BPM and time signature and applied to clip dragging and keyboard nudging.

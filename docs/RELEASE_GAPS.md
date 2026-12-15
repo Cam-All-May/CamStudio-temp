@@ -1,12 +1,14 @@
 # CAM Studio — remaining product gaps and acceptance plan
 
-## Current production release verification — beta.24 (15 December 2026)
+## Current production release verification — beta.24 (15 December 2026); beta.25 source candidate pending
 
 - [x] Canonical source CI: TypeScript, ESLint, unit tests, production build, artifact/offline-worker smoke and release metadata passed on exact commit `28d012140a94ddc55682c17b5237b4f35ce23ee3` (run [#102](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49543861342)).
 - [x] Responsive Chromium acceptance: 31/31 tests; 15 viewport profiles and ten workspace routes.
 - [x] Dependency audit: zero vulnerabilities at the configured low severity threshold.
 - [x] Source and production mirror `main` refs match; history was reconciled by fast-forward, preserving the 20 beta.24 commits.
 - [x] Cloudflare Worker `camstudio` version 90, deployment `308453ea-88ab-44fe-a775-5447020ee65d`, 100% traffic; live beta.24 HTML/JS/CSS bundle verified.
+- [ ] Beta.25 exact source CI responsive suite, source-to-mirror sync and Cloudflare/live bundle verification.
+- [ ] Beta.26 persistent preview candidate CI, source-to-mirror sync and Cloudflare/live bundle verification.
 - [ ] Physical Android/iOS, actual Windows scaling/input, tablet rotation, screen-reader/full keyboard traversal, real microphone/device switching, latency and human listening acceptance.
 
 
