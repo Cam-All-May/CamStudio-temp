@@ -1,15 +1,15 @@
 # CAM Studio — remaining product gaps and acceptance plan
 
-## Current production release verification — beta.26 (15 December 2026)
+## Current production release verification — beta.27 (15 December 2026)
 
-- [x] Canonical source CI run [ #120](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49580744572) on exact source commit `ddd4a186ca84c66902bb10f7bdcd183616b1efc4`: TypeScript, ESLint, unit tests, production build, release metadata and responsive Playwright acceptance.
-- [x] Exact source SHA synchronized fast-forward-only to Classic4440/CamStudio:main; source and production mirror main refs match.
-- [x] Cloudflare live-bundle verification succeeded in the source-to-mirror release job.
-- [x] Worker `camstudio` version 95 (`c4249e9a-41fd-4417-af66-088fce38a809`), deployment `91952264-6c9c-45d5-a770-2c40d1f6a835`, 100% traffic.
-- [x] Live beta.26 HTML, JavaScript and CSS bundle verified by the source-to-mirror release job.
+- [x] Canonical main CI run [#135](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49605750872) on exact merge commit `8194f31687b20f456999a83fa496513453b94410`: TypeScript, ESLint, 61 unit tests, production build, artifact smoke, offline worker, release metadata and 34 Playwright tests.
+- [x] Exact merge SHA synchronized fast-forward-only to Classic4440/CamStudio:main; source and production mirror main refs match.
+- [x] Cloudflare Workers Build `e3038ad5-c835-4893-9431-74bcb7b94a8f` succeeded from Classic4440/CamStudio:main.
+- [x] Worker `camstudio` version 96 (`e8955d9c-baf6-4f63-b448-2837ac2446fc`), deployment `dd4a05a8-e31a-4461-b31b-5745d6c6520e`, 100% traffic.
+- [x] Live beta.27 HTML, JavaScript and CSS bundle verified by the source-to-mirror release job.
 - [x] Beta.27 MIDI clip/note schema, strict validation, immutable edit model and legacy project normalization.
 - [x] Basic piano-roll creation/edit/delete UI and MIDI clip regions in the arrangement.
-- [x] Shared-engine oscillator note voices, MIDI-only playback and tempo/time-signature-aware loop scheduling; final loop and persistence acceptance is still pending.
+- [x] Shared-engine oscillator note voices, MIDI-only playback and tempo/time-signature-aware loop scheduling.
 - [x] Browser acceptance for MIDI note creation and local save/reload — run #131, 34 Playwright tests.
 - [x] Browser acceptance for MIDI-only Studio transport enablement, actual oscillator creation during playback and Stop-to-idle — run #133, 34 Playwright tests.
 - [ ] Further audio acceptance: seek/loop boundaries, overlapping voices, velocity response and human listening across target devices.

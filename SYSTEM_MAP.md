@@ -1,9 +1,9 @@
 # CAM Studio — system map
 
 **Last verified:** 15 December 2026  
-**Source application version:** `0.1.0-beta.27` (MIDI data-model candidate on feature branch)  
-**Verified production application version:** `0.1.0-beta.26`  
-**Beta.26 release commit:** `ddd4a186ca84c66902bb10f7bdcd183616b1efc4` (source and production mirror main refs match)
+**Source application version:** `0.1.0-beta.27`  
+**Verified production application version:** `0.1.0-beta.27`  
+**Beta.27 release commit:** `8194f31687b20f456999a83fa496513453b94410` (source and production mirror main refs match)
 
 ## 1. Repository and deployment topology
 
@@ -21,7 +21,7 @@ ClassicBrandCo/CamStudio:main
 - Production mirror: `Classic4440/CamStudio`.
 - Sync direction: source → mirror only. The source workflow uses `CLASSIC4440_SYNC_TOKEN` to push the exact CI-approved SHA. It refuses non-fast-forward mirror updates.
 - Cloudflare deployment owner: Workers Builds connected to the production mirror's `main`. GitHub Actions does not deploy directly to Cloudflare.
-- Beta.26 production verification (15 December): Worker version 95, version ID `c4249e9a-41fd-4417-af66-088fce38a809`, deployment ID `91952264-6c9c-45d5-a770-2c40d1f6a835`, 100% traffic. Later documentation-only deployments can advance the Worker version without changing the application version; check the latest Cloudflare deployment before reporting the current Worker version.
+- Beta.27 production verification (15 December): Worker version 96, version ID `e8955d9c-baf6-4f63-b448-2837ac2446fc`, deployment ID `dd4a05a8-e31a-4461-b31b-5745d6c6520e`, 100% traffic. Workers Build `e3038ad5-c835-4893-9431-74bcb7b94a8f` succeeded from the exact Classic4440 main merge commit; the source workflow verified the live beta.27 JavaScript/CSS bundle.
 - The beta.24 source/mirror history was reconciled on 15 December by fast-forwarding source `main` to the existing mirror head. All 20 mirror commits were preserved. Subsequent documentation-only commits are transferred through the same source-to-mirror CI gate; inspect both live `main` refs for the current shared head.
 
 ## 2. Runtime stack

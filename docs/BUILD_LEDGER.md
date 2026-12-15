@@ -1,4 +1,4 @@
-## Release candidate 0.1.0-beta.27 — 15 December 2026
+## Production release 0.1.0-beta.27 — 15 December 2026
 
 - Scope: backward-compatible MIDI clip/note model, strict validation, immutable editing primitives, 16-beat piano roll, oscillator-backed shared-engine note scheduling, MIDI-only playback and tempo/time-signature-aware loop windows.
 - Scheduler correction: the initial playable-MIDI UI candidate exposed a voice scheduler method but did not call it from the transport pump. Commit `72e8d8b6a64900d49a4ddfe0519461ed0c2c1a36` integrated note scheduling and passed source CI run #128.
@@ -6,7 +6,9 @@
 - PASS: run #128 on `72e8d8b6a64900d49a4ddfe0519461ed0c2c1a36` — TypeScript, ESLint, unit tests, production build, artifact smoke, offline worker, release metadata and responsive browser acceptance.
 - PASS: run #131 on `ede0bed78e031db2c11426f771ddc91b86091938` — 61 unit tests and 34 Playwright tests, including MIDI clip/note creation and local save/reload.
 - PASS: run #133 on `32f682ad04e63e249bcec3c8510d45eb20d6370e` — TypeScript, ESLint, 61 unit tests, production build, artifact smoke, offline worker, release metadata and 34 Playwright tests, including MIDI-only transport, oscillator creation and Stop-to-idle.
-- PENDING: final documentation-head CI and release promotion gates.
+- PASS: final main-branch CI run #135 on merge commit `8194f31687b20f456999a83fa496513453b94410` — TypeScript, ESLint, 61 unit tests, production build, artifact smoke, offline worker, release metadata, 34 Playwright tests and mirror/live-deployment verification all passed.
+- PASS: exact merge commit fast-forward-synced to `Classic4440/CamStudio:main`; source and mirror main refs match.
+- PASS: Cloudflare Workers Build `e3038ad5-c835-4893-9431-74bcb7b94a8f` from Classic4440/CamStudio:main; Worker `camstudio` version 96, version ID `e8955d9c-baf6-4f63-b448-2837ac2446fc`, deployment ID `dd4a05a8-e31a-4461-b31b-5745d6c6520e`, 100% traffic. Live index, JavaScript and CSS assets served beta.27.
 - NOT RUN: MIDI hardware input, MIDI file import/export, selectable instruments, drum sequencer, sampler, physical devices and human listening acceptance. Not production.
 
 ## Production release 0.1.0-beta.26 — 15 December 2026
