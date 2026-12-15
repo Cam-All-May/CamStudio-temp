@@ -510,3 +510,34 @@ A phase is complete only when:
 11. Manual/device tests are completed with evidence or explicitly marked NOT RUN.
 
 **This specification is a product plan, not evidence that future capabilities have shipped.**
+
+
+## 13. Source-code spot audit — 15 December 2026
+
+The following source files were inspected on the beta.24 main baseline. This is a targeted implementation review, not a claim that every interaction has been manually exercised.
+
+| File | Observed implementation | Consequence for this initiative |
+|---|---|---|
+| src/components/layout/Transport.tsx | Shared transport exposes emergency stop, BPM, 4/4, 3/4 and 6/8, loop toggle, metronome toggle, master sample-peak meter and audio-settings navigation | Keep it as the global transport. Add metronome level only after wiring a real gain parameter into click scheduling. |
+| src/components/features/WorkspaceTransport.tsx | Workspace-scoped Play/Pause/Resume/Stop requests through the shared engine with owner and label | Reuse for persistent sample preview; do not create another playback controller. |
+| src/components/features/AudioPreview.tsx | Builds a source-only preview project and uses WorkspaceTransport with a source-specific owner | Preview playback foundation exists. Improve its persistence/placement and ownership tests rather than rewriting it. |
+| src/pages/Library.tsx | Project asset list, name search, origin filter, preview expansion, add-to-timeline, rename label, checksum verification and unchanged-original download | Sounds/My Files foundation exists. Packs, category taxonomy, rich metadata and persistent mini-player remain extensions. |
+| src/components/features/SharedAssetLibraryPanel.tsx | Optional authenticated shared creative asset list with explicit user-confirmed download from the shared Supabase bucket | Preserve the explicit download confirmation and user-owned cloud boundary; this is not a public sample-pack marketplace. |
+| src/components/features/TrackHeader.tsx | Track selection, M/S/R controls, gain readout and analyser meter | Core track-header behavior exists; audit compactness and inspector discoverability. |
+| src/components/features/ChannelStrip.tsx | Mixer fader, pan, M/S/R, analyser meter and insert navigation | Reuse as the authoritative channel-strip behavior. |
+| src/components/features/Inspector.tsx | Clip name and numeric timing/source offset/duration/gain/fades; track gain/pan/meter/insert chain/output route/track colour | Contextual clip/track inspector already exists. Improve consistency and add a real master mode only when supported. |
+| src/components/features/Timeline.tsx and ClipRegion.tsx | Timeline toolbar, snap, zoom, marker, clip selection/drag, waveform and keyboard nudge; right-click delegates to clip menu | Extend the current arrangement model and context menu; do not replace the timeline. |
+| src/pages/Mixer.tsx | Track channel strips and master sample-peak meter; explicitly documents missing buses, sends, returns, master inserts and automation | Mastering UI must remain honest until the engine supports it. |
+| src/pages/Effects.tsx and src/constants/effects.ts | Search/category/favorites for presets, native effect registry and explicit unavailable list | Reuse the registry; organise actual effect insertion around selected tracks instead of inventing plugin availability. |
+| src/pages/Settings.tsx | Appearance, storage/backup, diagnostics, cloud, recovery, help and tests; diagnostics surface AudioContext and build information | Add audio configuration only where the browser API exposes a real setting. Device enumeration, monitoring and latency calibration need a separate behavior-level audit before implementation. |
+| src/types/project.ts | Project v1 has audio tracks/clips/assets, tempo/signature, markers and loop; no MIDI, bus, send or automation entities | MIDI, routing and automation require deliberate schema versioning/migrations and CAMX compatibility work. |
+
+### Verified refinements to the feature map
+
+- Metronome click scheduling exists in the shared engine pump. The current global control toggles the engine flag; a user-adjustable metronome level is not yet established by this inspection.
+- Source preview exists through AudioPreview and WorkspaceTransport. A persistent, always-available mini-player is not established by the inspected Library UI.
+- Project Library search, origin filters, preview, add-to-timeline and source integrity tools already exist. The planned Sounds/Packs/My Files taxonomy is an extension, not a replacement.
+- A shared creative asset library panel exists for explicit authenticated downloads. It must not be confused with a bundled or licensed sample-pack catalogue.
+- The contextual Inspector already supports clip and track modes, including clip renaming and track colour selection. The remaining gap is consistency, richer context actions and a truthful master mode—not creating an inspector from zero.
+- The timeline already has a right-click clip-menu path, snap, zoom, waveform and clip keyboard nudge. Exact menu actions must be inspected before adding duplicate commands.
+- Settings already has a diagnostics section; this plan calls for verified audio-device/latency controls, not a wholesale Settings rewrite.
