@@ -1,0 +1,133 @@
+name: One-time CAMStudio mirror history reconciliation
+
+on:
+  push:
+    branches:
+      - ops/reconcile-mirror-beta24
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: camstudio-mirror-history-reconciliation
+  cancel-in-progress: false
+
+jobs:
+  reconcile-and-verify:
+    name: Fast-forward source, run canonical CI, verify production
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - name: Check out ClassicBrandCo source main
+        uses: actions/checkout@v7
+        with:
+          repository: ClassicBrandCo/CamStudio
+          ref: main
+          path: source
+          fetch-depth: 0
+
+      - name: Check out Classic4440 production mirror main
+        uses: actions/checkout@v7
+        with:
+          repository: Classic4440/CamStudio
+          ref: main
+          token: ${{ secrets.CLASSIC4440_SYNC_TOKEN }}
+          path: mirror
+          fetch-depth: 0
+
+      - name: Verify ancestry and fast-forward source main
+        id: reconcile
+        env:
+          MIRROR_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          SOURCE_SHA="$(git -C source rev-parse HEAD)"
+          MIRROR_SHA="$(git -C mirror rev-parse HEAD)"
+          test "$MIRROR_SHA" = "${{ github.sha }}" || {
+            echo "::error::The checked-out mirror SHA changed while this reconciliation was starting."
+            exit 1
+          }
+          git -C source fetch "$GITHUB_WORKSPACE/mirror" "refs/heads/main:refs/remotes/mirror/main"
+          if ! git -C source merge-base --is-ancestor "$SOURCE_SHA" refs/remotes/mirror/main; then
+            echo "::error::ClassicBrandCo/main is not an ancestor of Classic4440/main. Refusing to rewrite history."
+            exit 1
+          fi
+          git -C source push origin "refs/remotes/mirror/main:refs/heads/main"
+          git -C source fetch origin main
+          ACTUAL_SOURCE_SHA="$(git -C source rev-parse refs/remotes/origin/main)"
+          test "$ACTUAL_SOURCE_SHA" = "$MIRROR_SHA"
+          echo "mirror_sha=$MIRROR_SHA" >> "$GITHUB_OUTPUT"
+          echo "Source main was fast-forwarded to the exact existing mirror commit: $MIRROR_SHA"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: source/package-lock.json
+
+      - name: Dispatch canonical source CI for the reconciled commit
+        working-directory: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ steps.reconcile.outputs.mirror_sha }}
+        run: |
+          set -euo pipefail
+          gh workflow run ci.yml --repo ClassicBrandCo/CamStudio --ref main
+          RUN_ID=""
+          for attempt in $(seq 1 60); do
+            RUN_ID="$(gh run list --repo ClassicBrandCo/CamStudio --workflow ci.yml --branch main --event workflow_dispatch --limit 20 --json databaseId,headSha,event,status,conclusion --jq '[.[] | select(.headSha == env.EXPECTED_SHA)] | sort_by(.databaseId) | last | .databaseId // empty')"
+            if [ -n "$RUN_ID" ]; then
+              break
+            fi
+            sleep 5
+          done
+          if [ -z "$RUN_ID" ]; then
+            echo "::error::Canonical CI workflow_dispatch run did not appear for $EXPECTED_SHA."
+            exit 1
+          fi
+          echo "Watching canonical CI run $RUN_ID for $EXPECTED_SHA."
+          gh run watch "$RUN_ID" --repo ClassicBrandCo/CamStudio --exit-status
+          RESULT="$(gh run view "$RUN_ID" --repo ClassicBrandCo/CamStudio --json status,conclusion,headSha)"
+          echo "$RESULT"
+          echo "$RESULT" | jq -e --arg sha "$EXPECTED_SHA" '.status == "completed" and .conclusion == "success" and .headSha == $sha'
+
+      - name: Verify source and mirror refs remain identical
+        env:
+          EXPECTED_SHA: ${{ steps.reconcile.outputs.mirror_sha }}
+        run: |
+          set -euo pipefail
+          SOURCE_SHA="$(git -C source ls-remote origin refs/heads/main | cut -f1)"
+          MIRROR_SHA="$(git -C mirror ls-remote origin refs/heads/main | cut -f1)"
+          test "$SOURCE_SHA" = "$EXPECTED_SHA"
+          test "$MIRROR_SHA" = "$EXPECTED_SHA"
+          echo "PASS: source and production mirror both point to $EXPECTED_SHA."
+
+      - name: Verify live Cloudflare application bundle
+        working-directory: source
+        env:
+          EXPECTED_VERSION: ${{ steps.reconcile.outputs.mirror_sha }}
+        run: |
+          set -euo pipefail
+          APP_VERSION="$(node -p "JSON.parse(require('fs').readFileSync('package.json','utf8')).version")"
+          BASE_URL="https://camstudio.uwon.workers.dev"
+          for attempt in $(seq 1 60); do
+            STATUS="$(curl --silent --show-error --output /tmp/camstudio-index.html --write-out '%{http_code}' "$BASE_URL/")" || STATUS="000"
+            if [ "$STATUS" = "200" ] && grep -q 'id="root"' /tmp/camstudio-index.html; then
+              JS_ASSET="$(grep -oE '/assets/[^" ]+\.js' /tmp/camstudio-index.html | head -n 1 || true)"
+              CSS_ASSET="$(grep -oE '/assets/[^" ]+\.css' /tmp/camstudio-index.html | head -n 1 || true)"
+              if [ -n "$JS_ASSET" ] && [ -n "$CSS_ASSET" ]; then
+                JS_STATUS="$(curl --silent --show-error --output /tmp/camstudio-app.js --write-out '%{http_code}' "$BASE_URL$JS_ASSET")" || JS_STATUS="000"
+                CSS_STATUS="$(curl --silent --show-error --output /tmp/camstudio-app.css --write-out '%{http_code}' "$BASE_URL$CSS_ASSET")" || CSS_STATUS="000"
+                if [ "$JS_STATUS" = "200" ] && [ "$CSS_STATUS" = "200" ] && grep -Fq "$APP_VERSION" /tmp/camstudio-app.js; then
+                  echo "PASS: live CAM Studio $APP_VERSION HTML, JavaScript and CSS assets are served."
+                  exit 0
+                fi
+              fi
+            fi
+            echo "Waiting for expected CAM Studio $APP_VERSION bundle ($attempt/60); HTTP=$STATUS"
+            sleep 10
+          done
+          echo "::error::Live Cloudflare bundle did not match CAM Studio $APP_VERSION."
+          exit 1
