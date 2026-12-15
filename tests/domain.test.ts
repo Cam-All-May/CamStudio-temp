@@ -85,7 +85,7 @@ describe('workspace playback ownership', () => {
   });
   it('rejects an empty or unrelated playback scope', () => {
     const project=makeProject('Empty playback fixture');
-    assert.throws(()=>scopePlaybackProject(project,{owner:'fx',label:'FX audition',trackIds:['missing']}),/No audio clips/);
+    assert.throws(()=>scopePlaybackProject(project,{owner:'fx',label:'FX audition',trackIds:['missing']}),/No playable audio or MIDI clips/);
   });
 });
 
