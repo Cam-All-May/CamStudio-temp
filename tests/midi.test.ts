@@ -2,11 +2,11 @@ import { describe,it } from 'node:test';
 import assert from 'node:assert/strict';
 import { makeProject } from '@/constants/defaults';
 import { midiClipSchema,projectSchema } from '@/lib/validations';
-import { midiBeatSeconds,midiFrequency,midiNoteWindow } from '@/lib/audio/midi';
+import { midiBeatSeconds,midiFrequency,midiNoteWindow,midiClipNoteWindow } from '@/lib/audio/midi';
 import { createMidiClip,createMidiNote,moveMidiNote,resizeMidiNote,setMidiVelocity,quantizeBeat,replaceMidiNote,removeMidiNote } from '@/lib/midi/model';
 
 describe('MIDI event model',()=>{
-  it('converts MIDI timing and pitch to audio-safe values',()=>{assert.equal(midiBeatSeconds(120,'4/4'),.5);assert.equal(midiBeatSeconds(120,'6/8'),.25);assert.equal(midiFrequency(69),440);assert.deepEqual(midiNoteWindow(1,2,2,4),{start:2,duration:1,offset:1});assert.equal(midiNoteWindow(1,1,3,4),null);assert.throws(()=>midiFrequency(128));});
+  it('converts MIDI timing and pitch to audio-safe values',()=>{assert.equal(midiBeatSeconds(120,'4/4'),.5);assert.equal(midiBeatSeconds(120,'6/8'),.25);assert.equal(midiFrequency(69),440);assert.deepEqual(midiNoteWindow(1,2,2,4),{start:2,duration:1,offset:1});assert.equal(midiNoteWindow(1,1,3,4),null);assert.deepEqual(midiClipNoteWindow(2,1,10,16,.5),{start:11,duration:.5,offset:0});assert.deepEqual(midiClipNoteWindow(0,2,10,16,.5,10.5,11),{start:10.5,duration:.5,offset:.5});assert.equal(midiClipNoteWindow(0,1,10,16,.5,20,22),null);assert.throws(()=>midiFrequency(128));});
   it('quantizes beats without allowing negative positions',()=>{
     assert.equal(quantizeBeat(1.12,.25),1);assert.equal(quantizeBeat(1.14,.25),1.25);assert.equal(quantizeBeat(-.2,.25),0);assert.throws(()=>quantizeBeat(1,0),/positive/);
   });
