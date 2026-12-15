@@ -353,3 +353,23 @@ test('Home and Mixer expose bounded desktop dashboard panels', async ({ page }) 
   await expect(page.locator('.mixer-track-panel')).toHaveCSS('overflow', 'auto');
   await expect(page.locator('.mixer-master-panel')).toHaveCSS('overflow', 'auto');
 });
+
+
+test('Studio exposes tempo-aware timeline snap divisions and free movement', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.goto('/studio');
+  const snap = page.getByRole('combobox', { name: 'Timeline snap grid' });
+  await expect(snap).toBeVisible();
+  await expect(snap.locator('option')).toHaveText([
+    '1 Bar',
+    '1/2 Bar',
+    '1 Beat',
+    '1/2 Beat',
+    '1/4 Beat',
+    'Free',
+  ]);
+  await snap.selectOption('bar');
+  await expect(snap).toHaveValue('bar');
+  await snap.selectOption('off');
+  await expect(snap).toHaveValue('off');
+});
