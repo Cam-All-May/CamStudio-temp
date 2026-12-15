@@ -2,7 +2,7 @@
 
 **Last verified:** 15 December 2026  
 **Application version:** `0.1.0-beta.24`  
-**Verified source/mirror commit:** `28d012140a94ddc55682c17b5237b4f35ce23ee3`
+**Beta.24 release-evidence baseline commit:** `28d012140a94ddc55682c17b5237b4f35ce23ee3` (later documentation-only closeouts may advance the shared `main` head without changing the app version)
 
 ## 1. Repository and deployment topology
 
@@ -21,7 +21,7 @@ ClassicBrandCo/CamStudio:main
 - Sync direction: source → mirror only. The source workflow uses `CLASSIC4440_SYNC_TOKEN` to push the exact CI-approved SHA. It refuses non-fast-forward mirror updates.
 - Cloudflare deployment owner: Workers Builds connected to the production mirror's `main`. GitHub Actions does not deploy directly to Cloudflare.
 - Initial beta.24 production verification (15 December): Worker version 90, version ID `519535bb-0056-4041-af5d-3efd6038ee3f`, deployment ID `308453ea-88ab-44fe-a775-5447020ee65d`, 100% traffic. Later documentation-only deployments can advance the Worker version without changing the application version; check the latest Cloudflare deployment before reporting the current Worker version.
-- The beta.24 source/mirror history was reconciled on 15 December by fast-forwarding source `main` to the existing mirror head. All 20 mirror commits were preserved; both refs now point to `28d012140a94ddc55682c17b5237b4f35ce23ee3`.
+- The beta.24 source/mirror history was reconciled on 15 December by fast-forwarding source `main` to the existing mirror head. All 20 mirror commits were preserved. Subsequent documentation-only commits are transferred through the same source-to-mirror CI gate; inspect both live `main` refs for the current shared head.
 
 ## 2. Runtime stack
 
