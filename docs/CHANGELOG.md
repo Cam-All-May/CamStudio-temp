@@ -1,3 +1,13 @@
+## Documentation — 16 December 2026 (no application version change; app stays 0.1.0-beta.27)
+
+### DAW reference research
+- Add `docs/DAW_REFERENCE_RESEARCH.md`: evidence-labelled research on how Amped Studio and Veena work (browser-side audio engine, bridge-based VST, cloud for accounts/AI), corrections to the owner-supplied feature breakdowns, a free-tier cost model for Cloudflare Workers and Workers AI, keep/adapt/build/skip decisions and a numbered brick plan corrected for the shipped beta.27 MIDI foundation.
+- Link the document from `README.md` and `AI_COPRODUCER_WORKSTATION_ROADMAP.md`; update the roadmap baseline to beta.27 and note that "Ampled" means Amped Studio.
+
+### Verification
+- PENDING: source CI on the exact commit, exact source-to-mirror sync, Cloudflare Workers Build.
+- NOT RUN: any runtime behavior; documentation only. The author did not open either reference app.
+
 ## 0.1.0-beta.27 — 15 December 2026
 
 ### Playable MIDI foundation

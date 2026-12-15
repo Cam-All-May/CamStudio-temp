@@ -2,7 +2,7 @@
 
 **Status:** Product transition plan; design and engineering specification, not shipped functionality  
 **References:** User-provided Ampled Studio and Veena Studio feature breakdowns, 15 December 2026  
-**Application baseline:** 0.1.0-beta.25 (verified production release; next feature candidate beta.26)  
+**Application baseline:** 0.1.0-beta.27 (verified production release; playable MIDI foundation shipped, see `RELEASE_GAPS.md`)  
 **Companion specification:** [Organised workstation and feature evolution](./AMPLED_STUDIO_WORKSTATION_SPEC.md)
 
 ## 1. Product decision
@@ -17,13 +17,15 @@ This is a capability and workflow transition, not a visual clone. Retain CAMStud
 
 ## 2. Reference interpretation and evidence boundary
 
+**Evidence-labelled follow-up:** [DAW reference research and brick plan](./DAW_REFERENCE_RESEARCH.md). "Ampled" in this document is Amped Studio.
+
 The Ampled and Veena descriptions in the initiating request are product-reference material supplied by the user. They are not independent technical audits of those services, their licensing, prices, sample counts, model availability or implementation quality. This roadmap uses their described interaction patterns as inspiration; it does not treat their claims as verified third-party facts.
 
 The Ampled specification already maps the first reference onto CAMStudio's codebase. This document adds the Veena-inspired AI-native layer and defines how the two plans become one coherent product.
 
 ## 3. CAMStudio baseline and non-negotiable constraints
 
-Current documented baseline: CAMStudio 0.1.0-beta.24; React 18, TypeScript, Vite, Tailwind, browser Web Audio API, MediaRecorder, IndexedDB, optional explicit Supabase snapshots and Cloudflare Workers static assets.
+Current documented baseline: CAMStudio 0.1.0-beta.27 (the MIDI gaps listed in this section's original text were partly closed by beta.27: basic MIDI clips, piano roll and oscillator playback now exist; Standard MIDI File I/O, hardware input, instruments, drum sequencer and sampler do not); React 18, TypeScript, Vite, Tailwind, browser Web Audio API, MediaRecorder, IndexedDB, optional explicit Supabase snapshots and Cloudflare Workers static assets.
 
 Existing product areas include Home, Studio/Edit, Record, Vocals, Mixer, FX, Library, Bridge and Settings. Existing capabilities include multitrack audio arrangement, non-destructive clip operations, dry microphone capture and recovery, track gain/pan/mute/solo/arm, native EQ/compressor/saturation/delay/reverb, vocal-chain presets, project asset browsing, WAV rendering and CAMX backup/restore.
 
