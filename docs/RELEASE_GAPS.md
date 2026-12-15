@@ -10,7 +10,8 @@
 - [x] Beta.27 MIDI clip/note schema, strict validation, immutable edit model and legacy project normalization.
 - [x] Basic piano-roll creation/edit/delete UI and MIDI clip regions in the arrangement.
 - [x] Shared-engine oscillator note voices, MIDI-only playback and tempo/time-signature-aware loop scheduling; final loop and persistence acceptance is still pending.
-- [ ] Feature-level browser acceptance for note creation, save/reload, seeking, loop boundaries, pause/stop and overlapping voices on the latest candidate commit.
+- [x] Browser acceptance for MIDI note creation and local save/reload — run #131, 34 Playwright tests.
+- [ ] Browser acceptance for MIDI-only Studio transport enablement, actual oscillator creation/stop, seek/loop boundaries and overlapping voices on the latest candidate commit.
 - [ ] Standard MIDI File import/export, hardware MIDI input, selectable instruments, drum sequencer and sampler.
 - [ ] Physical Android/iOS, actual Windows scaling/input, tablet rotation, screen-reader/full keyboard traversal, real microphone/device switching, latency and human listening acceptance.
 

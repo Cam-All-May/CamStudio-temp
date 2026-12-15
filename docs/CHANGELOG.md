@@ -1,15 +1,20 @@
 ## 0.1.0-beta.27 — 15 December 2026
 
-### MIDI data-model foundation
-- Add a typed, beat-relative MIDI clip and note-event contract alongside existing audio clips; existing audio clip semantics remain unchanged.
-- Add strict validation for MIDI pitch, velocity, channel, event count, timing and clip boundaries.
-- Add immutable note create, quantize, move, resize, velocity-edit, replace and delete operations.
-- Normalize legacy version-one projects that omit MIDI data to an empty MIDI clip collection while retaining project format version 1.
-- Scope: data model and domain operations only. Piano-roll UI, instrument voice synthesis, transport scheduling, MIDI hardware input and CAMX browser round-trip acceptance are not implemented in this step.
+### Playable MIDI foundation
+- Add a backward-compatible beat-relative MIDI clip and note-event contract alongside existing audio clips, with strict pitch, velocity, channel, timing, event-count and track-reference validation.
+- Add immutable MIDI note creation, quantization, move, resize, velocity, replace and delete operations; legacy version-one projects normalize missing MIDI data to an empty collection.
+- Add a responsive 16-beat piano-roll editor with snap selection, note creation, selection, numeric pitch/start/duration/velocity editing and deletion.
+- Schedule oscillator-backed MIDI note voices through the existing shared AudioEngine track graph, using project tempo and time signature; support MIDI-only sessions, loop-window clipping, seek/restart and voice cleanup through the engine lifecycle.
+- Enable the Studio workspace transport for MIDI-only projects with at least one unmuted note; muted/empty MIDI projects remain unavailable for playback.
+- Keep MIDI data in the native project object so local persistence and CAMX manifest validation retain it; no new media blobs or second audio engine.
+- Remaining scope: mouse drag/resize in the piano roll, selectable instrument/sample voices, MIDI hardware input, Standard MIDI File import/export, drum sequencing and sampler workflows.
 
 ### Verification
-- PENDING: source CI, TypeScript, ESLint, unit tests, production build and responsive acceptance.
-- NOT RUN: instrument playback, MIDI hardware, piano-roll UI, CAMX browser round-trip, physical devices and human listening acceptance.
+- PASS: initial feature CI run [#127](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49598696465) on commit `ec2e014572614a0f8bbaf5c0428d3b8d22f4f377`.
+- PASS: scheduler integration CI run [#128](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49600526824) on commit `72e8d8b6a64900d49a4ddfe0519461ed0c2c1a36`.
+- PASS: loop-cycle/muted-scope unit tests and MIDI create/save/reload Playwright acceptance in run [#131](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49602854351) on commit `ede0bed78e031db2c11426f771ddc91b86091938` (61 unit tests; 34 Playwright tests).
+- PENDING: latest-head CI for MIDI-only transport enablement and browser verification that playback creates oscillator voices and Stop returns the workspace to idle.
+- NOT RUN: physical Android/iOS, actual Windows scaling/input, tablet rotation, external MIDI/audio hardware, screen-reader audit and human listening acceptance.
 
 ## 0.1.0-beta.26 — 15 December 2026
 

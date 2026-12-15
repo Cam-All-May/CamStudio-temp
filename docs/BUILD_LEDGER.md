@@ -1,8 +1,12 @@
 ## Release candidate 0.1.0-beta.27 — 15 December 2026
 
-- Scope: backward-compatible MIDI clip/note data model, strict event validation, immutable editing primitives and legacy project normalization.
-- This step does not include piano-roll UI, instrument synthesis, MIDI scheduling, MIDI hardware input or completed CAMX round-trip acceptance.
-- PENDING: source CI and all release gates. Not production.
+- Scope: backward-compatible MIDI clip/note model, strict validation, immutable editing primitives, 16-beat piano roll, oscillator-backed shared-engine note scheduling, MIDI-only playback and tempo/time-signature-aware loop windows.
+- Scheduler correction: the initial playable-MIDI UI candidate exposed a voice scheduler method but did not call it from the transport pump. Commit `72e8d8b6a64900d49a4ddfe0519461ed0c2c1a36` integrated note scheduling and passed source CI run #128.
+- PASS: run #127 on `ec2e014572614a0f8bbaf5c0428d3b8d22f4f377` — TypeScript, ESLint, unit tests, production build, artifact smoke, offline worker, release metadata and responsive browser acceptance.
+- PASS: run #128 on `72e8d8b6a64900d49a4ddfe0519461ed0c2c1a36` — TypeScript, ESLint, unit tests, production build, artifact smoke, offline worker, release metadata and responsive browser acceptance.
+- PASS: run #131 on `ede0bed78e031db2c11426f771ddc91b86091938` — 61 unit tests and 34 Playwright tests, including MIDI clip/note creation and local save/reload.
+- PENDING: latest-head CI for MIDI-only Studio transport enablement and browser verification of actual oscillator creation/stop.
+- NOT RUN: MIDI hardware input, MIDI file import/export, selectable instruments, drum sequencer, sampler, physical devices and human listening acceptance. Not production.
 
 ## Production release 0.1.0-beta.26 — 15 December 2026
 

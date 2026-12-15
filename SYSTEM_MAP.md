@@ -74,7 +74,7 @@ Responsive breakpoints: phone below 768px; compact tablet rail 768–1023px; des
 
 ## 5. Audio and persistence data flow
 
-Playback: source Blob → decoded buffer cache → clip gain/fades → ordered native insert chain → track gain → stereo pan → track analyser → master analyser → audio output. The shared engine owns playback sources and scheduling; workspaces request playback through that owner rather than constructing competing engines. Beat-relative MIDI notes are converted using project tempo/time signature and scheduled as short oscillator voices into the same track graph; stop/pause/seek dispose or rebuild active voices with the shared engine lifecycle.
+Playback: source Blob → decoded buffer cache → clip gain/fades → ordered native insert chain → track gain → stereo pan → track analyser → master analyser → audio output. The shared engine owns playback sources and scheduling; workspaces request playback through that owner rather than constructing competing engines. Beat-relative MIDI notes are converted using project tempo/time signature and scheduled as short oscillator voices into the same track graph; stop/pause/seek dispose or rebuild active voices with the shared engine lifecycle. Beat-relative MIDI notes are converted using project tempo/time signature and scheduled as short oscillator voices into the same track graph; stop/pause/seek dispose or rebuild active voices with the shared engine lifecycle.
 
 Recording: explicit user action → microphone permission → MediaRecorder dry stream → periodic recovery journal → stop/finalize/decode/verify → persisted source asset → take track/project save → journal removal. Optional headphone monitoring is a separate path through the armed track chain; the saved recording remains dry.
 

@@ -442,5 +442,23 @@ test('MIDI piano roll creates a note and preserves it after reload', async ({ pa
   const restoredClip = page.getByRole('button', { name: /MIDI 01 · 1/ });
   await expect(restoredClip).toBeVisible();
   await restoredClip.click();
-  await expect(page.getByRole('dialog', { name: 'MIDI piano roll' }).locator('[data-midi-note]')).toHaveCount(1);
+  const restoredDialog = page.getByRole('dialog', { name: 'MIDI piano roll' });
+  await expect(restoredDialog.locator('[data-midi-note]')).toHaveCount(1);
+  await restoredDialog.getByRole('button', { name: 'Done' }).click();
+  await page.evaluate(() => {
+    const state = window as Window & { __camMidiOscillatorCount?: number };
+    state.__camMidiOscillatorCount = 0;
+    const original = AudioContext.prototype.createOscillator;
+    AudioContext.prototype.createOscillator = function () {
+      state.__camMidiOscillatorCount = (state.__camMidiOscillatorCount ?? 0) + 1;
+      return original.call(this);
+    };
+  });
+  const play = page.getByRole('button', { name: 'Play Studio arrangement' });
+  await expect(play).toBeEnabled();
+  await play.click();
+  await expect.poll(() => page.evaluate(() => (window as Window & { __camMidiOscillatorCount?: number }).__camMidiOscillatorCount ?? 0)).toBeGreaterThan(0);
+  const stop = page.getByRole('button', { name: 'Stop Studio arrangement' });
+  await stop.click();
+  await expect(stop).toBeDisabled();
 });
