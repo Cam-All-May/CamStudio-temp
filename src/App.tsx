@@ -14,6 +14,7 @@ import NewProjectDialog from '@/components/features/NewProjectDialog';
 import ExportDialog from '@/components/features/ExportDialog';
 import CommandPalette from '@/components/features/CommandPalette';
 import HelpDialog from '@/components/features/HelpDialog';
+import AssetPreviewDock from '@/components/features/AssetPreviewDock';
 const Home=lazy(()=>import('@/pages/Home')),Studio=lazy(()=>import('@/pages/Studio')),Record=lazy(()=>import('@/pages/Record')),Vocals=lazy(()=>import('@/pages/Vocals')),Mixer=lazy(()=>import('@/pages/Mixer')),Effects=lazy(()=>import('@/pages/Effects')),Library=lazy(()=>import('@/pages/Library')),Bridge=lazy(()=>import('@/pages/Bridge')),Settings=lazy(()=>import('@/pages/Settings')),NotFound=lazy(()=>import('@/pages/NotFound'));
 export default function App(){
  const s=useSession(),a=useAppActions(),location=useLocation(),reduceMotion=useReducedMotion();
@@ -47,6 +48,7 @@ export default function App(){
      </Suspense>
     </motion.main>
    </AnimatePresence>
+   <AssetPreviewDock />
    <MobileTabBar onAction={a.onAction}/>
   </div>
   <input type="file" multiple accept="audio/*,.wav,.mp3,.flac,.m4a,.ogg,.webm" className="hidden" ref={a.audioInput} onChange={e=>{if(e.target.files)void s.importFiles(e.target.files);e.target.value='';}}/>

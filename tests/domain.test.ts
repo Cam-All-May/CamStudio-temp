@@ -6,6 +6,7 @@ import { chainSchema, presetSchema, projectSchema } from '@/lib/validations';
 import { dbToGain, safeName } from '@/lib/utils';
 import { encodeWav } from '@/lib/audio/wav';
 import { scopePlaybackProject } from '@/lib/audio/engine';
+import { getPlaybackDuration, isAssetPreviewOwner } from '@/lib/audio/preview';
 
 describe('CAM project and preset contracts', () => {
   it('validates all factory presets and distinct chains', () => {
@@ -85,5 +86,23 @@ describe('workspace playback ownership', () => {
   it('rejects an empty or unrelated playback scope', () => {
     const project=makeProject('Empty playback fixture');
     assert.throws(()=>scopePlaybackProject(project,{owner:'fx',label:'FX audition',trackIds:['missing']}),/No audio clips/);
+  });
+});
+
+
+describe('persistent asset preview contracts', () => {
+  it('recognizes only non-empty asset playback owners', () => {
+    assert.equal(isAssetPreviewOwner('asset:source-1'), true);
+    assert.equal(isAssetPreviewOwner('asset:'), false);
+    assert.equal(isAssetPreviewOwner('studio'), false);
+  });
+  it('derives preview duration from the final clip boundary', () => {
+    const project = makeProject('Preview duration fixture');
+    project.clips = [
+      { id: 'a', trackId: project.tracks[0].id, assetId: 'asset-a', name: 'A', start: 0, offset: 0, duration: 2, gain: 0, fadeIn: 0, fadeOut: 0, locked: true },
+      { id: 'b', trackId: project.tracks[0].id, assetId: 'asset-b', name: 'B', start: 3, offset: 0, duration: 4, gain: 0, fadeIn: 0, fadeOut: 0, locked: true },
+    ];
+    assert.equal(getPlaybackDuration(project), 7);
+    assert.equal(getPlaybackDuration(null), 0);
   });
 });

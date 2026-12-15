@@ -1,10 +1,20 @@
-## Release candidate 0.1.0-beta.25 — 15 December 2026
+## Release candidate 0.1.0-beta.26 — 15 December 2026
+
+- Scope: persistent asset-preview dock across routes, shared-engine pause/resume/stop/seek controls and explicit confirmation before replacing another active playback source.
+- No second AudioContext/audio engine, media duplication, project schema change, CAMX change or automatic upload.
+- PENDING: source CI, responsive browser acceptance, source-to-mirror synchronization, Cloudflare Workers Build and live bundle verification.
+- NOT RUN: physical devices, real audio/MIDI hardware and human listening acceptance.
+
+## Production release 0.1.0-beta.25 — 15 December 2026
 
 - Scope: selectable timeline snap grid (1 Bar, 1/2 Bar, 1 Beat, 1/2 Beat, 1/4 Beat, Free), calculated from project BPM and time signature and applied to clip dragging and keyboard nudging.
 - Runtime changes are limited to the timeline interaction layer and a pure snap-interval helper. No audio engine, recording, project schema, IndexedDB or CAMX changes.
 - Regression tests cover tempo/meter conversion, 3/4 and 6/8 timing, invalid-input fallback, nearest-grid behavior and free movement. Playwright acceptance verifies the visible snap selector, all six options and Free-mode selection.
-- PENDING: source CI and responsive acceptance on the exact release commit.
-- PENDING: exact SHA fast-forward sync to Classic4440/CamStudio and Cloudflare Workers Build/live bundle verification.
+- PASS: canonical source CI run [#111](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49567769282) — TypeScript, ESLint, unit tests, production build, release metadata and responsive Playwright acceptance.
+- PASS: exact source commit `71065b09ef6c5ca9bfc03be1f51c3d43f82fd87a` synchronized to Classic4440/CamStudio:main; both main refs match.
+- PASS: Cloudflare Workers Build `5c86860b-f707-41d1-af34-97e2cb922879`.
+- PASS: Worker `camstudio` version 94 (`5a8897c2-54d0-4af3-ab6b-aa46696c7c47`), deployment `85806205-f06e-4caf-9c87-f742da4b4d5e`, 100% traffic.
+- PASS: live HTML/JavaScript/CSS smoke; served JavaScript contains `0.1.0-beta.25`.
 - NOT RUN: physical Android/iOS, actual Windows scaling/input, tablet rotation, external MIDI/audio hardware, screen-reader review and human audio acceptance.
 
 # CAM Studio — build ledger

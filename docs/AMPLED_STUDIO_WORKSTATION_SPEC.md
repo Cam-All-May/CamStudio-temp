@@ -2,7 +2,7 @@
 
 **Status:** Product specification and implementation baseline  
 **Reference:** Ampled Studio desktop workspace screenshot and supplied feature breakdown, 15 December 2026  
-**Application baseline:** 0.1.0-beta.24  
+**Application baseline:** 0.1.0-beta.25 (verified production release; next feature candidate beta.26)  
 **Purpose:** Evolve CAM Studio's own workstation. Do not clone Ampled Studio or replace CAM Studio's identity, audio engine, project format, navigation model or established workflows.
 
 ## 1. Product outcome

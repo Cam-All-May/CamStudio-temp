@@ -2,7 +2,7 @@
 
 **Status:** Product transition plan; design and engineering specification, not shipped functionality  
 **References:** User-provided Ampled Studio and Veena Studio feature breakdowns, 15 December 2026  
-**Application baseline:** 0.1.0-beta.24  
+**Application baseline:** 0.1.0-beta.25 (verified production release; next feature candidate beta.26)  
 **Companion specification:** [Organised workstation and feature evolution](./AMPLED_STUDIO_WORKSTATION_SPEC.md)
 
 ## 1. Product decision
