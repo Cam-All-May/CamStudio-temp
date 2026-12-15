@@ -1,4 +1,4 @@
-import type { Project,Clip,MidiClip,MidiNote } from '@/types/project';
+import type { Project,Clip,MidiNote } from '@/types/project';
 import { getAsset } from '@/lib/storage';
 import { trackGraph,type TrackGraph } from '@/lib/audio/graph';
 import { dbToGain } from '@/lib/utils';
