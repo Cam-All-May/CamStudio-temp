@@ -113,5 +113,16 @@ A green Playwright result must never be represented as completion of these manua
 - Verify that the New Project action opens the existing project dialog and that navigation remains keyboard-accessible.
 - Safe-area padding is applied to the bottom tab bar; reduced-transparency and reduced-motion preferences remain respected.
 
-- On phone widths, the floating Play/Pause and Export controls remain visible above the bottom navigation, while New Project remains centered in the tab bar and Save remains in the header.
+- On phone widths, the floating Play/Pause and Export controls remain visible above the bottom navigation, while New Project remains centered in the tab bar. This beta.21 action placement was superseded in beta.24: Save and Export moved into the mobile thumb-zone action dock.
 - The mobile playback action uses the existing audio engine and must not request microphone access; it is disabled during recording or preparation.
+
+
+## Beta.24 responsive workstation acceptance — 15 December 2026
+
+- PASS: canonical source CI run [#102](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49543861342) — **31/31 Playwright tests** passed in Chromium.
+- The route/viewport matrix covers all ten workspace routes and 15 viewport profiles: 320×640, 360×800, 390×844, 430×932, 683×768, 768×1024, 911×768, 1024×768, 1366×768, 1920×1080, 2560×1440, 3440×1440, 5120×2880, 844×390 and 932×430.
+- Mobile acceptance checks the fixed transport above the safe-area-aware bottom navigation, editable BPM, Play/Save/Export action dock and minimum 44px action heights.
+- Desktop acceptance checks the bottom-right Play/Save/Export dock, sticky frosted transport below the project header, and absence of the removed header Export action.
+- Home and Mixer acceptance checks the dashboard grid and independently scrollable project, track and master panels.
+- Dependency audit in the responsive job reported zero vulnerabilities. TypeScript, ESLint, unit tests, production build, artifact smoke, offline-worker and release metadata gates also passed on the same commit.
+- Manual physical Android/iOS, actual Windows scaling, tablet rotation, full assistive-technology review and real audio hardware remain NOT RUN. These are not inferred from viewport emulation.

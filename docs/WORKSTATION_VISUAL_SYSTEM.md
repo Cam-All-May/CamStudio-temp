@@ -76,4 +76,4 @@ A green CI run is not a substitute for these physical-device and human acceptanc
 - The mobile tab bar uses theme-derived frosted glass with a solid-surface fallback for reduced-transparency preferences and safe-area inset padding.
 - Save remains available in the sticky project header; New is always reachable from the bottom thumb zone. Audio playback/recording controls retain their existing route-specific ownership.
 
-- Mobile quick actions pin Play/Pause and Export above the tab bar; New Project remains the raised center action and Save remains in the sticky header. These controls reuse existing project/audio/export flows and do not add a second audio engine.
+- Historical beta.21 quick-action placement exposed Play/Pause and Export above the tab bar while Save remained in the header. Beta.24 supersedes this placement with Play, Save and Export in the mobile thumb-zone dock and a matching desktop bottom action dock; all actions reuse existing project/audio/export flows.

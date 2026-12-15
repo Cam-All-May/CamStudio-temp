@@ -39,7 +39,7 @@
 - CI evidence: [CAM Studio CI run #99](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49117741761).
 - NOT RUN: physical Android/iOS, real Windows display scaling, tablet rotation, screen-reader review and hardware/audio acceptance. Browser viewport coverage is not a substitute for device testing.
 
-## 0.1.0-beta.20 — 13 December 2026
+## 0.1.0-beta.20 — 13 December 2026 (candidate, superseded)
 
 ### Mobile workstation interactions and short-screen layouts
 - Add a touch-first mobile track/clip inspector bottom sheet with accessible dialog semantics and safe-area padding.

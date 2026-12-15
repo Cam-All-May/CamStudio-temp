@@ -1,13 +1,23 @@
 # CAM Studio — remaining product gaps and acceptance plan
 
+## Current production release verification — beta.24 (15 December 2026)
+
+- [x] Canonical source CI: TypeScript, ESLint, unit tests, production build, artifact/offline-worker smoke and release metadata passed on exact commit `28d012140a94ddc55682c17b5237b4f35ce23ee3` (run [#102](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49543861342)).
+- [x] Responsive Chromium acceptance: 31/31 tests; 15 viewport profiles and ten workspace routes.
+- [x] Dependency audit: zero vulnerabilities at the configured low severity threshold.
+- [x] Source and production mirror `main` refs match; history was reconciled by fast-forward, preserving the 20 beta.24 commits.
+- [x] Cloudflare Worker `camstudio` version 90, deployment `308453ea-88ab-44fe-a775-5447020ee65d`, 100% traffic; live beta.24 HTML/JS/CSS bundle verified.
+- [ ] Physical Android/iOS, actual Windows scaling/input, tablet rotation, screen-reader/full keyboard traversal, real microphone/device switching, latency and human listening acceptance.
+
+
 ## Release position
 
 CAM Studio is a functional local-first browser studio foundation. It is not yet a complete professional DAW and must not be marketed internally as full master-spec completion. The current codebase deliberately labels unavailable processors and deferred routing instead of exposing fake controls.
 
 ## Must-pass release gate
 
-- [ ] GitHub Actions: TypeScript, ESLint, unit tests and production Vite build.
-- [ ] Cloudflare direct build/deploy with `wrangler.jsonc`.
+- [x] GitHub Actions: TypeScript, ESLint, unit tests, production Vite build, artifact smoke, offline worker, release metadata and responsive Playwright suite (beta.24 run #102).
+- [x] Cloudflare Workers Builds production deployment from `Classic4440/CamStudio:main`; beta.24 Worker version 90 and live bundle verified.
 - [ ] Sign-up, email confirmation (if enabled), sign-in, token refresh and sign-out.
 - [ ] RLS owner CRUD and cross-account denial on every CAM Studio table.
 - [ ] Private Storage upload/download and cross-account denial.
@@ -91,7 +101,7 @@ Never mark a capability complete because a control exists or a build compiles. A
 - [ ] Verify on the user's target Windows/Android browsers and audio devices.
 - [ ] Add a rendered-export preview through the same source arbiter.
 
-- Playback-scope domain tests and production build passed on commit `b3a578d` (GitHub Actions run `46371470761`). Browser-level audio isolation and device tests remain open; latest Cloudflare deployment is not verified.
+- Playback-scope domain tests and production build passed on commit `b3a578d` (GitHub Actions run `46371470761`). Browser-level audio isolation and device tests remain open; the beta.24 production deployment (Worker version 90) is verified; browser-level audio isolation and physical-device tests remain open.
 
 
 ### Live recording wave and Android app — 6 December 2026

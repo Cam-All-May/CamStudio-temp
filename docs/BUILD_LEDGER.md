@@ -1,10 +1,22 @@
 # CAM Studio — build ledger
 
-## Release candidate 0.1.0-beta.20 — 13 December 2026
+## Production release 0.1.0-beta.24 — 14 December 2026 (verified 15 December 2026)
 
-- Scope: touch-first Studio inspector, timeline touch targets, mobile-tab keyboard navigation, short-landscape shell fit, dynamic build label and Windows scaling/landscape acceptance, including coarse-pointer phone landscape.
-- No audio engine, recording, DSP, project persistence, vocal preset or CAMX behavior is intentionally changed.
-- PENDING: source CI, responsive/inspector tests, exact production mirror synchronization, Cloudflare build and live smoke.
+- Scope: Apple HIG responsive workstation controls — sticky desktop transport, mobile transport and editable BPM in the safe-area-aware thumb zone, mobile and desktop Play/Save/Export action docks, 44×44px interaction targets, and independently scrollable Home/Mixer dashboard panels.
+- Runtime code commit: `5ed3569335b191bd9032f81188f67dfea2ebdf2e`; final production mirror head after the release-evidence documentation commit: `28d012140a94ddc55682c17b5237b4f35ce23ee3`.
+- PASS: canonical source CI run [#102](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49543861342) on the exact final SHA — TypeScript, ESLint, unit tests, production build, artifact smoke, offline-worker check and release metadata.
+- PASS: Playwright Chromium — 31/31 tests across ten workspace routes and 15 viewport profiles (320px phone through 5120px 5K, including short landscape and Windows scaling approximations).
+- PASS: `npm audit --audit-level=low` — zero vulnerabilities.
+- PASS: history reconciliation — source `main` fast-forwarded to the existing mirror `main`; all 20 mirror commits were preserved. Both repositories now point to `28d012140a94ddc55682c17b5237b4f35ce23ee3`.
+- PASS: Cloudflare Worker `camstudio`, version 90 (`519535bb-0056-4041-af5d-3efd6038ee3f`), deployment `308453ea-88ab-44fe-a775-5447020ee65d`, 100% traffic.
+- PASS: live production HTML, JavaScript and CSS returned HTTP 200; the JavaScript bundle contains `0.1.0-beta.24`.
+- NOT RUN: physical Android/iOS, actual Windows display scaling/input, tablet rotation, full screen-reader review, real microphone/device switching, monitoring latency and human audio acceptance.
+
+## Historical candidate 0.1.0-beta.20 — 13 December 2026 (superseded)
+
+- Scope: touch-first Studio inspector, timeline touch targets, mobile-tab keyboard navigation, short-landscape shell fit, dynamic build label and Windows scaling/landscape acceptance.
+- This candidate was not independently promoted to production. Its responsive interaction work was carried forward into subsequent workstation releases and is covered by the beta.24 acceptance suite.
+- No separate beta.20 deployment or independent production verification is claimed.
 
 ## Production release 0.1.0-beta.19 — 13 December 2026
 

@@ -2,7 +2,7 @@
 
 A local-first React/Vite browser studio for real source import, dry compressed microphone capture, non-destructive multitrack editing, native vocal effects, 52 authored starting chains, stereo PCM WAV rendering and portable CAMX backup/restore.
 
-**Current production release: 0.1.0-beta.19.** Beta.19 is live on `camstudio.uwon.workers.dev` (Worker version 81, 100% traffic). Source CI run 49089483512 passed all required jobs, including 18/18 Chromium tests, and npm audit reported zero vulnerabilities. The unused direct `crypto-js` dependency is removed from the manifest and lockfile after a 150-file source scan found no application references. Physical device, audio hardware, Windows scaling and full manual accessibility checks remain separate acceptance gates. See [beta.19 release evidence](docs/RELEASE_READINESS_BETA19.md), [beta.18 visual-system evidence](docs/RELEASE_READINESS_BETA18.md), [unified workstation visual system](docs/WORKSTATION_VISUAL_SYSTEM.md), [responsive acceptance details](docs/RESPONSIVE_ACCEPTANCE.md) and [dependency maintenance audit](docs/DEPENDENCY_MAINTENANCE.md). **Beta.20 candidate:** touch-first Studio inspector, short-landscape shell fit, Windows scaling approximations and keyboard-accessible mobile tabs are under validation; not yet promoted.
+**Current production release: 0.1.0-beta.24 (verified 15 December 2026).** Worker `camstudio` version 90 is receiving 100% of production traffic. The canonical source CI run [#102](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49543861342) passed TypeScript, ESLint, unit tests, production build, artifact/offline-worker checks, release metadata, dependency audit and **31/31 Chromium Playwright tests**. Source and production mirror both point to `28d012140a94ddc55682c17b5237b4f35ce23ee3`; the 20 existing beta.24 mirror commits were preserved by a fast-forward reconciliation. The live HTML, JavaScript and CSS assets returned HTTP 200 and the served JavaScript contains `0.1.0-beta.24`. Physical Android/iOS, actual Windows display scaling, tablet rotation, full screen-reader review and real audio-hardware acceptance remain separate NOT RUN gates. See [the changelog](docs/CHANGELOG.md), [build ledger](docs/BUILD_LEDGER.md), [responsive acceptance](docs/RESPONSIVE_ACCEPTANCE.md), [workstation visual system](docs/WORKSTATION_VISUAL_SYSTEM.md) and [remaining product gaps](docs/RELEASE_GAPS.md).
 ## Start
 
 Open Studio → import a short supported audio source → Play. Record → arm one track → Record (a live wave moves behind the panel; tap its "Wave" tag to switch style) → Stop & keep dry take. Vocals → select track → enable Audio for native EQ response → edit or load a preset. Save writes metadata locally. Settings provides optional email authentication and manual cloud snapshots when configured. Bridge exports a verified-source CAMX archive; save it outside browser storage and test restore.
@@ -12,16 +12,18 @@ Open Studio → import a short supported audio source → Play. Record → arm o
 ## Checks in an exported workspace
 
 - `npx tsc -p cam.typecheck.json`
-- `npx eslint src tests --config eslint.config.mjs`
+- `npx eslint src tests e2e playwright.config.ts --config eslint.config.mjs`
 - `node --test scripts/run-tests.mjs` (Node 22; built-in test runner with the existing Vite TypeScript loader)
 - `npx vite build` (also writes `dist/sw.js`, the offline worker)
 - `npm run smoke:build` (validates the built app entry, referenced assets, manifest, favicon and offline worker)
 - Settings → Run local self-tests; then run the manual microphone/speaker/WAV/CAMX checklist.
 
-Use the platform-generated package/lockfile; no protected package source was edited. The test suite requires no Vitest dependency: Node's built-in runner uses Vite to load the TypeScript source and `@/` aliases. GitHub Actions in ClassicBrandCo/CamStudio runs typecheck, lint, unit tests, production build and release-spec validation. A successful push to main fast-forward-syncs the exact tested commit to Classic4440/CamStudio. The source sync disables the mirror repository's GitHub Actions workflows before the production push, so ClassicBrandCo alone consumes GitHub Actions minutes. Cloudflare Workers Builds watches Classic4440/CamStudio and owns production build/deployment; GitHub Actions does not deploy to Cloudflare. After mirror sync, the source workflow waits for the Worker and validates the live HTML, versioned JavaScript bundle and CSS response. HTTPS and microphone permission are required. Browser storage may be evicted; external backups remain necessary.
+Use the platform-generated package/lockfile; no protected package source was edited. The test suite requires no Vitest dependency: Node's built-in runner uses Vite to load the TypeScript source and `@/` aliases. GitHub Actions in ClassicBrandCo/CamStudio runs typecheck, lint, unit tests, production build and release-spec validation. A successful push to main fast-forward-syncs the exact tested commit to Classic4440/CamStudio. Mirror workflow jobs are guarded by repository identity, so ClassicBrandCo remains the only repository that runs the canonical verification jobs. Cloudflare Workers Builds watches Classic4440/CamStudio and owns production build/deployment; GitHub Actions does not deploy to Cloudflare. After mirror sync, the source workflow waits for the Worker and validates the live HTML, versioned JavaScript bundle and CSS response. HTTPS and microphone permission are required. Browser storage may be evicted; external backups remain necessary.
 
 ## Handover
 
+- [Agent instructions](AGENTS.md)
+- [System map](SYSTEM_MAP.md)
 - [Unified workstation visual system, tokens, breakpoints and device acceptance](docs/WORKSTATION_VISUAL_SYSTEM.md)
 - [Architecture, workflow, tokens, audio graph, schema, full preset catalogue, export/backup/deployment guides](docs/ARCHITECTURE.md)
 - [Build ledger, acceptance evidence, unrun tests and known limitations](docs/BUILD_LEDGER.md)
