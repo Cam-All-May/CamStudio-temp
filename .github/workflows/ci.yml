@@ -124,7 +124,7 @@ jobs:
           const base = process.env.EVENT_NAME === 'pull_request' ? process.env.BASE_SHA : process.env.BEFORE_SHA;
           if (base && !/^0+$/.test(base)) {
             const changed = execFileSync('git', ['diff', '--name-only', base + '...HEAD'], { encoding: 'utf8' }).trim().split(/\r?\n/).filter(Boolean);
-            const runtimeChanged = changed.filter((path) => !(path.startsWith('.github/workflows/') || path.startsWith('docs/') || path.startsWith('tests/') || path.startsWith('e2e/') || path === 'README.md' || path === 'playwright.config.ts' || path === 'cam.e2e.typecheck.json'));
+            const runtimeChanged = changed.filter((path) => !(path.startsWith('.github/workflows/') || path.startsWith('docs/') || path.startsWith('tests/') || path.startsWith('e2e/') || path === 'README.md' || path === 'AGENTS.md' || path === 'SYSTEM_MAP.md' || path === 'playwright.config.ts' || path === 'cam.e2e.typecheck.json'));
             if (runtimeChanged.length === 0) {
               console.log('Workflow, test and documentation-only change; no application runtime version bump is required.');
               process.exit(0);
