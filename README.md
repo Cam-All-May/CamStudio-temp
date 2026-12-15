@@ -35,6 +35,7 @@ Use the platform-generated package/lockfile; no protected package source was edi
 - [Shared ecosystem domains, identity boundaries and Supabase Auth redirect configuration](docs/SHARED_ECOSYSTEM_AUTH.md)
 - [Known gaps and verification gate](docs/RELEASE_GAPS.md)
 - [DAW reference research, evidence labels and brick plan](docs/DAW_REFERENCE_RESEARCH.md)
+- [UI/UX transition audit and beta.28 plan](docs/UI_UX_TRANSITION_AUDIT.md)
 
 No external samples, artist presets, mandatory models, automatic audio uploads, paid AI dependency or fabricated cloud state. Unimplemented processors and routing are marked unavailable rather than exposed as fake controls.
 

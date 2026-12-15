@@ -2,6 +2,7 @@
 
 ### DAW reference research
 - Add `docs/DAW_REFERENCE_RESEARCH.md`: evidence-labelled research on how Amped Studio and Veena work (browser-side audio engine, bridge-based VST, cloud for accounts/AI), corrections to the owner-supplied feature breakdowns, a free-tier cost model for Cloudflare Workers and Workers AI, keep/adapt/build/skip decisions and a numbered brick plan corrected for the shipped beta.27 MIDI foundation.
+- Add `docs/UI_UX_TRANSITION_AUDIT.md`: read-only source audit of the desktop and mobile shell against the workstation spec, with a proposed beta.28 scope ("Shell coherence"), test plan and decisions requested. Findings are labelled CONFIRMED or VERIFY; nothing was run in a browser.
 - Link the document from `README.md` and `AI_COPRODUCER_WORKSTATION_ROADMAP.md`; update the roadmap baseline to beta.27 and note that "Ampled" means Amped Studio.
 
 ### Verification

@@ -1,6 +1,6 @@
 ## Documentation change — 16 December 2026 (application version unchanged: 0.1.0-beta.27)
 
-- Scope: add `docs/DAW_REFERENCE_RESEARCH.md`; update `README.md` handover list, `docs/AI_COPRODUCER_WORKSTATION_ROADMAP.md` baseline and cross-link, and `docs/CHANGELOG.md`. No runtime, dependency, asset, lockfile or build-output change.
+- Scope: add `docs/UI_UX_TRANSITION_AUDIT.md` (second docs-only commit, 16 December); add `docs/DAW_REFERENCE_RESEARCH.md`; update `README.md` handover list, `docs/AI_COPRODUCER_WORKSTATION_ROADMAP.md` baseline and cross-link, and `docs/CHANGELOG.md`. No runtime, dependency, asset, lockfile or build-output change.
 - PENDING: source CI run number and exact commit SHA, source-to-mirror sync, Cloudflare Workers Build and Worker version (a docs-only deployment may advance the Worker version without changing the app version).
 - NOT RUN: runtime behavior (none changed); physical devices, real audio/MIDI hardware and human listening acceptance.
 
