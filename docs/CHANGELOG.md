@@ -1,3 +1,16 @@
+## 0.1.0-beta.27 — 15 December 2026
+
+### MIDI data-model foundation
+- Add a typed, beat-relative MIDI clip and note-event contract alongside existing audio clips; existing audio clip semantics remain unchanged.
+- Add strict validation for MIDI pitch, velocity, channel, event count, timing and clip boundaries.
+- Add immutable note create, quantize, move, resize, velocity-edit, replace and delete operations.
+- Normalize legacy version-one projects that omit MIDI data to an empty MIDI clip collection while retaining project format version 1.
+- Scope: data model and domain operations only. Piano-roll UI, instrument voice synthesis, transport scheduling, MIDI hardware input and CAMX browser round-trip acceptance are not implemented in this step.
+
+### Verification
+- PENDING: source CI, TypeScript, ESLint, unit tests, production build and responsive acceptance.
+- NOT RUN: instrument playback, MIDI hardware, piano-roll UI, CAMX browser round-trip, physical devices and human listening acceptance.
+
 ## 0.1.0-beta.26 — 15 December 2026
 
 ### Persistent source-preview dock
@@ -8,7 +21,8 @@
 - Preserve local-only source ownership; no automatic upload, sample-pack catalogue, licensing claims or project schema changes.
 
 ### Verification
-- PENDING: source CI, responsive browser acceptance, exact source-to-mirror sync, Cloudflare Workers Build and live bundle verification.
+- PASS: canonical source CI run #120; TypeScript, ESLint, unit tests, production build, artifact smoke, offline-worker check, release metadata and responsive Playwright acceptance.
+- PASS: exact source commit synchronized to Classic4440/CamStudio:main; Cloudflare Worker version 95 received 100% production traffic and live bundle verification passed.
 - NOT RUN: physical Android/iOS, real Windows scaling/input, tablet rotation, external audio/MIDI hardware and human listening acceptance.
 
 ## 0.1.0-beta.25 — 15 December 2026

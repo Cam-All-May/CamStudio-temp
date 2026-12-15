@@ -1,13 +1,13 @@
 # CAM Studio — remaining product gaps and acceptance plan
 
-## Current production release verification — beta.25 (15 December 2026)
+## Current production release verification — beta.26 (15 December 2026)
 
-- [x] Canonical source CI run [#111](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49567769282) on exact source commit `71065b09ef6c5ca9bfc03be1f51c3d43f82fd87a`: TypeScript, ESLint, unit tests, production build, release metadata and responsive Playwright acceptance.
+- [x] Canonical source CI run [ #120](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49580744572) on exact source commit `ddd4a186ca84c66902bb10f7bdcd183616b1efc4`: TypeScript, ESLint, unit tests, production build, release metadata and responsive Playwright acceptance.
 - [x] Exact source SHA synchronized fast-forward-only to Classic4440/CamStudio:main; source and production mirror main refs match.
-- [x] Cloudflare Workers Build `5c86860b-f707-41d1-af34-97e2cb922879` succeeded from the Classic4440 main push.
-- [x] Worker `camstudio` version 94 (`5a8897c2-54d0-4af3-ab6b-aa46696c7c47`), deployment `85806205-f06e-4caf-9c87-f742da4b4d5e`, 100% traffic.
-- [x] Live beta.25 HTML, JavaScript and CSS bundle verified; release workflow confirmed the served JavaScript contains `0.1.0-beta.25`.
-- [ ] Beta.26 persistent source-preview dock: source CI, responsive browser acceptance, mirror sync and Cloudflare/live bundle verification.
+- [x] Cloudflare live-bundle verification succeeded in the source-to-mirror release job.
+- [x] Worker `camstudio` version 95 (`c4249e9a-41fd-4417-af66-088fce38a809`), deployment `91952264-6c9c-45d5-a770-2c40d1f6a835`, 100% traffic.
+- [x] Live beta.26 HTML, JavaScript and CSS bundle verified by the source-to-mirror release job.
+- [ ] Beta.27 MIDI piano-roll UI, instrument voice engine, transport scheduler, MIDI file import/export and CAMX round-trip acceptance.
 - [ ] Physical Android/iOS, actual Windows scaling/input, tablet rotation, screen-reader/full keyboard traversal, real microphone/device switching, latency and human listening acceptance.
 
 ## Release position

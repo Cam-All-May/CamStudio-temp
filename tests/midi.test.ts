@@ -1,0 +1,57 @@
+import { describe,it } from 'node:test';
+import assert from 'node:assert/strict';
+import { makeProject } from '@/constants/defaults';
+import { midiClipSchema,projectSchema } from '@/lib/validations';
+import { createMidiClip,createMidiNote,moveMidiNote,resizeMidiNote,setMidiVelocity,quantizeBeat,replaceMidiNote,removeMidiNote } from '@/lib/midi/model';
+
+describe('MIDI event model',()=>{
+  it('quantizes beats without allowing negative positions',()=>{
+    assert.equal(quantizeBeat(1.12,.25),1);
+    assert.equal(quantizeBeat(1.14,.25),1.25);
+    assert.equal(quantizeBeat(-.2,.25),0);
+    assert.throws(()=>quantizeBeat(1,0),/positive/);
+  });
+  it('creates bounded notes and rejects invalid MIDI data',()=>{
+    const n=createMidiNote(60,0,1,100,0);
+    assert.equal(n.pitch,60);assert.equal(n.velocity,100);
+    assert.throws(()=>createMidiNote(128,0,1),/pitch/);
+    assert.throws(()=>createMidiNote(60,-1,1),/start/);
+    assert.throws(()=>createMidiNote(60,0,0),/duration/);
+    assert.throws(()=>createMidiNote(60,0,1,0),/velocity/);
+    assert.throws(()=>createMidiNote(60,0,1,100,16),/channel/);
+  });
+  it('moves, resizes and changes velocity without mutating the source note',()=>{
+    const n=createMidiNote(60,1,1,90);
+    const moved=moveMidiNote(n,{startBeat:2,pitch:64},8);
+    const resized=resizeMidiNote(moved,2,8);
+    const louder=setMidiVelocity(resized,112);
+    assert.equal(n.startBeat,1);assert.equal(n.pitch,60);
+    assert.equal(moved.pitch,64);assert.equal(resized.durationBeats,2);assert.equal(louder.velocity,112);
+    assert.throws(()=>moveMidiNote(n,{startBeat:8},8),/inside/);
+    assert.throws(()=>resizeMidiNote(n,8,8),/inside/);
+  });
+  it('adds, replaces and removes events immutably',()=>{
+    const clip=createMidiClip('00000000-0000-4000-8000-000000000001');
+    const a=createMidiNote(60,0,1),b=createMidiNote(64,1,1);
+    const withA=replaceMidiNote(clip,a),withB=replaceMidiNote(withA,b),changed=replaceMidiNote(withB,{...a,velocity:70});
+    assert.equal(withA.notes.length,1);assert.equal(withB.notes.length,2);assert.equal(changed.notes[0].velocity,70);
+    assert.equal(removeMidiNote(changed,a.id).notes.length,1);
+    assert.throws(()=>replaceMidiNote(clip,createMidiNote(60,16,1)),/boundary/);
+  });
+  it('validates clip bounds, channels, velocity and note counts',()=>{
+    const clip=createMidiClip('00000000-0000-4000-8000-000000000001');
+    const note=createMidiNote(60,0,1);
+    assert.equal(midiClipSchema.safeParse({...clip,notes:[note]}).success,true);
+    assert.equal(midiClipSchema.safeParse({...clip,notes:[{...note,pitch:128}]}).success,false);
+    assert.equal(midiClipSchema.safeParse({...clip,notes:[{...note,velocity:0}]}).success,false);
+    assert.equal(midiClipSchema.safeParse({...clip,notes:[{...note,channel:16}]}).success,false);
+    assert.equal(midiClipSchema.safeParse({...clip,notes:[{...note,startBeat:16}]}).success,false);
+  });
+  it('loads legacy version-one projects without a MIDI field',()=>{
+    const project=makeProject('Legacy project');delete (project as Partial<typeof project>).midiClips;
+    const parsed=projectSchema.parse(project);
+    assert.deepEqual(parsed.midiClips,[]);
+    const withMidi={...parsed,midiClips:[createMidiClip(parsed.tracks[0].id)]};
+    assert.equal(projectSchema.parse(withMidi).midiClips.length,1);
+  });
+});
