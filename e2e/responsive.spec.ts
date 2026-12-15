@@ -437,7 +437,7 @@ test('MIDI piano roll creates a note and preserves it after reload', async ({ pa
   await dialog.getByRole('button', { name: 'Done' }).click();
   const midiClip = page.getByRole('button', { name: /MIDI 01 · 1/ });
   await expect(midiClip).toBeVisible();
-  await expect(page.getByText('Saved locally', { exact: true })).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByRole('main').getByText('Saved locally', { exact: true })).toBeVisible({ timeout: 10_000 });
   await page.reload();
   const restoredClip = page.getByRole('button', { name: /MIDI 01 · 1/ });
   await expect(restoredClip).toBeVisible();
