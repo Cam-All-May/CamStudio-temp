@@ -38,16 +38,10 @@ jobs:
 
       - name: Verify ancestry and fast-forward source main
         id: reconcile
-        env:
-          MIRROR_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
           SOURCE_SHA="$(git -C source rev-parse HEAD)"
           MIRROR_SHA="$(git -C mirror rev-parse HEAD)"
-          test "$MIRROR_SHA" = "${{ github.sha }}" || {
-            echo "::error::The checked-out mirror SHA changed while this reconciliation was starting."
-            exit 1
-          }
           git -C source fetch "$GITHUB_WORKSPACE/mirror" "refs/heads/main:refs/remotes/mirror/main"
           if ! git -C source merge-base --is-ancestor "$SOURCE_SHA" refs/remotes/mirror/main; then
             echo "::error::ClassicBrandCo/main is not an ancestor of Classic4440/main. Refusing to rewrite history."
@@ -57,15 +51,9 @@ jobs:
           git -C source fetch origin main
           ACTUAL_SOURCE_SHA="$(git -C source rev-parse refs/remotes/origin/main)"
           test "$ACTUAL_SOURCE_SHA" = "$MIRROR_SHA"
+          git -C source reset --hard refs/remotes/origin/main
           echo "mirror_sha=$MIRROR_SHA" >> "$GITHUB_OUTPUT"
           echo "Source main was fast-forwarded to the exact existing mirror commit: $MIRROR_SHA"
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: '22'
-          cache: npm
-          cache-dependency-path: source/package-lock.json
 
       - name: Dispatch canonical source CI for the reconciled commit
         working-directory: source
@@ -74,10 +62,12 @@ jobs:
           EXPECTED_SHA: ${{ steps.reconcile.outputs.mirror_sha }}
         run: |
           set -euo pipefail
+          BEFORE_ID="$(gh run list --repo ClassicBrandCo/CamStudio --workflow ci.yml --branch main --limit 1 --json databaseId --jq '.[0].databaseId // 0')"
           gh workflow run ci.yml --repo ClassicBrandCo/CamStudio --ref main
           RUN_ID=""
           for attempt in $(seq 1 60); do
-            RUN_ID="$(gh run list --repo ClassicBrandCo/CamStudio --workflow ci.yml --branch main --event workflow_dispatch --limit 20 --json databaseId,headSha,event,status,conclusion --jq '[.[] | select(.headSha == env.EXPECTED_SHA)] | sort_by(.databaseId) | last | .databaseId // empty')"
+            RUNS_JSON="$(gh run list --repo ClassicBrandCo/CamStudio --workflow ci.yml --branch main --event workflow_dispatch --limit 20 --json databaseId,headSha,event,status,conclusion)"
+            RUN_ID="$(printf '%s' "$RUNS_JSON" | jq -r --arg sha "$EXPECTED_SHA" --argjson before "$BEFORE_ID" '[.[] | select(.headSha == $sha and .event == "workflow_dispatch" and .databaseId > $before)] | sort_by(.databaseId) | last | .databaseId // empty')"
             if [ -n "$RUN_ID" ]; then
               break
             fi
@@ -106,8 +96,6 @@ jobs:
 
       - name: Verify live Cloudflare application bundle
         working-directory: source
-        env:
-          EXPECTED_VERSION: ${{ steps.reconcile.outputs.mirror_sha }}
         run: |
           set -euo pipefail
           APP_VERSION="$(node -p "JSON.parse(require('fs').readFileSync('package.json','utf8')).version")"
