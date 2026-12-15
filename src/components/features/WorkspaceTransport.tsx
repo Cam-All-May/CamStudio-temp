@@ -4,8 +4,8 @@ import { toast } from 'sonner';
 import { engine } from '@/lib/audio/engine';
 import type { PlaybackIntent } from '@/lib/audio/engine';
 import type { Project } from '@/types/project';
-interface Props { workspace:string; label:string; project:Project|null; trackIds?:string[]; clipIds?:string[]; startAt?:number; normalizeClipStart?:boolean; compact?:boolean }
-export default function WorkspaceTransport({workspace,label,project,trackIds,clipIds,startAt,normalizeClipStart=false,compact=false}:Props){
+interface Props { workspace:string; label:string; project:Project|null; trackIds?:string[]; clipIds?:string[]; startAt?:number; normalizeClipStart?:boolean; compact?:boolean; confirmReplace?:boolean }
+export default function WorkspaceTransport({workspace,label,project,trackIds,clipIds,startAt,normalizeClipStart=false,compact=false,confirmReplace=false}:Props){
  const [snapshot,setSnapshot]=useState({state:engine.state,owner:engine.playbackOwner});
  useEffect(()=>engine.subscribe(()=>setSnapshot({state:engine.state,owner:engine.playbackOwner})),[]);
  const owned=snapshot.owner===workspace,playing=owned&&snapshot.state==='PLAYING',preparing=owned&&snapshot.state==='PREPARING',paused=owned&&snapshot.state==='PAUSED';

@@ -10,5 +10,5 @@ export default function AudioPreview({asset}:{asset:Asset}){
   const clip:Clip={id:uid(),trackId:track.id,assetId:asset.id,name:asset.name,start:0,offset:0,duration:asset.duration,gain:0,fadeIn:0,fadeOut:0,locked:true};
   return{...p,name:asset.name,tracks:[track],clips:[clip],assetIds:[asset.id],loop:{enabled:false,start:0,end:asset.duration}};
  },[asset.id,asset.name,asset.duration]);
- return <WorkspaceTransport workspace={'asset:'+asset.id} label={'Source preview · '+asset.name} project={project} startAt={0} normalizeClipStart compact/>;
+ return <WorkspaceTransport workspace={'asset:'+asset.id} label={'Source preview · '+asset.name} project={project} startAt={0} normalizeClipStart compact confirmReplace/>;
 }
