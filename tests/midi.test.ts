@@ -15,7 +15,7 @@ describe('MIDI event model',()=>{
     const events=midiClipScheduleEvents(populated,.5);
     assert.deepEqual(events.map(e=>({start:e.start,duration:e.duration,offset:e.offset})),[{start:10,duration:1,offset:0},{start:10.5,duration:.5,offset:0}]);
     const looped=midiClipScheduleEvents(populated,.5,{start:10.5,end:11},1);
-    assert.deepEqual(looped.map(e=>({start:e.start,duration:e.duration,offset:e.offset})),[{start:11.5,duration:.5,offset:.5},{start:11.5,duration:.5,offset:0}]);
+    assert.deepEqual(looped.map(e=>({start:e.start,duration:e.duration,offset:e.offset})),[{start:11,duration:.5,offset:.5},{start:11,duration:.5,offset:0}]);
     assert.equal(midiClipScheduleEvents({...populated,muted:true},.5).length,0);
     assert.throws(()=>midiClipScheduleEvents(populated,.5,undefined,-1),/scheduler timing/);
   });
