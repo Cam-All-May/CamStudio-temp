@@ -1,4 +1,6 @@
 
+import { expect, test } from '@playwright/test';
+
 function createPreviewWav(seconds = 8): Buffer {
   const sampleRate = 8000;
   const frames = sampleRate * seconds;
@@ -19,7 +21,8 @@ function createPreviewWav(seconds = 8): Buffer {
   for (let i = 0; i < frames; i += 1) wav.writeInt16LE(Math.round(Math.sin((2 * Math.PI * 220 * i) / sampleRate) * 12000), 44 + i * 2);
   return wav;
 }
-import { expect, test } from '@playwright/test';
+
+
 
 const viewports = [
   { name: 'minimum phone', width: 320, height: 640 },
