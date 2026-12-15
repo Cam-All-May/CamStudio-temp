@@ -5,7 +5,8 @@
 - PASS: run #127 on `ec2e014572614a0f8bbaf5c0428d3b8d22f4f377` — TypeScript, ESLint, unit tests, production build, artifact smoke, offline worker, release metadata and responsive browser acceptance.
 - PASS: run #128 on `72e8d8b6a64900d49a4ddfe0519461ed0c2c1a36` — TypeScript, ESLint, unit tests, production build, artifact smoke, offline worker, release metadata and responsive browser acceptance.
 - PASS: run #131 on `ede0bed78e031db2c11426f771ddc91b86091938` — 61 unit tests and 34 Playwright tests, including MIDI clip/note creation and local save/reload.
-- PENDING: latest-head CI for MIDI-only Studio transport enablement and browser verification of actual oscillator creation/stop.
+- PASS: run #133 on `32f682ad04e63e249bcec3c8510d45eb20d6370e` — TypeScript, ESLint, 61 unit tests, production build, artifact smoke, offline worker, release metadata and 34 Playwright tests, including MIDI-only transport, oscillator creation and Stop-to-idle.
+- PENDING: final documentation-head CI and release promotion gates.
 - NOT RUN: MIDI hardware input, MIDI file import/export, selectable instruments, drum sequencer, sampler, physical devices and human listening acceptance. Not production.
 
 ## Production release 0.1.0-beta.26 — 15 December 2026

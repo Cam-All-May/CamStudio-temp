@@ -13,7 +13,8 @@
 - PASS: initial feature CI run [#127](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49598696465) on commit `ec2e014572614a0f8bbaf5c0428d3b8d22f4f377`.
 - PASS: scheduler integration CI run [#128](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49600526824) on commit `72e8d8b6a64900d49a4ddfe0519461ed0c2c1a36`.
 - PASS: loop-cycle/muted-scope unit tests and MIDI create/save/reload Playwright acceptance in run [#131](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49602854351) on commit `ede0bed78e031db2c11426f771ddc91b86091938` (61 unit tests; 34 Playwright tests).
-- PENDING: latest-head CI for MIDI-only transport enablement and browser verification that playback creates oscillator voices and Stop returns the workspace to idle.
+- PASS: MIDI-only Studio transport, browser oscillator creation during arrangement playback and Stop-to-idle acceptance in run [#133](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49604168200) on commit `32f682ad04e63e249bcec3c8510d45eb20d6370e` (34 Playwright tests passed).
+- PENDING: final documentation-head CI and release promotion gates.
 - NOT RUN: physical Android/iOS, actual Windows scaling/input, tablet rotation, external MIDI/audio hardware, screen-reader audit and human listening acceptance.
 
 ## 0.1.0-beta.26 — 15 December 2026

@@ -11,7 +11,8 @@
 - [x] Basic piano-roll creation/edit/delete UI and MIDI clip regions in the arrangement.
 - [x] Shared-engine oscillator note voices, MIDI-only playback and tempo/time-signature-aware loop scheduling; final loop and persistence acceptance is still pending.
 - [x] Browser acceptance for MIDI note creation and local save/reload — run #131, 34 Playwright tests.
-- [ ] Browser acceptance for MIDI-only Studio transport enablement, actual oscillator creation/stop, seek/loop boundaries and overlapping voices on the latest candidate commit.
+- [x] Browser acceptance for MIDI-only Studio transport enablement, actual oscillator creation during playback and Stop-to-idle — run #133, 34 Playwright tests.
+- [ ] Further audio acceptance: seek/loop boundaries, overlapping voices, velocity response and human listening across target devices.
 - [ ] Standard MIDI File import/export, hardware MIDI input, selectable instruments, drum sequencer and sampler.
 - [ ] Physical Android/iOS, actual Windows scaling/input, tablet rotation, screen-reader/full keyboard traversal, real microphone/device switching, latency and human listening acceptance.
 
