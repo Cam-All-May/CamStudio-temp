@@ -2,16 +2,13 @@
 
 ## Current production release verification — beta.25 (15 December 2026)
 
-- [x] Canonical source CI: TypeScript, ESLint, unit tests, production build, artifact/offline-worker smoke and release metadata passed on exact commit `28d012140a94ddc55682c17b5237b4f35ce23ee3` (run [#102](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49543861342)).
-- [x] Responsive Chromium acceptance: 31/31 tests; 15 viewport profiles and ten workspace routes.
-- [x] Dependency audit: zero vulnerabilities at the configured low severity threshold.
-- [x] Source and production mirror `main` refs match; history was reconciled by fast-forward, preserving the 20 beta.24 commits.
-- [x] Cloudflare Worker `camstudio` version 90, deployment `308453ea-88ab-44fe-a775-5447020ee65d`, 100% traffic; live beta.24 HTML/JS/CSS bundle verified.
-- [x] Beta.25 source CI run #111, responsive Playwright acceptance, exact source-to-mirror sync and Cloudflare/live bundle verification (Worker version 94, 100% traffic).
+- [x] Canonical source CI run [#111](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49567769282) on exact source commit `71065b09ef6c5ca9bfc03be1f51c3d43f82fd87a`: TypeScript, ESLint, unit tests, production build, release metadata and responsive Playwright acceptance.
+- [x] Exact source SHA synchronized fast-forward-only to Classic4440/CamStudio:main; source and production mirror main refs match.
+- [x] Cloudflare Workers Build `5c86860b-f707-41d1-af34-97e2cb922879` succeeded from the Classic4440 main push.
+- [x] Worker `camstudio` version 94 (`5a8897c2-54d0-4af3-ab6b-aa46696c7c47`), deployment `85806205-f06e-4caf-9c87-f742da4b4d5e`, 100% traffic.
+- [x] Live beta.25 HTML, JavaScript and CSS bundle verified; release workflow confirmed the served JavaScript contains `0.1.0-beta.25`.
 - [ ] Beta.26 persistent source-preview dock: source CI, responsive browser acceptance, mirror sync and Cloudflare/live bundle verification.
-- [ ] Beta.26 persistent preview candidate CI, source-to-mirror sync and Cloudflare/live bundle verification.
 - [ ] Physical Android/iOS, actual Windows scaling/input, tablet rotation, screen-reader/full keyboard traversal, real microphone/device switching, latency and human listening acceptance.
-
 
 ## Release position
 
