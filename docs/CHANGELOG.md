@@ -1,3 +1,15 @@
+## 0.1.0-beta.25 — 15 December 2026
+
+### Timeline snap-grid controls
+- Replace the fixed sixteenth-note snap toggle with a selectable grid: 1 Bar, 1/2 Bar, 1 Beat, 1/2 Beat, 1/4 Beat, or Free.
+- Calculate grid intervals from the active project tempo and time signature, including compound meters.
+- Apply the selected grid consistently to pointer-based clip movement and keyboard nudging.
+- Preserve free movement when snapping is disabled; no audio engine, recording, project schema or CAMX format changes.
+
+### Verification
+- PENDING: canonical source CI, responsive browser acceptance, source-to-mirror synchronization, Cloudflare Workers Build and live bundle verification.
+- NOT RUN: physical Android/iOS, real Windows display scaling, tablet rotation, external MIDI/audio hardware and human audio acceptance.
+
 ## 0.1.0-beta.24 — 14 December 2026
 
 ### Apple HIG responsive workstation controls
