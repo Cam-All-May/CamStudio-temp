@@ -18,6 +18,7 @@ export function getSnapInterval(
     case 'beat': return beatSeconds;
     case 'half-beat': return beatSeconds / 2;
     case 'quarter-beat': return beatSeconds / 4;
+    default: return beatSeconds / 4;
   }
 }
 
