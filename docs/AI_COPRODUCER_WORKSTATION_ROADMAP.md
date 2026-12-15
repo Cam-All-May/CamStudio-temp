@@ -2,7 +2,7 @@
 
 **Status:** Product transition plan; design and engineering specification, not shipped functionality  
 **References:** User-provided Ampled Studio and Veena Studio feature breakdowns, 15 December 2026  
-**Application baseline:** 0.1.0-beta.25 (verified production release; next feature candidate beta.26)  
+**Application baseline:** 0.1.0-beta.27  
 **Companion specification:** [Organised workstation and feature evolution](./AMPLED_STUDIO_WORKSTATION_SPEC.md)
 
 ## 1. Product decision
@@ -23,11 +23,17 @@ The Ampled specification already maps the first reference onto CAMStudio's codeb
 
 ## 3. CAMStudio baseline and non-negotiable constraints
 
-Current documented baseline: CAMStudio 0.1.0-beta.24; React 18, TypeScript, Vite, Tailwind, browser Web Audio API, MediaRecorder, IndexedDB, optional explicit Supabase snapshots and Cloudflare Workers static assets.
+Current documented baseline: CAMStudio 0.1.0-beta.27; React 18, TypeScript, Vite, Tailwind, browser Web Audio API, MediaRecorder, IndexedDB, optional explicit Supabase snapshots and Cloudflare Workers static assets.
 
-Existing product areas include Home, Studio/Edit, Record, Vocals, Mixer, FX, Library, Bridge and Settings. Existing capabilities include multitrack audio arrangement, non-destructive clip operations, dry microphone capture and recovery, track gain/pan/mute/solo/arm, native EQ/compressor/saturation/delay/reverb, vocal-chain presets, project asset browsing, WAV rendering and CAMX backup/restore.
+Existing product areas include Home, Studio/Edit, Record, Vocals, Mixer, FX, Library, Bridge and Settings. Existing capabilities include multitrack audio arrangement, non-destructive clip operations, dry microphone capture and recovery, track gain/pan/mute/solo/arm, native EQ/compressor/saturation/delay/reverb, vocal-chain presets, project asset browsing, WAV rendering, CAMX backup/restore, a backward-compatible MIDI clip/note model, a basic piano roll and oscillator-backed MIDI-only playback through the shared engine.
 
-Known architectural gaps include MIDI project entities and editing, buses/sends/returns, automation, a full master insert graph, and advanced processors. Do not describe these as implemented.
+Known gaps after beta.27 include Standard MIDI File import/export, direct drag/resize and multi-note piano-roll editing, selectable instrument presets, Web MIDI input/output, drum sequencing, sampler pads, CoProducer, buses/sends/returns, automation, a full master insert graph and advanced processors. Do not describe these as implemented.
+
+### Beta.27 implementation status
+
+- Shipped: validated beat-relative MIDI clips/notes, immutable note operations, 16-beat piano roll with snap and numeric editing, MIDI arrangement regions, oscillator-backed note scheduling, MIDI-only Studio transport, local save/reload and browser playback/stop acceptance.
+- Still missing: direct pointer/touch note movement and resizing, multi-note editing, instrument selection and parameter state, Standard MIDI File I/O, Web MIDI device capture, drum sequencer and sampler.
+- CoProducer has not shipped. The roadmap's typed-command, approval, preview, provenance and undo rules remain design requirements, not existing runtime behavior.
 
 ### Invariants
 
@@ -229,13 +235,15 @@ Real-time collaboration is a later-stage feature, not an early dependency. It re
 
 **Exit:** auditioning never hijacks arrangement playback unexpectedly; assets remain portable and non-destructive.
 
-### Phase 3 — MIDI engine and editor foundation (P2)
-- Approve project schema/migration and CAMX compatibility.
-- Implement MIDI event model, scheduler and import/export.
-- Build piano roll and basic instrument playback.
-- Add MIDI input where supported.
+### Phase 3 — complete MIDI engine and editor foundation (P2)
+- Preserve the beta.27 MIDI model, scheduler and legacy-project compatibility.
+- Add Standard MIDI File import/export with tempo, time-signature, channel and note round-trip tests.
+- Add direct pointer/touch note move, resize, multi-select, velocity-lane editing and keyboard commands.
+- Add versioned instrument identity and bounded synth parameter state to MIDI clips/tracks.
+- Add Web MIDI input/output only where supported, with explicit permission, hot-plug handling and a mouse/touch fallback.
+- Verify CAMX v1 round-trip for all MIDI data and imported asset references.
 
-**Exit:** user-authored MIDI clips can be created, edited, saved, restored and exported independently of AI.
+**Exit:** user-authored and imported MIDI clips can be created, edited, saved, restored, played through selectable instruments and exported independently of AI.
 
 ### Phase 4 — beat maker and instrument library (P2)
 - Implement step sequencer as an editor over MIDI.

@@ -15,7 +15,8 @@
 - PASS: loop-cycle/muted-scope unit tests and MIDI create/save/reload Playwright acceptance in run [#131](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49602854351) on commit `ede0bed78e031db2c11426f771ddc91b86091938` (61 unit tests; 34 Playwright tests).
 - PASS: MIDI-only Studio transport, browser oscillator creation during arrangement playback and Stop-to-idle acceptance in run [#133](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49604168200) on commit `32f682ad04e63e249bcec3c8510d45eb20d6370e` (34 Playwright tests passed).
 - PASS: final main-branch CI run [#135](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49605750872) on merge commit `8194f31687b20f456999a83fa496513453b94410` — all CI jobs passed; exact SHA fast-forward-synced to Classic4440/CamStudio:main.
-- PASS: Cloudflare Workers Build `e3038ad5-c835-4893-9431-74bcb7b94a8f` deployed the same commit; Worker `camstudio` version 96 (`e8955d9c-baf6-4f63-b448-2837ac2446fc`), deployment `dd4a05a8-e31a-4461-b31b-5745d6c6520e`, 100% traffic. Live beta.27 HTML, JavaScript and CSS version checks passed.
+- PASS: Cloudflare Workers Build `e3038ad5-c835-4893-9431-74bcb7b94a8f` deployed the beta.27 code merge; Worker version 96, 100% traffic.
+- PASS: documentation closeout commit `219f794a6af807fade911acb0c883105201e6205` was also mirrored and deployed by Workers Build `adbb503f-c901-42d8-9764-ec9624776919`; Worker version 97 (`676f1ff0-2592-4ade-a43d-e364addc6aac`), deployment `be9d0d7b-8f8d-49f5-97a2-6ad7f3918e5c`, 100% traffic. The app remains `0.1.0-beta.27`.
 - NOT RUN: physical Android/iOS, actual Windows scaling/input, tablet rotation, external MIDI/audio hardware, screen-reader audit and human listening acceptance.
 
 ## 0.1.0-beta.26 — 15 December 2026

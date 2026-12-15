@@ -2,7 +2,7 @@
 
 **Status:** Product specification and implementation baseline  
 **Reference:** Ampled Studio desktop workspace screenshot and supplied feature breakdown, 15 December 2026  
-**Application baseline:** 0.1.0-beta.25 (verified production release; next feature candidate beta.26)  
+**Application baseline:** 0.1.0-beta.27  
 **Purpose:** Evolve CAM Studio's own workstation. Do not clone Ampled Studio or replace CAM Studio's identity, audio engine, project format, navigation model or established workflows.
 
 ## 1. Product outcome
@@ -321,7 +321,7 @@ These are engine/data-model projects, not UI-only additions:
 
 ## 7. Feature status and delivery priorities
 
-Status reflects documented beta.24 architecture and release gaps, not assumptions based on the reference screenshot.
+Status reflects the beta.27 production code and release gaps, not assumptions based on the reference screenshot.
 
 | Feature group | Existing status | Priority / next action |
 |---|---|---|
@@ -343,7 +343,7 @@ Status reflects documented beta.24 architecture and release gaps, not assumption
 | Master insert chain | Not implemented | P2: engine graph and offline parity first |
 | Buses / sends / returns | Not implemented | P3: graph/data-model project |
 | Automation lanes | Not implemented | P3: typed automation engine project |
-| MIDI piano roll and MIDI file I/O | Not implemented | P3: MIDI architecture project |
+| MIDI clip model, basic piano roll and oscillator playback | Implemented in beta.27; no SMF I/O, drag/resize, selectable instruments or hardware input | P2: complete editable MIDI and instrument foundation |
 | Advanced dynamics, pitch, restoration, modulation | Unavailable | P3: processor-by-processor implementation and validation |
 | External VST folder scanning | Not a browser-native feature | Do not imitate desktop path setting |
 | Cloud preset sync | Not implemented | Later, only with schema/RLS/security design |
@@ -401,7 +401,7 @@ Priority definitions:
 **Exit:** editing actions preserve source media, undo state and CAMX portability.
 
 ### Phase 5 — foundational DAW systems (P3)
-- MIDI data model, piano roll, scheduling and MIDI import/export.
+- Complete the beta.27 MIDI foundation with Standard MIDI File I/O, direct note editing, selectable instruments and Web MIDI where supported.
 - Bus/send/return graph and routing UI.
 - Automation lanes and deterministic offline rendering.
 - Advanced processors and measured performance budgets.
@@ -512,7 +512,7 @@ A phase is complete only when:
 **This specification is a product plan, not evidence that future capabilities have shipped.**
 
 
-## 13. Source-code spot audit — 15 December 2026
+## 13. Source-code spot audit — baseline superseded by beta.27
 
 The following source files were inspected on the beta.24 main baseline. This is a targeted implementation review, not a claim that every interaction has been manually exercised.
 
@@ -541,3 +541,10 @@ The following source files were inspected on the beta.24 main baseline. This is 
 - The contextual Inspector already supports clip and track modes, including clip renaming and track colour selection. The remaining gap is consistency, richer context actions and a truthful master mode—not creating an inspector from zero.
 - The timeline already has a right-click clip-menu path, snap, zoom, waveform and clip keyboard nudge. Exact menu actions must be inspected before adding duplicate commands.
 - Settings already has a diagnostics section; this plan calls for verified audio-device/latency controls, not a wholesale Settings rewrite.
+
+
+## 14. Beta.27 status update — 15 December 2026
+
+The following MIDI foundation has since shipped in production beta.27: backward-compatible MIDI clip/note entities, strict validation, immutable note editing operations, a basic 16-beat piano roll, arrangement MIDI regions, oscillator-backed scheduling in the shared AudioEngine, MIDI-only Studio transport and browser-verified save/reload/play/stop. The beta.24 source audit above is retained as historical context; it is not the current feature-status table.
+
+Remaining MIDI work: Standard MIDI File import/export, direct pointer/touch note move and resize, multi-note editing, instrument registry and selection, Web MIDI input/output, drum sequencing and sampler. CoProducer remains a design roadmap only.

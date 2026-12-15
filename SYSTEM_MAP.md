@@ -3,7 +3,8 @@
 **Last verified:** 15 December 2026  
 **Source application version:** `0.1.0-beta.27`  
 **Verified production application version:** `0.1.0-beta.27`  
-**Beta.27 release commit:** `8194f31687b20f456999a83fa496513453b94410` (source and production mirror main refs match)
+**Beta.27 release commit:** `8194f31687b20f456999a83fa496513453b94410`  
+**Latest source/mirror head:** `219f794a6af807fade911acb0c883105201e6205` (release documentation closeout; source and mirror refs match)
 
 ## 1. Repository and deployment topology
 
@@ -21,7 +22,7 @@ ClassicBrandCo/CamStudio:main
 - Production mirror: `Classic4440/CamStudio`.
 - Sync direction: source → mirror only. The source workflow uses `CLASSIC4440_SYNC_TOKEN` to push the exact CI-approved SHA. It refuses non-fast-forward mirror updates.
 - Cloudflare deployment owner: Workers Builds connected to the production mirror's `main`. GitHub Actions does not deploy directly to Cloudflare.
-- Beta.27 production verification (15 December): Worker version 96, version ID `e8955d9c-baf6-4f63-b448-2837ac2446fc`, deployment ID `dd4a05a8-e31a-4461-b31b-5745d6c6520e`, 100% traffic. Workers Build `e3038ad5-c835-4893-9431-74bcb7b94a8f` succeeded from the exact Classic4440 main merge commit; the source workflow verified the live beta.27 JavaScript/CSS bundle.
+- Beta.27 production verification (15 December): Initial beta.27 code deployment: Worker version 96, version ID `e8955d9c-baf6-4f63-b448-2837ac2446fc`, deployment ID `dd4a05a8-e31a-4461-b31b-5745d6c6520e`. Documentation closeout: Worker version 97, version ID `676f1ff0-2592-4ade-a43d-e364addc6aac`, deployment ID `be9d0d7b-8f8d-49f5-97a2-6ad7f3918e5c`, 100% traffic. Workers Build `adbb503f-c901-42d8-9764-ec9624776919` succeeded from the exact Classic4440 main documentation commit; the source workflow verified the live beta.27 bundle.
 - The beta.24 source/mirror history was reconciled on 15 December by fast-forwarding source `main` to the existing mirror head. All 20 mirror commits were preserved. Subsequent documentation-only commits are transferred through the same source-to-mirror CI gate; inspect both live `main` refs for the current shared head.
 
 ## 2. Runtime stack

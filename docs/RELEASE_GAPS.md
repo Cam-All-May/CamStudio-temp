@@ -5,7 +5,7 @@
 - [x] Canonical main CI run [#135](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49605750872) on exact merge commit `8194f31687b20f456999a83fa496513453b94410`: TypeScript, ESLint, 61 unit tests, production build, artifact smoke, offline worker, release metadata and 34 Playwright tests.
 - [x] Exact merge SHA synchronized fast-forward-only to Classic4440/CamStudio:main; source and production mirror main refs match.
 - [x] Cloudflare Workers Build `e3038ad5-c835-4893-9431-74bcb7b94a8f` succeeded from Classic4440/CamStudio:main.
-- [x] Worker `camstudio` version 96 (`e8955d9c-baf6-4f63-b448-2837ac2446fc`), deployment `dd4a05a8-e31a-4461-b31b-5745d6c6520e`, 100% traffic.
+- [x] Initial beta.27 Worker version 96, followed by documentation closeout Worker version 97 (`676f1ff0-2592-4ade-a43d-e364addc6aac`), deployment `be9d0d7b-8f8d-49f5-97a2-6ad7f3918e5c`, 100% traffic.
 - [x] Live beta.27 HTML, JavaScript and CSS bundle verified by the source-to-mirror release job.
 - [x] Beta.27 MIDI clip/note schema, strict validation, immutable edit model and legacy project normalization.
 - [x] Basic piano-roll creation/edit/delete UI and MIDI clip regions in the arrangement.
@@ -22,8 +22,8 @@ CAM Studio is a functional local-first browser studio foundation. It is not yet 
 
 ## Must-pass release gate
 
-- [x] GitHub Actions: TypeScript, ESLint, unit tests, production Vite build, artifact smoke, offline worker, release metadata and responsive Playwright suite (beta.24 run #102).
-- [x] Cloudflare Workers Builds production deployment from `Classic4440/CamStudio:main`; beta.24 Worker version 90 and live bundle verified.
+- [x] GitHub Actions main CI run #136 on documentation closeout head `219f794a6af807fade911acb0c883105201e6205`: TypeScript, ESLint, 61 unit tests, production build, artifact smoke, offline worker, release metadata, 34 Playwright tests, mirror sync and live deployment verification.
+- [x] Cloudflare Workers Builds production deployment from `Classic4440/CamStudio:main`; beta.27 app version deployed as Worker version 97 and live bundle verified.
 - [ ] Sign-up, email confirmation (if enabled), sign-in, token refresh and sign-out.
 - [ ] RLS owner CRUD and cross-account denial on every CAM Studio table.
 - [ ] Private Storage upload/download and cross-account denial.

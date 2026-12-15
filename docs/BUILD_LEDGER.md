@@ -8,8 +8,8 @@
 - PASS: run #133 on `32f682ad04e63e249bcec3c8510d45eb20d6370e` — TypeScript, ESLint, 61 unit tests, production build, artifact smoke, offline worker, release metadata and 34 Playwright tests, including MIDI-only transport, oscillator creation and Stop-to-idle.
 - PASS: final main-branch CI run #135 on merge commit `8194f31687b20f456999a83fa496513453b94410` — TypeScript, ESLint, 61 unit tests, production build, artifact smoke, offline worker, release metadata, 34 Playwright tests and mirror/live-deployment verification all passed.
 - PASS: exact merge commit fast-forward-synced to `Classic4440/CamStudio:main`; source and mirror main refs match.
-- PASS: Cloudflare Workers Build `e3038ad5-c835-4893-9431-74bcb7b94a8f` from Classic4440/CamStudio:main; Worker `camstudio` version 96, version ID `e8955d9c-baf6-4f63-b448-2837ac2446fc`, deployment ID `dd4a05a8-e31a-4461-b31b-5745d6c6520e`, 100% traffic. Live index, JavaScript and CSS assets served beta.27.
-- NOT RUN: MIDI hardware input, MIDI file import/export, selectable instruments, drum sequencer, sampler, physical devices and human listening acceptance. Not production.
+- PASS: initial beta.27 Workers Build `e3038ad5-c835-4893-9431-74bcb7b94a8f` deployed Worker version 96; the subsequent documentation-only closeout build `adbb503f-c901-42d8-9764-ec9624776919` deployed Worker version 97 (`676f1ff0-2592-4ade-a43d-e364addc6aac`), deployment `be9d0d7b-8f8d-49f5-97a2-6ad7f3918e5c`, 100% traffic. Both builds were triggered from Classic4440/CamStudio:main and verified live.
+- NOT RUN: MIDI hardware input, MIDI file import/export, selectable instruments, drum sequencer, sampler, physical devices and human listening acceptance. These remain deferred acceptance items; beta.27 is production.
 
 ## Production release 0.1.0-beta.26 — 15 December 2026
 
