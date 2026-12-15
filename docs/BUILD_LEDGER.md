@@ -1,3 +1,12 @@
+## Release candidate 0.1.0-beta.25 — 15 December 2026
+
+- Scope: selectable timeline snap grid (1 Bar, 1/2 Bar, 1 Beat, 1/2 Beat, 1/4 Beat, Free), calculated from project BPM and time signature and applied to clip dragging and keyboard nudging.
+- Runtime changes are limited to the timeline interaction layer and a pure snap-interval helper. No audio engine, recording, project schema, IndexedDB or CAMX changes.
+- Regression tests cover tempo/meter conversion, 3/4 and 6/8 timing, invalid-input fallback, nearest-grid behavior and free movement.
+- PENDING: source CI and responsive acceptance on the exact release commit.
+- PENDING: exact SHA fast-forward sync to Classic4440/CamStudio and Cloudflare Workers Build/live bundle verification.
+- NOT RUN: physical Android/iOS, actual Windows scaling/input, tablet rotation, external MIDI/audio hardware, screen-reader review and human audio acceptance.
+
 # CAM Studio — build ledger
 
 ## Production release 0.1.0-beta.24 — 14 December 2026 (verified 15 December 2026)
