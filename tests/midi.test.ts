@@ -2,11 +2,23 @@ import { describe,it } from 'node:test';
 import assert from 'node:assert/strict';
 import { makeProject } from '@/constants/defaults';
 import { midiClipSchema,projectSchema } from '@/lib/validations';
-import { midiBeatSeconds,midiFrequency,midiNoteWindow,midiClipNoteWindow } from '@/lib/audio/midi';
+import { midiBeatSeconds,midiFrequency,midiNoteWindow,midiClipNoteWindow,midiClipScheduleEvents } from '@/lib/audio/midi';
 import { createMidiClip,createMidiNote,moveMidiNote,resizeMidiNote,setMidiVelocity,quantizeBeat,replaceMidiNote,removeMidiNote } from '@/lib/midi/model';
 
 describe('MIDI event model',()=>{
   it('converts MIDI timing and pitch to audio-safe values',()=>{assert.equal(midiBeatSeconds(120,'4/4'),.5);assert.equal(midiBeatSeconds(120,'6/8'),.25);assert.equal(midiFrequency(69),440);assert.deepEqual(midiNoteWindow(1,2,2,4),{start:2,duration:1,offset:1});assert.equal(midiNoteWindow(1,1,3,4),null);assert.deepEqual(midiClipNoteWindow(2,1,10,16,.5),{start:11,duration:.5,offset:0});assert.deepEqual(midiClipNoteWindow(0,2,10,16,.5,10.5,11),{start:10.5,duration:.5,offset:.5});assert.equal(midiClipNoteWindow(0,1,10,16,.5,20,22),null);assert.throws(()=>midiFrequency(128));});
+
+  it('schedules overlapping MIDI notes, clips them to loop bounds and advances loop cycles',()=>{
+    const clip=createMidiClip('00000000-0000-4000-8000-000000000001','Schedule',8,10);
+    const first=createMidiNote(60,0,2),second=createMidiNote(64,1,1);
+    const populated=replaceMidiNote(replaceMidiNote(clip,first),second);
+    const events=midiClipScheduleEvents(populated,.5);
+    assert.deepEqual(events.map(e=>({start:e.start,duration:e.duration,offset:e.offset})),[{start:10,duration:1,offset:0},{start:10.5,duration:.5,offset:0}]);
+    const looped=midiClipScheduleEvents(populated,.5,{start:10.5,end:11},1);
+    assert.deepEqual(looped.map(e=>({start:e.start,duration:e.duration,offset:e.offset})),[{start:11.5,duration:.5,offset:.5},{start:11.5,duration:.5,offset:0}]);
+    assert.equal(midiClipScheduleEvents({...populated,muted:true},.5).length,0);
+    assert.throws(()=>midiClipScheduleEvents(populated,.5,undefined,-1),/scheduler timing/);
+  });
   it('quantizes beats without allowing negative positions',()=>{
     assert.equal(quantizeBeat(1.12,.25),1);assert.equal(quantizeBeat(1.14,.25),1.25);assert.equal(quantizeBeat(-.2,.25),0);assert.throws(()=>quantizeBeat(1,0),/positive/);
   });

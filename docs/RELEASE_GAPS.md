@@ -7,7 +7,11 @@
 - [x] Cloudflare live-bundle verification succeeded in the source-to-mirror release job.
 - [x] Worker `camstudio` version 95 (`c4249e9a-41fd-4417-af66-088fce38a809`), deployment `91952264-6c9c-45d5-a770-2c40d1f6a835`, 100% traffic.
 - [x] Live beta.26 HTML, JavaScript and CSS bundle verified by the source-to-mirror release job.
-- [ ] Beta.27 MIDI piano-roll UI, instrument voice engine, transport scheduler, MIDI file import/export and CAMX round-trip acceptance.
+- [x] Beta.27 MIDI clip/note schema, strict validation, immutable edit model and legacy project normalization.
+- [x] Basic piano-roll creation/edit/delete UI and MIDI clip regions in the arrangement.
+- [x] Shared-engine oscillator note voices, MIDI-only playback and tempo/time-signature-aware loop scheduling; final loop and persistence acceptance is still pending.
+- [ ] Feature-level browser acceptance for note creation, save/reload, seeking, loop boundaries, pause/stop and overlapping voices on the latest candidate commit.
+- [ ] Standard MIDI File import/export, hardware MIDI input, selectable instruments, drum sequencer and sampler.
 - [ ] Physical Android/iOS, actual Windows scaling/input, tablet rotation, screen-reader/full keyboard traversal, real microphone/device switching, latency and human listening acceptance.
 
 ## Release position
@@ -47,7 +51,7 @@ CAM Studio is a functional local-first browser studio foundation. It is not yet 
 - User-created full-chain presets can be saved, updated from a track, imported and exported locally. Dedicated user EQ-curve save/update is not yet implemented.
 
 ## Editing and arrangement
-- No MIDI piano roll or MIDI file import/export.
+- Basic MIDI clip creation and piano-roll editing are now implemented on the beta.27 candidate; note movement/resizing still uses numeric properties rather than direct drag handles. Standard MIDI File import/export and hardware input are not implemented.
 - No sample-accurate automation lanes.
 - Comping is a basic region selection workflow, not a full take-lane crossfade system.
 - Crossfades and precision edge handles require more detailed validation.

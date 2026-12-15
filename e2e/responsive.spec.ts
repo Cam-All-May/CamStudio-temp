@@ -423,3 +423,24 @@ test('Library source preview stays available across workspace navigation', async
   await dock.getByRole('button', { name: 'Stop preview' }).click();
   await expect(dock).toHaveCount(0);
 });
+
+test('MIDI piano roll creates a note and preserves it after reload', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.goto('/studio');
+  await page.getByRole('button', { name: 'Create MIDI clip' }).click();
+  const dialog = page.getByRole('dialog', { name: 'MIDI piano roll' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('[data-midi-note-count]')).toHaveText('0 notes');
+  await dialog.locator('[data-midi-note-grid]').dblclick({ position: { x: 80, y: 100 } });
+  await expect(dialog.locator('[data-midi-note]')).toHaveCount(1);
+  await expect(dialog.locator('[data-midi-note-count]')).toHaveText('1 notes');
+  await dialog.getByRole('button', { name: 'Done' }).click();
+  const midiClip = page.getByRole('button', { name: /MIDI 01 · 1/ });
+  await expect(midiClip).toBeVisible();
+  await expect(page.getByText('Saved locally', { exact: true })).toBeVisible({ timeout: 10_000 });
+  await page.reload();
+  const restoredClip = page.getByRole('button', { name: /MIDI 01 · 1/ });
+  await expect(restoredClip).toBeVisible();
+  await restoredClip.click();
+  await expect(page.getByRole('dialog', { name: 'MIDI piano roll' }).locator('[data-midi-note]')).toHaveCount(1);
+});

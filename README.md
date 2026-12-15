@@ -3,7 +3,7 @@
 A local-first React/Vite browser studio for real source import, dry compressed microphone capture, non-destructive multitrack editing, native vocal effects, 52 authored starting chains, stereo PCM WAV rendering and portable CAMX backup/restore.
 
 **Current production release: 0.1.0-beta.26 (verified 15 December 2026).**  
-**Next release candidate:** 0.1.0-beta.27 — backward-compatible MIDI event model and validation foundation. Piano-roll UI and instrument playback remain in development.  
+**Next release candidate:** 0.1.0-beta.27 — backward-compatible MIDI clips, a basic piano-roll editor, and oscillator-backed MIDI note scheduling through the shared AudioEngine. MIDI hardware input, Standard MIDI File import/export, selectable instruments, drum sequencing, and real-hardware acceptance remain future work.  
 Beta.26 source commit `ddd4a186ca84c66902bb10f7bdcd183616b1efc4` passed canonical GitHub Actions run [#120](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49580744572), synchronized to Classic4440/CamStudio:main at the same SHA, and deployed through Cloudflare Worker `camstudio` version 95 (version ID `c4249e9a-41fd-4417-af66-088fce38a809`, deployment `91952264-6c9c-45d5-a770-2c40d1f6a835`, 100% traffic). The source-to-mirror job's live Cloudflare bundle verification passed. Physical Android/iOS, actual Windows scaling, tablet rotation, full screen-reader review and real audio-hardware acceptance remain separate NOT RUN gates. See [the changelog](docs/CHANGELOG.md), [build ledger](docs/BUILD_LEDGER.md), [responsive acceptance](docs/RESPONSIVE_ACCEPTANCE.md), [workstation visual system](docs/WORKSTATION_VISUAL_SYSTEM.md) and [remaining product gaps](docs/RELEASE_GAPS.md).
 ## Start
 

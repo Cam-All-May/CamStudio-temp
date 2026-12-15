@@ -60,7 +60,8 @@ Responsive breakpoints: phone below 768px; compact tablet rail 768–1023px; des
 
 - `src/types/`: project and domain contracts.
 - `src/constants/`: effect registry, factory presets and static configuration.
-- `src/lib/audio/`: audio graph, engine, scheduling, recording, DSP, render and encoding.
+- `src/lib/audio/`: audio graph, engine, audio/MIDI scheduling, recording, DSP, render and encoding.
+- `src/lib/midi/`: beat-relative MIDI clip/note model and immutable editing operations.
 - `src/lib/storage/`: IndexedDB persistence, media assets, recovery and transfer records.
 - `src/hooks/`: session, application actions, themes and reusable UI state.
 - `src/components/layout/`: shell, sidebar, topbar, transport and navigation.
@@ -73,7 +74,7 @@ Responsive breakpoints: phone below 768px; compact tablet rail 768–1023px; des
 
 ## 5. Audio and persistence data flow
 
-Playback: source Blob → decoded buffer cache → clip gain/fades → ordered native insert chain → track gain → stereo pan → track analyser → master analyser → audio output. The shared engine owns playback sources and scheduling; workspaces request playback through that owner rather than constructing competing engines.
+Playback: source Blob → decoded buffer cache → clip gain/fades → ordered native insert chain → track gain → stereo pan → track analyser → master analyser → audio output. The shared engine owns playback sources and scheduling; workspaces request playback through that owner rather than constructing competing engines. Beat-relative MIDI notes are converted using project tempo/time signature and scheduled as short oscillator voices into the same track graph; stop/pause/seek dispose or rebuild active voices with the shared engine lifecycle.
 
 Recording: explicit user action → microphone permission → MediaRecorder dry stream → periodic recovery journal → stop/finalize/decode/verify → persisted source asset → take track/project save → journal removal. Optional headphone monitoring is a separate path through the armed track chain; the saved recording remains dry.
 
@@ -106,4 +107,4 @@ Other workflows under `.github/workflows/` handle dependency refresh, icon gener
 
 Production beta.26 canonical CI run #120 passed TypeScript, ESLint, unit tests, production build, release metadata and responsive Playwright acceptance on exact commit `ddd4a186ca84c66902bb10f7bdcd183616b1efc4`. The exact SHA is now present on both ClassicBrandCo/CamStudio:main and Classic4440/CamStudio:main. Cloudflare Workers Build `5c86860b-f707-41d1-af34-97e2cb922879` succeeded; Worker version 94 received 100% traffic and the live beta.25 HTML/JavaScript/CSS bundle was verified.
 
-Still separate NOT RUN gates: physical Android/iOS, actual Windows scaling/input, tablet rotation, complete screen-reader and keyboard traversal, measured contrast, physical microphone/device switching, monitoring latency and human listening. Product gaps such as MIDI editing, buses/sends, automation and advanced mastering are tracked in `docs/RELEASE_GAPS.md`; this app must not be described as a complete professional DAW.
+Still separate NOT RUN gates: physical Android/iOS, actual Windows scaling/input, tablet rotation, complete screen-reader and keyboard traversal, measured contrast, physical microphone/device switching, monitoring latency and human listening. Product gaps such as MIDI file I/O, hardware input, selectable instruments, buses/sends, automation and advanced mastering are tracked in `docs/RELEASE_GAPS.md`; this app must not be described as a complete professional DAW.
