@@ -404,6 +404,7 @@ test('Library source preview stays available across workspace navigation', async
   await page.goto('/library');
   await page.locator('input[type="file"][multiple]').setInputFiles({ name: 'preview.wav', mimeType: 'audio/wav', buffer: createPreviewWav() });
   await expect(page.getByText('preview.wav', { exact: true })).toBeVisible();
+  await page.getByText('preview.wav', { exact: true }).click();
   await page.getByRole('button', { name: 'Play Source preview · preview.wav' }).click();
   const dock = page.locator('[data-asset-preview-dock]');
   await expect(dock).toBeVisible();
