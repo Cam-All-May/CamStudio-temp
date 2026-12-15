@@ -1,3 +1,22 @@
+## 0.1.0-beta.27 — 15 December 2026
+
+### Playable MIDI foundation
+- Add a backward-compatible beat-relative MIDI clip and note-event contract alongside existing audio clips, with strict pitch, velocity, channel, timing, event-count and track-reference validation.
+- Add immutable MIDI note creation, quantization, move, resize, velocity, replace and delete operations; legacy version-one projects normalize missing MIDI data to an empty collection.
+- Add a responsive 16-beat piano-roll editor with snap selection, note creation, selection, numeric pitch/start/duration/velocity editing and deletion.
+- Schedule oscillator-backed MIDI note voices through the existing shared AudioEngine track graph, using project tempo and time signature; support MIDI-only sessions, loop-window clipping, seek/restart and voice cleanup through the engine lifecycle.
+- Enable the Studio workspace transport for MIDI-only projects with at least one unmuted note; muted/empty MIDI projects remain unavailable for playback.
+- Keep MIDI data in the native project object so local persistence and CAMX manifest validation retain it; no new media blobs or second audio engine.
+- Remaining scope: mouse drag/resize in the piano roll, selectable instrument/sample voices, MIDI hardware input, Standard MIDI File import/export, drum sequencing and sampler workflows.
+
+### Verification
+- PASS: initial feature CI run [#127](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49598696465) on commit `ec2e014572614a0f8bbaf5c0428d3b8d22f4f377`.
+- PASS: scheduler integration CI run [#128](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49600526824) on commit `72e8d8b6a64900d49a4ddfe0519461ed0c2c1a36`.
+- PASS: loop-cycle/muted-scope unit tests and MIDI create/save/reload Playwright acceptance in run [#131](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49602854351) on commit `ede0bed78e031db2c11426f771ddc91b86091938` (61 unit tests; 34 Playwright tests).
+- PASS: MIDI-only Studio transport, browser oscillator creation during arrangement playback and Stop-to-idle acceptance in run [#133](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49604168200) on commit `32f682ad04e63e249bcec3c8510d45eb20d6370e` (34 Playwright tests passed).
+- PENDING: final documentation-head CI and release promotion gates.
+- NOT RUN: physical Android/iOS, actual Windows scaling/input, tablet rotation, external MIDI/audio hardware, screen-reader audit and human listening acceptance.
+
 ## 0.1.0-beta.26 — 15 December 2026
 
 ### Persistent source-preview dock
@@ -8,7 +27,8 @@
 - Preserve local-only source ownership; no automatic upload, sample-pack catalogue, licensing claims or project schema changes.
 
 ### Verification
-- PENDING: source CI, responsive browser acceptance, exact source-to-mirror sync, Cloudflare Workers Build and live bundle verification.
+- PASS: canonical source CI run #120; TypeScript, ESLint, unit tests, production build, artifact smoke, offline-worker check, release metadata and responsive Playwright acceptance.
+- PASS: exact source commit synchronized to Classic4440/CamStudio:main; Cloudflare Worker version 95 received 100% production traffic and live bundle verification passed.
 - NOT RUN: physical Android/iOS, real Windows scaling/input, tablet rotation, external audio/MIDI hardware and human listening acceptance.
 
 ## 0.1.0-beta.25 — 15 December 2026

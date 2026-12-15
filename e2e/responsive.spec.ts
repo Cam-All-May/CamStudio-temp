@@ -423,3 +423,42 @@ test('Library source preview stays available across workspace navigation', async
   await dock.getByRole('button', { name: 'Stop preview' }).click();
   await expect(dock).toHaveCount(0);
 });
+
+test('MIDI piano roll creates a note and preserves it after reload', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.goto('/studio');
+  await page.getByRole('button', { name: 'Create MIDI clip' }).click();
+  const dialog = page.getByRole('dialog', { name: 'MIDI piano roll' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('[data-midi-note-count]')).toHaveText('0 notes');
+  await dialog.locator('[data-midi-note-grid]').dblclick({ position: { x: 80, y: 100 } });
+  await expect(dialog.locator('[data-midi-note]')).toHaveCount(1);
+  await expect(dialog.locator('[data-midi-note-count]')).toHaveText('1 notes');
+  await dialog.getByRole('button', { name: 'Done' }).click();
+  const midiClip = page.getByRole('button', { name: /MIDI 01 · 1/ });
+  await expect(midiClip).toBeVisible();
+  await expect(page.getByRole('main').getByText('Saved locally', { exact: true })).toBeVisible({ timeout: 10_000 });
+  await page.reload();
+  const restoredClip = page.getByRole('button', { name: /MIDI 01 · 1/ });
+  await expect(restoredClip).toBeVisible();
+  await restoredClip.click();
+  const restoredDialog = page.getByRole('dialog', { name: 'MIDI piano roll' });
+  await expect(restoredDialog.locator('[data-midi-note]')).toHaveCount(1);
+  await restoredDialog.getByRole('button', { name: 'Done' }).click();
+  await page.evaluate(() => {
+    const state = window as Window & { __camMidiOscillatorCount?: number };
+    state.__camMidiOscillatorCount = 0;
+    const original = AudioContext.prototype.createOscillator;
+    AudioContext.prototype.createOscillator = function () {
+      state.__camMidiOscillatorCount = (state.__camMidiOscillatorCount ?? 0) + 1;
+      return original.call(this);
+    };
+  });
+  const play = page.getByRole('button', { name: 'Play Studio arrangement' });
+  await expect(play).toBeEnabled();
+  await play.click();
+  await expect.poll(() => page.evaluate(() => (window as Window & { __camMidiOscillatorCount?: number }).__camMidiOscillatorCount ?? 0)).toBeGreaterThan(0);
+  const stop = page.getByRole('button', { name: 'Stop Studio arrangement' });
+  await stop.click();
+  await expect(stop).toBeDisabled();
+});

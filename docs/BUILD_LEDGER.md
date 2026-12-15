@@ -1,3 +1,23 @@
+## Release candidate 0.1.0-beta.27 — 15 December 2026
+
+- Scope: backward-compatible MIDI clip/note model, strict validation, immutable editing primitives, 16-beat piano roll, oscillator-backed shared-engine note scheduling, MIDI-only playback and tempo/time-signature-aware loop windows.
+- Scheduler correction: the initial playable-MIDI UI candidate exposed a voice scheduler method but did not call it from the transport pump. Commit `72e8d8b6a64900d49a4ddfe0519461ed0c2c1a36` integrated note scheduling and passed source CI run #128.
+- PASS: run #127 on `ec2e014572614a0f8bbaf5c0428d3b8d22f4f377` — TypeScript, ESLint, unit tests, production build, artifact smoke, offline worker, release metadata and responsive browser acceptance.
+- PASS: run #128 on `72e8d8b6a64900d49a4ddfe0519461ed0c2c1a36` — TypeScript, ESLint, unit tests, production build, artifact smoke, offline worker, release metadata and responsive browser acceptance.
+- PASS: run #131 on `ede0bed78e031db2c11426f771ddc91b86091938` — 61 unit tests and 34 Playwright tests, including MIDI clip/note creation and local save/reload.
+- PASS: run #133 on `32f682ad04e63e249bcec3c8510d45eb20d6370e` — TypeScript, ESLint, 61 unit tests, production build, artifact smoke, offline worker, release metadata and 34 Playwright tests, including MIDI-only transport, oscillator creation and Stop-to-idle.
+- PENDING: final documentation-head CI and release promotion gates.
+- NOT RUN: MIDI hardware input, MIDI file import/export, selectable instruments, drum sequencer, sampler, physical devices and human listening acceptance. Not production.
+
+## Production release 0.1.0-beta.26 — 15 December 2026
+
+- Scope: persistent Library source-preview dock with shared AudioEngine pause/resume/stop/seek, route persistence and explicit playback replacement confirmation.
+- PASS: canonical GitHub Actions run #120 on exact source commit `ddd4a186ca84c66902bb10f7bdcd183616b1efc4` — TypeScript, ESLint, unit tests, production build, artifact smoke, offline-worker verification, release metadata and responsive Playwright acceptance.
+- PASS: exact source commit synchronized fast-forward-only to `Classic4440/CamStudio:main`; both main refs match.
+- PASS: source-to-mirror workflow live Cloudflare bundle verification completed successfully.
+- PASS: Worker `camstudio` version 95, ID `c4249e9a-41fd-4417-af66-088fce38a809`, deployment `91952264-6c9c-45d5-a770-2c40d1f6a835`, 100% traffic.
+- NOT RUN: physical Android/iOS, actual Windows scaling/input, tablet rotation, external MIDI/audio hardware and human listening acceptance.
+
 ## Release candidate 0.1.0-beta.26 — 15 December 2026
 
 - Scope: persistent asset-preview dock across routes, shared-engine pause/resume/stop/seek controls and explicit confirmation before replacing another active playback source.

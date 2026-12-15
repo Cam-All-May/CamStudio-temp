@@ -5,7 +5,7 @@ import { FACTORY_PRESETS } from '@/constants/presets';
 import { chainSchema, presetSchema, projectSchema } from '@/lib/validations';
 import { dbToGain, safeName } from '@/lib/utils';
 import { encodeWav } from '@/lib/audio/wav';
-import { scopePlaybackProject } from '@/lib/audio/engine';
+import { scopePlaybackProject,hasPlayableContent } from '@/lib/audio/engine';
 import { getPlaybackDuration, isAssetPreviewOwner } from '@/lib/audio/preview';
 
 describe('CAM project and preset contracts', () => {
@@ -83,9 +83,17 @@ describe('workspace playback ownership', () => {
     assert.equal(scoped.clips[0].start,0);
     assert.deepEqual(source.clips.map(c=>c.id),['clip-a','clip-b'],'source project must not be mutated');
   });
+  it('plays MIDI-only sessions but rejects clips whose only notes are muted', () => {
+    const project=makeProject('MIDI-only playback fixture');
+    const note={id:'00000000-0000-4000-8000-000000000011',pitch:60,startBeat:0,durationBeats:1,velocity:100,channel:0};
+    const clip={id:'00000000-0000-4000-8000-000000000012',trackId:project.tracks[0].id,name:'MIDI',start:0,durationBeats:16,notes:[note],muted:false};
+    const midiOnly={...project,clips:[],midiClips:[clip]};
+    assert.equal(hasPlayableContent(midiOnly),true);assert.equal(scopePlaybackProject(midiOnly,{owner:'studio',label:'MIDI'}).midiClips?.length,1);
+    assert.equal(hasPlayableContent({...midiOnly,midiClips:[{...clip,muted:true}]}),false);assert.throws(()=>scopePlaybackProject({...midiOnly,midiClips:[{...clip,muted:true}]},{owner:'studio',label:'Muted MIDI'}),/No playable audio or MIDI clips/);
+  });
   it('rejects an empty or unrelated playback scope', () => {
     const project=makeProject('Empty playback fixture');
-    assert.throws(()=>scopePlaybackProject(project,{owner:'fx',label:'FX audition',trackIds:['missing']}),/No audio clips/);
+    assert.throws(()=>scopePlaybackProject(project,{owner:'fx',label:'FX audition',trackIds:['missing']}),/No playable audio or MIDI clips/);
   });
 });
 
