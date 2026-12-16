@@ -1,0 +1,39 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import { DEFAULT_SNAP, parseSnapChoice } from '@/lib/timeline/snapPref';
+import { duplicateMidiClip, nudgeMidiClip, removeMidiClip, renameMidiClip } from '@/lib/midi/clipOps';
+import { createMidiClip, createMidiNote, replaceMidiNote } from '@/lib/midi/model';
+
+describe('beta.28 shell helpers', () => {
+  it('parses stored snap values and falls back safely', () => {
+    for (const v of ['bar', 'half-bar', 'beat', 'half-beat', 'quarter-beat', 'off']) assert.equal(parseSnapChoice(v), v);
+    for (const v of [null, undefined, '', 'nonsense', '1/8']) assert.equal(parseSnapChoice(v as string | null), DEFAULT_SNAP);
+  });
+  it('renames a MIDI clip, trims, caps length and ignores blank names', () => {
+    const clip = createMidiClip('t1', 'A', 16, 0);
+    assert.equal(renameMidiClip(clip, '  Hook  ').name, 'Hook');
+    assert.equal(renameMidiClip(clip, '   ').name, 'A');
+    assert.equal(renameMidiClip(clip, 'x'.repeat(300)).name.length, 100);
+  });
+  it('nudges a MIDI clip but never below zero or by a non-finite amount', () => {
+    const clip = createMidiClip('t1', 'A', 16, 1);
+    assert.equal(nudgeMidiClip(clip, 0.5).start, 1.5);
+    assert.equal(nudgeMidiClip(clip, -5).start, 0);
+    assert.equal(nudgeMidiClip(clip, Number.NaN), clip);
+  });
+  it('duplicates a MIDI clip after the original with fresh ids and the same notes', () => {
+    const base = replaceMidiNote(createMidiClip('t1', 'Keys', 8, 2), createMidiNote(60, 0, 1, 90));
+    const copy = duplicateMidiClip(base, 0.5);
+    assert.notEqual(copy.id, base.id);
+    assert.notEqual(copy.notes[0].id, base.notes[0].id);
+    assert.equal(copy.start, 2 + 8 * 0.5);
+    assert.equal(copy.notes[0].pitch, 60);
+    assert.equal(copy.notes[0].velocity, 90);
+    assert.equal(base.notes.length, 1);
+  });
+  it('removes only the requested MIDI clip', () => {
+    const a = createMidiClip('t1', 'A'), b = createMidiClip('t1', 'B');
+    assert.deepEqual(removeMidiClip([a, b], a.id).map(c => c.name), ['B']);
+    assert.equal(removeMidiClip([a], 'missing').length, 1);
+  });
+});

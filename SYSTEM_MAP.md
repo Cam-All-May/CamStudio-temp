@@ -1,7 +1,7 @@
 # CAM Studio — system map
 
 **Last verified:** 15 December 2026  
-**Source application version:** `0.1.0-beta.27`  
+**Source application version:** `0.1.0-beta.28` (release candidate, production verification pending)  
 **Verified production application version:** `0.1.0-beta.27`  
 **Beta.27 release commit:** `8194f31687b20f456999a83fa496513453b94410` (source and production mirror main refs match)
 
@@ -108,3 +108,9 @@ Other workflows under `.github/workflows/` handle dependency refresh, icon gener
 Production beta.26 canonical CI run #120 passed TypeScript, ESLint, unit tests, production build, release metadata and responsive Playwright acceptance on exact commit `ddd4a186ca84c66902bb10f7bdcd183616b1efc4`. The exact SHA is now present on both ClassicBrandCo/CamStudio:main and Classic4440/CamStudio:main. Cloudflare Workers Build `5c86860b-f707-41d1-af34-97e2cb922879` succeeded; Worker version 94 received 100% traffic and the live beta.25 HTML/JavaScript/CSS bundle was verified.
 
 Still separate NOT RUN gates: physical Android/iOS, actual Windows scaling/input, tablet rotation, complete screen-reader and keyboard traversal, measured contrast, physical microphone/device switching, monitoring latency and human listening. Product gaps such as MIDI file I/O, hardware input, selectable instruments, buses/sends, automation and advanced mastering are tracked in `docs/RELEASE_GAPS.md`; this app must not be described as a complete professional DAW.
+
+
+## Shell notes (beta.28)
+- Arrangement track column width is the CSS variable `--track-col` (`src/index.css`): 220 px at 768 px and up, 140 px below. `Timeline.tsx` and `TrackHeader.tsx` read it; do not reintroduce a numeric literal.
+- Transport is `role="toolbar"` (`data-app-transport`); loop and metronome show on all breakpoints.
+- Timeline snap preference lives in `localStorage` key `cam-timeline-snap` (`src/lib/timeline/snapPref.ts`). MIDI clip edits go through `src/lib/midi/clipOps.ts`.

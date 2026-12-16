@@ -424,3 +424,23 @@ button{min-height:44px!important;min-width:44px!important}
   bottom:calc(88px + env(safe-area-inset-bottom));
  }
 }
+
+/* beta.28 shell coherence — all rules scoped to named classes. */
+:root{--track-col:220px}
+@media(max-width:767px){:root{--track-col:140px}}
+.track-col{width:var(--track-col);min-width:var(--track-col)}
+.track-header-compact-hide{display:none}
+@media(min-width:768px){.track-header-compact-hide{display:inline}}
+.phone-only{display:none}
+@media(max-width:767px){
+ .phone-only{display:flex}
+ .track-header{padding-inline:6px!important}
+ .track-header .track-actions{gap:0!important}
+ .transport-label{display:none}
+ .transport-extras{display:flex!important}
+ .app-topbar .project-name-btn span:first-child{max-width:72px}
+}
+.save-dot{width:8px;height:8px;border-radius:9999px;background:hsl(var(--subtle))}
+.save-dot[data-saved="true"]{background:hsl(var(--signal))}
+.midi-clip[aria-pressed="true"]{outline:2px solid hsl(var(--primary));outline-offset:1px}
+@media(forced-colors:active){.midi-clip[aria-pressed="true"]{outline-color:Highlight}}

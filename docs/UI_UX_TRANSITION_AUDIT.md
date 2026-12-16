@@ -1,5 +1,8 @@
 # CAM Studio — UI/UX transition audit and beta.28 plan
 
+> **Status update (16 December 2026, beta.28 candidate):** S1 shipped (`--track-col`, 140 px phone header). S2 shipped (phone Undo/Redo/Loop/Metronome and save dot). S3 shipped as project-menu entries rather than a tab-bar "More" sheet. S4 NOT shipped. S5 partly shipped (select, rename, duplicate, nudge by beat, delete, undo; no drag-move, no MIDI inspector mode). S6 partly shipped (clip menu keyboard support and transport toolbar role; track-header and MIDI context menus not done). S7 shipped for markers (other native prompts remain). S8 partly shipped (snap persisted; loop numeric editing and piano-roll snap sharing not done). Verified by Chromium emulation only; findings in the sections below are the original pre-change audit.
+
+
 **Status:** Read-only source audit plus plan. No runtime change, no app version change.
 **Date:** 16 December 2026
 **Audited:** `ClassicBrandCo/CamStudio:main` at `947b721` (application 0.1.0-beta.27).

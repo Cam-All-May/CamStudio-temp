@@ -1,3 +1,10 @@
+## Release candidate 0.1.0-beta.28 — 16 December 2026
+
+- Scope: phone/tablet/desktop shell coherence (track-column variable and 140 px phone header, phone Undo/Redo/Loop/Metronome and save dot, project-menu access to Vocals/FX/Bridge/Settings, transport toolbar role, MIDI clip select/rename/duplicate/nudge/delete, accessible clip menu, marker dialogs, persisted snap). No audio engine, DSP, schema or dependency change.
+- PASS (local): TypeScript, ESLint, 66 unit tests, 57 Playwright tests (34 existing + 23 new), npm audit (0 vulnerabilities), production build, artifact smoke.
+- PENDING: source CI run number and commit SHA, source-to-mirror sync, Cloudflare Workers Build and Worker version.
+- NOT RUN: physical Android/iOS, Windows scaling, tablet rotation, screen reader, real audio/MIDI hardware, human listening. Not production until the pending items are recorded.
+
 ## Documentation change — 16 December 2026 (application version unchanged: 0.1.0-beta.27)
 
 - Scope: add `docs/UI_UX_TRANSITION_AUDIT.md` (second docs-only commit, 16 December); add `docs/DAW_REFERENCE_RESEARCH.md`; update `README.md` handover list, `docs/AI_COPRODUCER_WORKSTATION_ROADMAP.md` baseline and cross-link, and `docs/CHANGELOG.md`. No runtime, dependency, asset, lockfile or build-output change.

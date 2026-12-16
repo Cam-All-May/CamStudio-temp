@@ -1,3 +1,27 @@
+## 0.1.0-beta.28 — 16 December 2026 (release candidate; not yet production)
+
+### Shell coherence for phone, tablet and desktop
+- Phone track header: the arrangement track column is now a single `--track-col` CSS variable (220 px on tablet/desktop, 140 px under 768 px) used by the header, ruler, loop overlay, playhead and empty state, replacing five hard-coded `220` literals. Measured visible clip lane in Chromium emulation: 360 px viewport 188 px (was about 110 px, read from the before screenshot), 390 px viewport 218 px, 320 px viewport 148 px. The 44 px touch-target rule is kept, so the M/S/R row sets the floor.
+- Phone Undo and Redo are visible in the top bar; a compact save-state dot replaces the hidden "Saved locally" text. Top-bar spacing tightened so nothing overflows at 320 px.
+- Loop and metronome are available on phones in the transport (with `aria-pressed`); the "Stop playback" label collapses to an icon on phones while keeping its accessible name.
+- The transport is now `role="toolbar"` named "Transport" instead of a `<footer>` page landmark.
+- Vocals, Effects, Bridge and "Settings & themes" are reachable from the phone project menu (the menu is height-limited so it no longer runs under the fixed action docks). The bottom tab bar is unchanged (five tabs plus New).
+- MIDI clips on the timeline: selectable (`aria-pressed`), rename, duplicate, nudge one beat earlier/later (buttons and Arrow keys), delete (button or Delete key) with a confirmation dialog; all steps are undoable and use existing project fields (no schema change). Newly created MIDI clips are selected.
+- Clip context menu is now `role="menu"` with `menuitem` items, Escape to close and Arrow/Home/End focus movement.
+- Marker add/remove use in-app dialogs instead of native `prompt`/`confirm`; Delete/Backspace on a focused marker opens the remove dialog.
+- Timeline snap choice persists in `localStorage` (`cam-timeline-snap`) with a safe fallback.
+- Empty-state card is sized to the visible lane on phones.
+- New pure helpers: `src/lib/timeline/snapPref.ts`, `src/lib/midi/clipOps.ts`. New tests: `tests/shell.test.ts` (5) and `e2e/shell.spec.ts` (23, including all ten themes at 360 px and 1440 px).
+
+### Not in this release
+- Single Play control per breakpoint (phones can still show a workspace Play and the edge Play), drag-to-move for MIDI clips, a MIDI/master inspector mode, track-header context menu, numeric loop start/end editing, sharing the snap value with the piano roll, replacing the remaining native `prompt`/`confirm` calls in `useAppActions` (Duplicate session) and `WorkspaceTransport`, tap tempo/count-in, FX browser, MIDI file I/O.
+
+### Verification
+- PASS (local, Node 22.23.5): `tsc -p cam.typecheck.json`; ESLint; 66 unit tests (was 61); 57 Playwright tests (34 existing unchanged plus 23 new); `npm audit --audit-level=low` 0 vulnerabilities; `vite build`; `scripts/smoke-build.mjs`.
+- Playwright ran against a locally installed Chromium headless shell through a temporary out-of-repo config; the repository's `playwright.config.ts` is unchanged.
+- PENDING: canonical GitHub Actions run on the pushed commit, exact source-to-mirror sync, Cloudflare Workers Build.
+- NOT RUN: physical Android/iOS devices, Windows scaling, tablet rotation, screen-reader testing, real audio/MIDI hardware, human listening. Emulated viewports only.
+
 ## Documentation — 16 December 2026 (no application version change; app stays 0.1.0-beta.27)
 
 ### DAW reference research
