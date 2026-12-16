@@ -2,7 +2,8 @@
 
 - Scope: phone/tablet/desktop shell coherence (track-column variable and 140 px phone header, phone Undo/Redo/Loop/Metronome and save dot, project-menu access to Vocals/FX/Bridge/Settings, transport toolbar role, MIDI clip select/rename/duplicate/nudge/delete, accessible clip menu, marker dialogs, persisted snap). No audio engine, DSP, schema or dependency change.
 - PASS (local): TypeScript, ESLint, 66 unit tests, 57 Playwright tests (34 existing + 23 new), npm audit (0 vulnerabilities), production build, artifact smoke.
-- PENDING: source CI run number and commit SHA, source-to-mirror sync, Cloudflare Workers Build and Worker version.
+- PASS: source CI run [#49712222853](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49712222853) on commit `e6638c4d215f36d69c02aaa6424fdd525c62513b` — typecheck/lint/test/build, release metadata, responsive acceptance and the "Transfer CI-approved commit to production mirror" job all succeeded.
+- PENDING (not observed from the authoring session, which has no access to the mirror or the live host): exact mirror ref comparison, Cloudflare Workers Build ID, Worker version and live-bundle check.
 - NOT RUN: physical Android/iOS, Windows scaling, tablet rotation, screen reader, real audio/MIDI hardware, human listening. Not production until the pending items are recorded.
 
 ## Documentation change — 16 December 2026 (application version unchanged: 0.1.0-beta.27)
