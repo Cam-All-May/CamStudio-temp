@@ -198,3 +198,34 @@ test('loop range dialog validates and saves start/end, undoable', async ({ page 
   await page.getByRole('button', { name: 'Set loop range' }).click();
   await expect(page.getByLabel('Loop end seconds')).not.toHaveValue('12');
 });
+
+test('tap tempo sets the tempo after tapping stops, as one undoable change', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.goto('/studio');
+  const bpm = page.getByRole('spinbutton', { name: 'Tempo BPM' });
+  await expect(bpm).toHaveValue('120');
+  const tap = page.getByRole('button', { name: 'Tap tempo' });
+  for (let i = 0; i < 4; i += 1) { await tap.click(); await page.waitForTimeout(600); }
+  await expect.poll(async () => Number(await bpm.inputValue()), { timeout: 5000 }).not.toBe(120);
+  const tapped = Number(await bpm.inputValue());
+  expect(tapped).toBeGreaterThan(70);
+  expect(tapped).toBeLessThan(110);
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await expect(bpm).toHaveValue('120');
+});
+
+for (const width of [320, 360, 390]) {
+  test(`tap tempo and transport controls fit without overflow at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/studio');
+    const tap = page.getByRole('button', { name: 'Tap tempo' });
+    await expect(tap).toBeVisible();
+    const box = await tap.boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(44);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+    const overflow = await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth));
+    expect(overflow).toBeLessThanOrEqual(width + 1);
+    const row = await page.evaluate(() => { const r = document.querySelector('[data-app-transport] > div')!; return r.scrollWidth - r.clientWidth; });
+    expect(row, 'transport row horizontal overflow').toBeLessThanOrEqual(1);
+  });
+}

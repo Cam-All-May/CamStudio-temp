@@ -47,3 +47,25 @@ describe('beta.29 loop range', () => {
     for (const [a, b] of [['x', '4'], ['', '4'], ['-1', '4'], ['2', '2.1'], ['5', '2'], ['0', '99999999']] as const) assert.equal(parseLoopRange(a, b).ok, false, `${a}-${b}`);
   });
 });
+
+import { bpmFromTaps, registerTap } from '@/lib/timeline/tapTempo';
+describe('beta.30 tap tempo', () => {
+  it('needs two taps and computes bpm from the average interval', () => {
+    assert.equal(bpmFromTaps([]), null);
+    assert.equal(bpmFromTaps([1000]), null);
+    assert.equal(bpmFromTaps([0, 500, 1000, 1500]), 120);
+    assert.equal(bpmFromTaps([0, 600, 1200]), 100);
+  });
+  it('clamps extreme tempos to 30..300', () => {
+    assert.equal(bpmFromTaps([0, 10]), 300);
+    assert.equal(bpmFromTaps([0, 1999]), 30);
+  });
+  it('restarts after a long pause or a backwards clock and keeps only the latest six taps', () => {
+    assert.deepEqual(registerTap([0, 500], 3000), [3000]);
+    assert.deepEqual(registerTap([100, 600], 50), [50]);
+    let taps: number[] = [];
+    for (let i = 0; i < 10; i += 1) taps = registerTap(taps, i * 500);
+    assert.equal(taps.length, 6);
+    assert.equal(bpmFromTaps(taps), 120);
+  });
+});

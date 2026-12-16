@@ -1,4 +1,15 @@
-## Release candidate 0.1.0-beta.29 — 16 December 2026
+## Release candidate 0.1.0-beta.30 — 16 December 2026
+
+- Authored by: Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. Why: tap tempo (B1 first part). How: helper + unit tests, transport button, Playwright acceptance, full local gate, one push to ClassicBrandCo main.
+- Scope: `tapTempo.ts` and a transport Tap button. No engine, DSP, schema or dependency change.
+- PASS (local): TypeScript, ESLint, 71 unit tests, Playwright suite, npm audit, build, artifact smoke (63 Playwright tests passed locally).
+- PENDING: source CI run and SHA, mirror sync, Cloudflare build.
+- NOT RUN: physical devices, real touch tapping, screen reader, hardware, listening.
+
+## Release 0.1.0-beta.29 — 16 December 2026
+
+- PASS: source CI run [#49718941826](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49718941826) — typecheck/lint/test/build, release metadata, responsive acceptance and the mirror transfer job.
+- Owner-reported: the owner saw beta.29 in the live web app. Worker version and deployment IDs not observed by the authoring session; PENDING.
 
 - Authored by: Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. Why: close remaining shell gaps (duplicate phone Play controls, no numeric loop editing). How: validator + unit tests, UI wiring, Playwright acceptance, full local gate; one push to ClassicBrandCo main.
 - Scope: `hide-on-phone` Studio workspace transport, loop-range dialog, `loopRange.ts`. No audio engine, DSP, schema or dependency change.

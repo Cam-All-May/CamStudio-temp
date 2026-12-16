@@ -1,4 +1,20 @@
-## 0.1.0-beta.29 — 16 December 2026 (release candidate; not yet production)
+## 0.1.0-beta.30 — 16 December 2026 (release candidate; not yet production)
+
+**Authored by:** Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. **Why:** the transport had no way to set tempo by feel, the first open item of the audit's "B1" brick. **How:** pure tap-averaging helper with unit tests first, then a transport button, then Playwright checks at three phone widths and desktop.
+
+### Changes
+- New "Tap tempo" button in the transport (all breakpoints, 44 px target). Taps are averaged over the latest six; a gap over 2 s starts a new sequence; the result is clamped to 30–300 BPM. The tempo is applied once, 1.2 s after the last tap, as a single undoable "Tap tempo" change, and the button shows the live estimate while tapping. Disabled while recording.
+- Pure helper `src/lib/timeline/tapTempo.ts`; 3 new unit tests (71 total); 4 new Playwright tests (63 total) covering desktop behaviour and no transport overflow at 320, 360 and 390 px.
+
+### Not in this release
+- Count-in before play/record and a metronome level control: both change engine scheduling and need their own careful change. Also still open: MIDI clip drag-to-move, MIDI/master inspector mode, FX browser, MIDI file I/O.
+
+### Verification
+- PASS (local, Node 22.23.5): typecheck, ESLint, 71 unit tests, Playwright (Chromium emulation, temporary out-of-repo config), npm audit, build, artifact smoke — numbers in `docs/BUILD_LEDGER.md`.
+- Tap timing was checked by automated clicks about 600 ms apart, not by a human tapping; feel on a real touchscreen is NOT RUN.
+- PENDING: canonical CI on the pushed commit, mirror sync, Cloudflare build.
+
+## 0.1.0-beta.29 — 16 December 2026 (live; owner confirmed seeing it in the live web app; source CI run 49718941826 passed)
 
 **Authored by:** Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. **Why:** finish the shell items beta.28 deliberately left open (audit slices S4 and S8) so phones are no longer shown duplicate Play controls and the loop can be set precisely. **How:** pure validator plus unit tests first, then UI wiring, then Playwright acceptance, then the full local gate.
 
