@@ -1,5 +1,8 @@
 ## Release candidate 0.1.0-beta.30 — 16 December 2026
 
+- PASS: source CI run [#49720398426](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49720398426) on commit `7fb07ff` — all jobs including the mirror transfer. Owner-reported live status not yet given for beta.30.
+- CI budget: beta.28, a ledger-only commit, beta.29 and beta.30 were pushed separately within about one hour (four CI runs, four mirror transfers, four Cloudflare builds). That breached the intent of the batching rule and is why `AGENTS.md` now has a strict "CI and build budget" section. Future work ships as one heavy batch per push.
+
 - Authored by: Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. Why: tap tempo (B1 first part). How: helper + unit tests, transport button, Playwright acceptance, full local gate, one push to ClassicBrandCo main.
 - Scope: `tapTempo.ts` and a transport Tap button. No engine, DSP, schema or dependency change.
 - PASS (local): TypeScript, ESLint, 71 unit tests, Playwright suite, npm audit, build, artifact smoke (63 Playwright tests passed locally).

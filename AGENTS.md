@@ -21,6 +21,21 @@ Before a task:
 - If histories diverge, stop and reconcile them with a history-preserving fast-forward or an explicitly reviewed merge strategy. Verify ancestry and exact SHAs before moving either ref.
 - Do not create a series of partial commits that trigger avoidable CI runs. Finish code, tests, version, lockfile and documentation as one coherent change before promoting it to source `main`.
 
+## CI and build budget — STRICT, NOT OPTIONAL
+
+Every push to source `main` triggers the full GitHub Actions workflow (including about three minutes of Playwright acceptance), then a mirror transfer to `Classic4440/CamStudio`, then a Cloudflare Workers Build. These run on free-tier or limited quotas. Spending them on small pushes can exhaust the quota and block real releases. Agents must not treat "one more small push" as free.
+
+1. **One push = one substantial release batch.** A push to `main` must carry a heavy batch: several related bricks or fixes together (for example, more than one feature plus its tests, version bump, lockfile and all docs). A single small tweak, a lone docs edit, a typo fix or a ledger back-fill is NOT a reason to push.
+2. **Never push docs-only or ledger-only commits on their own.** Recording a CI result, an owner confirmation or a Worker version belongs in the next release batch's ledger entry. Keep it in the working tree and ship it with the next code release.
+3. **Never push one release per feature.** Do not bump the version and push for each small brick. Accumulate bricks locally, run the full local gate once, bump once, push once.
+4. **Pre-push check, in this order:** (a) count what the batch contains; if it is a single small change, stop and keep working; (b) run the full local gate (typecheck, lint, unit tests, Playwright, audit, build, smoke); (c) confirm no other push is waiting on CI; (d) push once.
+5. **Do not wait on CI by pushing again.** If a CI run is in progress, do not push another commit on top of it. Fix failures locally and push the fix inside the next batch, unless production is broken.
+6. **When in doubt, ask the owner** before pushing a batch that is not clearly substantial. Pushing less is always safe; pushing too often is not recoverable (the runs are already spent).
+7. Never work around the budget by editing workflows, disabling gates, using skip flags to bypass the checks that guard the mirror, or pushing to the mirror directly. Workflow or trigger changes require explicit owner approval.
+8. Every changelog/ledger entry must say how many CI runs the batch consumed (expected: one).
+
+Violation record: on 16 December 2026 an AI agent (Claude, model `claude-sonnet-5-5`) pushed four times in about one hour (beta.28, a ledger-only commit, beta.29, beta.30), consuming four CI runs, four mirror transfers and four Cloudflare builds where one batch would have sufficed. This section was added at the owner's request so the rule is not taken for granted again.
+
 ## Product and engineering invariants
 
 - Preserve the local-first model. IndexedDB is the primary project/media store; cloud snapshots are explicit and optional.

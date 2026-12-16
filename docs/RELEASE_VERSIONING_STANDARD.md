@@ -4,6 +4,8 @@ This repository follows the CAM application release standard. Version identity i
 
 ## Mandatory rule for every build-worthy code push
 
+> **Batch rule:** a push triggers CI, mirror sync and a Cloudflare build on limited quotas. Push only substantial, coherent release batches, never docs-only, ledger-only or single-tweak commits. See "CI and build budget" in `AGENTS.md`; it is strict.
+
 Before pushing a code change that is intended to build or deploy:
 
 1. Increment the application version in `package.json` using Semantic Versioning (`MAJOR.MINOR.PATCH`) and a prerelease suffix while the app is in beta (for example, `0.1.0-beta.6`). A normal bug fix increments the patch/prerelease sequence; a compatible feature increments the minor version; a breaking change increments the major version. Do not reuse a version for different source builds.
