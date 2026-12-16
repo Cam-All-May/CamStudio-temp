@@ -444,3 +444,4 @@ button{min-height:44px!important;min-width:44px!important}
 .save-dot[data-saved="true"]{background:hsl(var(--signal))}
 .midi-clip[aria-pressed="true"]{outline:2px solid hsl(var(--primary));outline-offset:1px}
 @media(forced-colors:active){.midi-clip[aria-pressed="true"]{outline-color:Highlight}}
+@media(max-width:767px){.hide-on-phone{display:none!important}}

@@ -168,3 +168,33 @@ test.describe('themes keep the shell usable on phone and desktop', () => {
     });
   }
 });
+
+test('phone shows a single Play control group; desktop keeps the workspace Play', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/studio');
+  await expect(page.getByRole('button', { name: /^Play / }).filter({ visible: true })).toHaveCount(1);
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.goto('/studio');
+  await expect(page.getByRole('button', { name: 'Play Studio arrangement' })).toBeVisible();
+});
+
+test('loop range dialog validates and saves start/end, undoable', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/studio');
+  await page.getByRole('button', { name: 'Set loop range' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Loop range' });
+  await dialog.getByLabel('Loop start seconds').fill('4');
+  await dialog.getByLabel('Loop end seconds').fill('4.1');
+  await dialog.getByRole('button', { name: 'Save loop' }).click();
+  await expect(dialog.getByRole('alert')).toContainText('at least');
+  await dialog.getByLabel('Loop end seconds').fill('12');
+  await dialog.getByRole('button', { name: 'Save loop' }).click();
+  await expect(dialog).toBeHidden();
+  await page.getByRole('button', { name: 'Set loop range' }).click();
+  await expect(page.getByLabel('Loop start seconds')).toHaveValue('4');
+  await expect(page.getByLabel('Loop end seconds')).toHaveValue('12');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await page.getByRole('button', { name: 'Set loop range' }).click();
+  await expect(page.getByLabel('Loop end seconds')).not.toHaveValue('12');
+});

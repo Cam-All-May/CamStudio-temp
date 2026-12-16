@@ -37,3 +37,13 @@ describe('beta.28 shell helpers', () => {
     assert.equal(removeMidiClip([a], 'missing').length, 1);
   });
 });
+
+import { parseLoopRange } from '@/lib/timeline/loopRange';
+describe('beta.29 loop range', () => {
+  it('accepts a valid window and rounds to milliseconds', () => {
+    assert.deepEqual(parseLoopRange('1.2344', ' 5 '), { ok: true, start: 1.234, end: 5 });
+  });
+  it('rejects non-numeric, negative, too-short, reversed and huge ranges', () => {
+    for (const [a, b] of [['x', '4'], ['', '4'], ['-1', '4'], ['2', '2.1'], ['5', '2'], ['0', '99999999']] as const) assert.equal(parseLoopRange(a, b).ok, false, `${a}-${b}`);
+  });
+});

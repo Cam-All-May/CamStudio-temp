@@ -64,3 +64,7 @@ A developer's local result is useful but does not replace the source CI result f
 - Never commit API tokens, credentials, private keys, real user recordings, or personal data.
 - Use placeholders in examples. Do not expose secret values through logs, generated documentation or client-side environment variables.
 - Treat uploaded files, audio and imported project archives as untrusted input; preserve validation, size bounds and integrity checks.
+
+
+## Change attribution
+Every changelog and build-ledger entry must state who made the change (human or AI, with model name when AI), why it was made and how it was done and verified. Entries written by an AI assistant say so explicitly; they must separate what was run (PASS/FAIL with numbers) from what was only read or reported (owner-reported, PENDING, NOT RUN).

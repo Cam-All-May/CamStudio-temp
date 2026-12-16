@@ -1,7 +1,7 @@
 # CAM Studio — system map
 
 **Last verified:** 15 December 2026  
-**Source application version:** `0.1.0-beta.28` (release candidate, production verification pending)  
+**Source application version:** `0.1.0-beta.29` (release candidate, production verification pending; beta.28 reported live by the owner)  
 **Verified production application version:** `0.1.0-beta.27`  
 **Beta.27 release commit:** `8194f31687b20f456999a83fa496513453b94410` (source and production mirror main refs match)
 
@@ -114,3 +114,4 @@ Still separate NOT RUN gates: physical Android/iOS, actual Windows scaling/input
 - Arrangement track column width is the CSS variable `--track-col` (`src/index.css`): 220 px at 768 px and up, 140 px below. `Timeline.tsx` and `TrackHeader.tsx` read it; do not reintroduce a numeric literal.
 - Transport is `role="toolbar"` (`data-app-transport`); loop and metronome show on all breakpoints.
 - Timeline snap preference lives in `localStorage` key `cam-timeline-snap` (`src/lib/timeline/snapPref.ts`). MIDI clip edits go through `src/lib/midi/clipOps.ts`.
+- Loop window is edited through the timeline "Set loop range" dialog (`src/lib/timeline/loopRange.ts`); phones hide the Studio header Play group (`hide-on-phone`) because the edge dock owns Play there.

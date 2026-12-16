@@ -1,4 +1,24 @@
-## 0.1.0-beta.28 — 16 December 2026 (release candidate; not yet production)
+## 0.1.0-beta.29 — 16 December 2026 (release candidate; not yet production)
+
+**Authored by:** Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. **Why:** finish the shell items beta.28 deliberately left open (audit slices S4 and S8) so phones are no longer shown duplicate Play controls and the loop can be set precisely. **How:** pure validator plus unit tests first, then UI wiring, then Playwright acceptance, then the full local gate.
+
+### Changes
+- Phones show one Play control group: the Studio header's workspace Play/Stop group is hidden under 768 px (class `hide-on-phone`); the edge-dock Play and the transport's emergency Stop remain. Tablet and desktop are unchanged.
+- New "Set loop range" button in the timeline toolbar opens an in-app dialog for numeric loop start and end in seconds. Input is validated by `src/lib/timeline/loopRange.ts` (numbers only, start ≥ 0, minimum 0.25 s, maximum 36000 s, millisecond rounding, empty fields rejected). The change is one undoable commit; the Loop button still controls whether the loop is on.
+- Tests: 2 new unit tests (68 total) and 2 new Playwright tests (59 total).
+
+### Still open
+- Drag-to-move for MIDI clips, MIDI/master inspector mode, track-header context menu, piano-roll snap sharing, remaining native prompt/confirm in `useAppActions` and `WorkspaceTransport`.
+
+### Verification
+- PASS (local, Node 22.23.5): typecheck, ESLint, 68 unit tests, 59 Playwright tests (Chromium emulation, temporary out-of-repo config), `npm audit` 0 vulnerabilities, production build, artifact smoke.
+- A test I wrote first accepted empty loop fields as 0; the unit test caught it and the validator now rejects them.
+- PENDING: canonical CI on the pushed commit, mirror sync, Cloudflare build.
+- NOT RUN: physical devices, screen readers, hardware, listening.
+
+## 0.1.0-beta.28 — 16 December 2026 (live; owner confirmed seeing it in production)
+
+**Authored by:** Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. **Why:** the phone and tablet shell did not match the desktop (hidden Undo/Redo, a 220 px track column leaving about 110 px of clip lane on a 360 px phone, MIDI clips not editable from the timeline), and the owner asked for device compatibility before more features. **How:** source audit (`docs/UI_UX_TRANSITION_AUDIT.md`), then small scoped edits, new unit and Playwright tests, local checks and one push to ClassicBrandCo main.
 
 ### Shell coherence for phone, tablet and desktop
 - Phone track header: the arrangement track column is now a single `--track-col` CSS variable (220 px on tablet/desktop, 140 px under 768 px) used by the header, ruler, loop overlay, playhead and empty state, replacing five hard-coded `220` literals. Measured visible clip lane in Chromium emulation: 360 px viewport 188 px (was about 110 px, read from the before screenshot), 390 px viewport 218 px, 320 px viewport 148 px. The 44 px touch-target rule is kept, so the M/S/R row sets the floor.

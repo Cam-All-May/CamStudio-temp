@@ -1,4 +1,15 @@
-## Release candidate 0.1.0-beta.28 — 16 December 2026
+## Release candidate 0.1.0-beta.29 — 16 December 2026
+
+- Authored by: Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. Why: close remaining shell gaps (duplicate phone Play controls, no numeric loop editing). How: validator + unit tests, UI wiring, Playwright acceptance, full local gate; one push to ClassicBrandCo main.
+- Scope: `hide-on-phone` Studio workspace transport, loop-range dialog, `loopRange.ts`. No audio engine, DSP, schema or dependency change.
+- PASS (local): TypeScript, ESLint, 68 unit tests, 59 Playwright tests, npm audit (0 vulnerabilities), build, artifact smoke.
+- PENDING: source CI run and SHA, mirror sync, Cloudflare build and Worker version.
+- NOT RUN: physical devices, screen reader, hardware, listening.
+
+## Release 0.1.0-beta.28 — 16 December 2026
+
+- Authored by: Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. Why: device compatibility of the shell. How: see `docs/CHANGELOG.md`.
+- Owner-reported: the owner saw beta.28 live in production on 16 December. Exact Workers Build ID, Worker version and deployment ID were not observed by the authoring session and remain PENDING.
 
 - Scope: phone/tablet/desktop shell coherence (track-column variable and 140 px phone header, phone Undo/Redo/Loop/Metronome and save dot, project-menu access to Vocals/FX/Bridge/Settings, transport toolbar role, MIDI clip select/rename/duplicate/nudge/delete, accessible clip menu, marker dialogs, persisted snap). No audio engine, DSP, schema or dependency change.
 - PASS (local): TypeScript, ESLint, 66 unit tests, 57 Playwright tests (34 existing + 23 new), npm audit (0 vulnerabilities), production build, artifact smoke.
