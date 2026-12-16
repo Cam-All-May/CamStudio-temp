@@ -1,7 +1,7 @@
 # CAM Studio — system map
 
-**Last verified:** 15 December 2026  
-**Source application version:** `0.1.0-beta.30` (release candidate, production verification pending; beta.28 and beta.29 reported live by the owner)  
+**Last source review:** 16 December 2026  
+**Source application version:** `0.1.0-beta.31` (candidate; CI, mirror and production promotion pending)
 **Verified production application version:** `0.1.0-beta.27`  
 **Beta.27 release commit:** `8194f31687b20f456999a83fa496513453b94410` (source and production mirror main refs match)
 
@@ -104,6 +104,10 @@ Other workflows under `.github/workflows/` handle dependency refresh, icon gener
 - R2 was not enabled in the audited account; this app's current local-first release does not depend on R2.
 
 ## 8. Current validation boundary
+
+Beta.31 candidate adds pointer-captured piano-roll note movement (beat/pitch) and right-edge duration resizing, while preserving numeric property controls. New Playwright acceptance targets 390px phone, 768px tablet, 1366px desktop and 3440px ultrawide CSS viewports. This remains browser pointer emulation; physical touch, stylus, native Windows scaling, keyboard-only/screen-reader operation and actual MIDI hardware remain NOT RUN. The candidate must not be treated as production until exact source CI, fast-forward mirror sync, Cloudflare Workers Build and live bundle version are verified.
+
+
 
 Production beta.26 canonical CI run #120 passed TypeScript, ESLint, unit tests, production build, release metadata and responsive Playwright acceptance on exact commit `ddd4a186ca84c66902bb10f7bdcd183616b1efc4`. The exact SHA is now present on both ClassicBrandCo/CamStudio:main and Classic4440/CamStudio:main. Cloudflare Workers Build `5c86860b-f707-41d1-af34-97e2cb922879` succeeded; Worker version 94 received 100% traffic and the live beta.25 HTML/JavaScript/CSS bundle was verified.
 

@@ -224,6 +224,21 @@ test('keyboard Tab reaches a visible control in the Studio workspace', async ({ 
   expect(focus.disabled).toBe(false);
 });
 
+test('piano-roll notes can be moved and resized at phone, tablet and desktop widths', async ({ page }) => {
+  for (const width of [390, 768, 1366, 3440]) {
+    await page.setViewportSize({ width, height: width < 768 ? 844 : 900 });await page.goto('/studio');
+    await page.getByRole('button',{name:'Create MIDI clip'}).click();
+    const dialog=page.getByRole('dialog',{name:'MIDI piano roll'});await expect(dialog).toBeVisible();
+    await dialog.getByRole('button',{name:'Add C4'}).click();const note=dialog.locator('[data-midi-note]').first(),box=await note.boundingBox();expect(box).not.toBeNull();
+    await page.mouse.move(box!.x+Math.min(12,box!.width/2),box!.y+box!.height/2);await page.mouse.down();await page.mouse.move(box!.x+52,box!.y+box!.height/2-28,{steps:4});await page.mouse.up();
+    await expect(dialog.getByRole('spinbutton',{name:'Note pitch'})).toHaveValue(61);await expect(dialog.getByRole('spinbutton',{name:'Note start beat'})).not.toHaveValue('0');
+    const grip=note.locator('[data-midi-note-resize]'),gb=await grip.boundingBox();expect(gb).not.toBeNull();
+    await page.mouse.move(gb!.x+gb!.width/2,gb!.y+gb!.height/2);await page.mouse.down();await page.mouse.move(gb!.x+44,gb!.y+gb!.height/2,{steps:4});await page.mouse.up();
+    await expect(dialog.getByRole('spinbutton',{name:'Note length (beats)'})).toHaveValue(2);
+    await dialog.getByRole('button',{name:'Close piano roll'}).click();
+  }
+});
+
 test('reduced-motion preference disables recording attention animation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/record');

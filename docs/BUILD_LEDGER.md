@@ -1,3 +1,12 @@
+## Release candidate 0.1.0-beta.31 — 16 December 2026
+
+- Authored by: OpenAI ChatGPT (GPT-6) for the project owner. Why: remove the numeric-only piano-roll interaction gap and validate the MIDI editing workflow across phone, tablet, desktop and ultrawide layouts. How: pointer-captured note move/resize, retain numeric properties, add viewport-parameterized Playwright coverage and update product/system documentation.
+- Scope: PianoRoll.tsx, responsive.spec.ts, app version and lockfile root version, release and acceptance docs. No audio engine, DSP, recording lifecycle, project schema, IndexedDB or CAMX format change.
+- CI budget: one coherent beta.31 batch is intended to consume one source CI run, one mirror transfer and one Cloudflare build; no main push has been made.
+- PENDING: source CI run and exact SHA, mirror SHA equality, Cloudflare Workers Build, Worker version/deployment and live bundle version.
+- NOT RUN: physical Android/iOS, Windows native scaling and trackpad, tablet rotation, assistive technology, MIDI hardware, audio device switching and human listening.
+- Browser automation simulates pointer gestures at 390, 768, 1366 and 3440 CSS px; it is not physical touch certification.
+
 ## Release candidate 0.1.0-beta.30 — 16 December 2026
 
 - PASS: source CI run [#49720398426](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49720398426) on commit `7fb07ff` — all jobs including the mirror transfer. Owner-reported live status not yet given for beta.30.

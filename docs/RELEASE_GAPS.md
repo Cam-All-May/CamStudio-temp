@@ -1,6 +1,19 @@
 # CAM Studio — remaining product gaps and acceptance plan
 
-## Current production release verification — beta.27 (15 December 2026)
+## Beta.31 cross-device MIDI candidate
+
+- [x] Pointer-based piano-roll note movement by beat and pitch, using the existing immutable MIDI model.
+- [x] Right-edge pointer resize with clip-boundary validation and last-valid-state preservation.
+- [x] Keep numeric note properties for exact values and non-pointer editing.
+- [ ] Pass source CI and Chromium pointer acceptance at phone, tablet, desktop and ultrawide widths.
+- [ ] Verify actual touch input on Android/iOS, pen input where supported, mouse/trackpad on Windows, keyboard-only editing and screen-reader announcements.
+- [ ] Verify note edits survive save/reload and CAMX export/import on supported browser classes.
+
+This is a source candidate, not a production release until the canonical CI → Classic4440 mirror → Cloudflare/live-bundle gates pass. CSS viewport emulation does not certify physical devices.
+
+
+
+## Historical production verification — beta.27 (15 December 2026)
 
 - [x] Canonical main CI run [#135](https://github.com/ClassicBrandCo/CamStudio/actions/runs/49605750872) on exact merge commit `8194f31687b20f456999a83fa496513453b94410`: TypeScript, ESLint, 61 unit tests, production build, artifact smoke, offline worker, release metadata and 34 Playwright tests.
 - [x] Exact merge SHA synchronized fast-forward-only to Classic4440/CamStudio:main; source and production mirror main refs match.

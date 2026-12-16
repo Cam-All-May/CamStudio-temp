@@ -1,3 +1,19 @@
+## 0.1.0-beta.31 — 16 December 2026 (cross-device MIDI workstation candidate)
+
+**Authored by:** OpenAI ChatGPT (GPT-6) for the project owner. **Why:** piano-roll notes supported numeric editing but not direct pointer manipulation. **How:** pointer-captured movement by beat/pitch and right-edge duration resizing using the existing immutable MIDI model; viewport-parameterized Playwright acceptance; release documentation.
+
+### Changes
+- Drag notes horizontally to change beat position and vertically to change pitch; drag the right-edge grip to change duration.
+- Pointer capture retains a gesture while the note moves. Invalid boundary updates retain the last valid note.
+- Numeric pitch/start/duration/velocity controls remain for precise entry.
+- Playwright simulates gestures at 390, 768, 1366 and 3440 CSS px. This is not physical-device certification.
+- App and lockfile root version advanced to beta.31.
+
+### Verification
+- PENDING: source CI, browser acceptance, mirror synchronization, Cloudflare Workers Build and live bundle verification.
+- NOT RUN: physical Android/iOS touch, Windows native scaling and trackpad, tablet rotation, screen reader, real MIDI hardware and human listening.
+- No MIDI hardware input, MIDI file import/export, selectable sample instruments, drum sequencer, sampler, buses or automation are added.
+
 ## 0.1.0-beta.30 — 16 December 2026 (release candidate; not yet production)
 
 **Authored by:** Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. **Why:** the transport had no way to set tempo by feel, the first open item of the audit's "B1" brick. **How:** pure tap-averaging helper with unit tests first, then a transport button, then Playwright checks at three phone widths and desktop.

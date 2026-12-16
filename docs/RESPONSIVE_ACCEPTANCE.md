@@ -126,3 +126,12 @@ A green Playwright result must never be represented as completion of these manua
 - Home and Mixer acceptance checks the dashboard grid and independently scrollable project, track and master panels.
 - Dependency audit in the responsive job reported zero vulnerabilities. TypeScript, ESLint, unit tests, production build, artifact smoke, offline-worker and release metadata gates also passed on the same commit.
 - Manual physical Android/iOS, actual Windows scaling, tablet rotation, full assistive-technology review and real audio hardware remain NOT RUN. These are not inferred from viewport emulation.
+
+
+## Beta.31 cross-device piano-roll pointer acceptance
+
+The piano-roll editor supports direct pointer movement (horizontal beat position and vertical pitch) and right-edge duration resizing. The same interaction surface is used at phone, tablet, desktop and ultrawide CSS widths; numeric properties remain available for precise entry.
+
+Playwright simulates pointer gestures at 390×844, 768×900, 1366×900 and 3440×900, then asserts pitch, start-beat and duration values. This is a browser pointer regression only. It does not emulate capacitive touch, stylus pressure, Windows trackpad semantics, native display scaling or device audio behavior.
+
+Manual gates remain NOT RUN until performed: Android/iOS touch and rotation, Windows mouse/trackpad at 100–200% native scaling, tablet orientation, keyboard-only and screen-reader workflows, physical MIDI input, audio output and human listening.
