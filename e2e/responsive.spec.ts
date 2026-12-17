@@ -142,7 +142,9 @@ test('mobile bottom navigation routes and exposes the primary New action', async
   const nav = page.locator('.mobile-tab-bar');
   await expect(nav).toBeVisible();
   await expect(page.getByRole('button', { name: 'Play session' })).toBeVisible();
+  await page.getByRole('button', { name: 'More transport controls' }).click();
   await expect(page.getByRole('button', { name: 'Export mix' })).toBeVisible();
+  await page.keyboard.press('Escape');
   await nav.getByRole('link', { name: 'Record' }).click();
   await expect(page).toHaveURL('/record');
   await nav.getByRole('button', { name: 'New project' }).click();
@@ -166,6 +168,7 @@ test('phone shows the compact command menu and keeps import/export in the projec
   await expect(page.getByRole('button', { name: 'Command menu' })).toBeVisible();
   await expect(page.locator('button.desktop-only[aria-label="Import audio"]')).toBeHidden();
   await expect(page.locator('button.desktop-only[aria-label="Export mix"]')).toBeHidden();
+  await page.getByRole('button', { name: 'More transport controls' }).click();
   await expect(page.getByRole('button', { name: 'Save project' })).toBeVisible();
 });
 
@@ -337,18 +340,27 @@ test('short landscape viewports can open the mobile Studio inspector', async ({ 
   }
 });
 
-test('mobile thumb zone exposes Play, Save, Export and BPM with 44px targets', async ({ page }) => {
+test('phone dock keeps Play, Stop, Loop and BPM in flow; Save and Export are one tap away in More, all 44px', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/studio');
   const transport = page.locator('[data-app-transport]');
   await expect(transport).toBeVisible();
   await expect(transport.getByRole('spinbutton', { name: 'Tempo BPM' })).toBeVisible();
-  for (const name of ['Play session', 'Save project', 'Export mix']) {
+  for (const name of ['Play session', 'Emergency stop playback', 'Toggle arrangement loop', 'More transport controls']) {
+    const action = transport.getByRole('button', { name });
+    await expect(action).toBeVisible();
+    const box = await action.boundingBox();
+    expect(box?.height ?? 0, name).toBeGreaterThanOrEqual(44);
+    expect(box?.width ?? 0, name).toBeGreaterThanOrEqual(44);
+  }
+  await transport.getByRole('button', { name: 'More transport controls' }).click();
+  for (const name of ['Save project', 'Export mix']) {
     const action = page.getByRole('button', { name });
     await expect(action).toBeVisible();
     const box = await action.boundingBox();
-    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+    expect(box?.height ?? 0, name).toBeGreaterThanOrEqual(44);
   }
+  await page.keyboard.press('Escape');
   const nav = page.locator('.mobile-tab-bar');
   await expect(nav).toBeVisible();
   const navBox = await nav.boundingBox();
@@ -358,19 +370,23 @@ test('mobile thumb zone exposes Play, Save, Export and BPM with 44px targets', a
   expect(transportBox!.y).toBeLessThan(navBox!.y);
 });
 
-test('desktop primary actions remain anchored in the bottom action dock', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/studio');
-  const dock = page.locator('.desktop-edge-actions');
-  await expect(dock).toBeVisible();
-  for (const name of ['Play session', 'Save project', 'Export mix']) {
-    const action = dock.getByRole('button', { name });
-    await expect(action).toBeVisible();
-    const box = await action.boundingBox();
-    expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
-    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+test('desktop primary actions live in the top bar and nothing floats over the workspace', async ({ page }) => {
+  for (const width of [768, 1024, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/studio');
+    const bar = page.locator('.app-topbar');
+    for (const name of ['Play session', 'Save project', 'Export mix']) {
+      const action = bar.getByRole('button', { name });
+      await expect(action, name + ' at ' + width).toBeVisible();
+      const box = await action.boundingBox();
+      expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+      expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+    }
+    await expect(page.locator('.desktop-edge-actions')).toBeHidden();
+    await expect(page.locator('.mobile-edge-actions')).toBeHidden();
+    const fixedOverlays = await page.evaluate(() => Array.from(document.querySelectorAll('main.workspace *')).filter(el => getComputedStyle(el).position === 'fixed' && el.getBoundingClientRect().height > 0 && getComputedStyle(el).display !== 'none').map(el => el.className.toString().slice(0, 40)));
+    expect(fixedOverlays, 'no fixed overlays inside the workspace at ' + width).toEqual([]);
   }
-  await expect(page.locator('.app-topbar').getByRole('button', { name: 'Export mix' })).toHaveCount(0);
 });
 
 test('desktop transport remains sticky below the project header', async ({ page }) => {
@@ -425,14 +441,14 @@ test('Library source preview stays available across workspace navigation', async
   await expect(dock).toBeVisible();
   await page.locator('a[href="/studio"]').first().click();
   await expect(dock).toBeVisible();
-  const actionDock = page.locator('.desktop-edge-actions');
-  await expect(actionDock).toBeVisible();
-  const overlap = await page.evaluate(() => {
+  await expect(page.locator('.desktop-edge-actions')).toBeHidden();
+  const covered = await page.evaluate(() => {
     const preview = document.querySelector('[data-asset-preview-dock]')?.getBoundingClientRect();
-    const actions = document.querySelector('.desktop-edge-actions')?.getBoundingClientRect();
-    return Boolean(preview && actions && preview.left < actions.right && preview.right > actions.left && preview.top < actions.bottom && preview.bottom > actions.top);
+    if (!preview) return true;
+    const el = document.elementFromPoint(preview.left + preview.width / 2, preview.top + preview.height / 2);
+    return !el?.closest('[data-asset-preview-dock]');
   });
-  expect(overlap, 'desktop primary actions must not cover the persistent preview controls').toBe(false);
+  expect(covered, 'nothing may sit on top of the persistent preview controls').toBe(false);
   await dock.getByRole('button', { name: 'Pause preview' }).click();
   await expect(dock.getByText(/Preview paused/)).toBeVisible();
   await dock.getByRole('button', { name: 'Stop preview' }).click();

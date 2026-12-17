@@ -10,6 +10,8 @@ import Sidebar from '@/components/layout/Sidebar';
 import MobileTabBar from '@/components/layout/MobileTabBar';
 import Topbar from '@/components/layout/Topbar';
 import Transport from '@/components/layout/Transport';
+import PhoneTransport from '@/components/layout/PhoneTransport';
+import { useIsPhone } from '@/hooks/useTransportSettings';
 import NewProjectDialog from '@/components/features/NewProjectDialog';
 import ExportDialog from '@/components/features/ExportDialog';
 import CommandPalette from '@/components/features/CommandPalette';
@@ -17,7 +19,7 @@ import HelpDialog from '@/components/features/HelpDialog';
 import AssetPreviewDock from '@/components/features/AssetPreviewDock';
 const Home=lazy(()=>import('@/pages/Home')),Studio=lazy(()=>import('@/pages/Studio')),Record=lazy(()=>import('@/pages/Record')),Vocals=lazy(()=>import('@/pages/Vocals')),Mixer=lazy(()=>import('@/pages/Mixer')),Effects=lazy(()=>import('@/pages/Effects')),Library=lazy(()=>import('@/pages/Library')),Bridge=lazy(()=>import('@/pages/Bridge')),Settings=lazy(()=>import('@/pages/Settings')),NotFound=lazy(()=>import('@/pages/NotFound'));
 export default function App(){
- const s=useSession(),a=useAppActions(),location=useLocation(),reduceMotion=useReducedMotion();
+ const s=useSession(),a=useAppActions(),location=useLocation(),reduceMotion=useReducedMotion(),phone=useIsPhone();
  const [sidebarCollapsed,setSidebarCollapsed]=useState(()=>localStorage.getItem('cam-sidebar-collapsed')==='true');
  useTheme();useShortcuts(a.onAction);
  useEffect(()=>{document.documentElement.dataset.density=localStorage.getItem('cam-density')||'compact';document.documentElement.classList.toggle('reduced',localStorage.getItem('cam-low-power')==='true');},[]);
@@ -26,7 +28,7 @@ export default function App(){
   <Sidebar collapsed={sidebarCollapsed} onToggle={toggleSidebar}/>
   <div className="flex min-h-0 min-w-0 flex-1 flex-col">
    <Topbar onAction={a.onAction}/>
-   <Transport onAction={a.onAction}/>
+   {!phone&&<Transport onAction={a.onAction}/>}
    {a.working&&<div className="shrink-0 border-b bg-primary/10 px-6 py-2 text-xs text-primary" role="status">{a.working} Indeterminate progress; original files remain unchanged.</div>}
    <AnimatePresence mode="wait" initial={false}>
     <motion.main key={location.pathname} className="workspace min-h-0 flex-1 overflow-hidden" initial={reduceMotion?false:{opacity:0,y:7}} animate={{opacity:1,y:0}} exit={reduceMotion?undefined:{opacity:0,y:-4}} transition={{duration:reduceMotion?0:.18,ease:[.2,.75,.25,1]}}>
@@ -49,6 +51,7 @@ export default function App(){
     </motion.main>
    </AnimatePresence>
    <AssetPreviewDock />
+   {phone&&<PhoneTransport onAction={a.onAction}/>}
    <MobileTabBar onAction={a.onAction}/>
   </div>
   <input type="file" multiple accept="audio/*,.wav,.mp3,.flac,.m4a,.ogg,.webm" className="hidden" ref={a.audioInput} onChange={e=>{if(e.target.files)void s.importFiles(e.target.files);e.target.value='';}}/>

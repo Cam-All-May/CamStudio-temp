@@ -28,16 +28,19 @@ test.describe('beta.28 phone shell', () => {
       expect(m.lane, `visible clip lane at ${width}px`).toBeGreaterThanOrEqual(width === 320 ? 140 : width === 360 ? 180 : 200);
     });
 
-    test(`Undo, Redo, Loop and Metronome are reachable with 44px targets at ${width}px`, async ({ page }) => {
+    test(`Undo, Redo and Loop are reachable with 44px targets and Metronome is one tap away in More at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
       await page.goto('/studio');
-      for (const name of ['Undo', 'Redo', 'Toggle arrangement loop', 'Toggle metronome']) {
+      for (const name of ['Undo', 'Redo', 'Toggle arrangement loop']) {
         const button = page.getByRole('button', { name, exact: true });
         await expect(button).toBeVisible();
         const box = await button.boundingBox();
         expect(box!.width, name + ' width').toBeGreaterThanOrEqual(44);
         expect(box!.height, name + ' height').toBeGreaterThanOrEqual(44);
       }
+      await page.getByRole('button', { name: 'More transport controls' }).click();
+      await expect(page.getByRole('button', { name: 'Toggle metronome' })).toBeVisible();
+      await page.keyboard.press('Escape');
       const overflow = await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth));
       expect(overflow).toBeLessThanOrEqual(width + 1);
     });
@@ -215,9 +218,12 @@ test('tap tempo sets the tempo after tapping stops, as one undoable change', asy
 });
 
 for (const width of [320, 360, 390]) {
-  test(`tap tempo and transport controls fit without overflow at ${width}px`, async ({ page }) => {
+  test(`phone dock fits without overflow and tap tempo is in More at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/studio');
+    const row = await page.evaluate(() => { const r = document.querySelector('.phone-dock')!; return r.scrollWidth - r.clientWidth; });
+    expect(row, 'phone dock horizontal overflow').toBeLessThanOrEqual(1);
+    await page.getByRole('button', { name: 'More transport controls' }).click();
     const tap = page.getByRole('button', { name: 'Tap tempo' });
     await expect(tap).toBeVisible();
     const box = await tap.boundingBox();
@@ -225,7 +231,63 @@ for (const width of [320, 360, 390]) {
     expect(box!.x + box!.width).toBeLessThanOrEqual(width);
     const overflow = await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth));
     expect(overflow).toBeLessThanOrEqual(width + 1);
-    const row = await page.evaluate(() => { const r = document.querySelector('[data-app-transport] > div')!; return r.scrollWidth - r.clientWidth; });
-    expect(row, 'transport row horizontal overflow').toBeLessThanOrEqual(1);
   });
 }
+
+test.describe('beta.33 in-flow shell', () => {
+  for (const [width, height] of [[320, 640], [360, 800], [390, 844], [430, 932]] as const) {
+    test(`phone ${width}x${height}: bottom dock is in flow and never covers workspace content`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      for (const route of ['/studio', '/mixer', '/vocals', '/library', '/settings', '/fx', '/home', '/record']) {
+        await page.goto(route);
+        await expect(page.locator('.phone-dock')).toBeVisible();
+        const m = await page.evaluate(() => {
+          const ws = document.querySelector('main.workspace')!.getBoundingClientRect();
+          const dock = document.querySelector('.phone-dock')!.getBoundingClientRect();
+          const nav = document.querySelector('.mobile-tab-bar')!.getBoundingClientRect();
+          const fixed = Array.from(document.querySelectorAll('body *')).filter(el => getComputedStyle(el).position === 'fixed' && !el.closest('[role="dialog"]') && getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().height > 0).map(el => el.className.toString().slice(0, 40));
+          return { wsBottom: ws.bottom, dockTop: dock.top, dockBottom: dock.bottom, navTop: nav.top, navBottom: nav.bottom, vh: innerHeight, fixed };
+        });
+        expect(m.wsBottom, route + ' workspace ends where the dock starts').toBeLessThanOrEqual(m.dockTop + 1);
+        expect(m.dockBottom, route + ' dock sits directly above nav').toBeLessThanOrEqual(m.navTop + 1);
+        expect(m.navBottom).toBeLessThanOrEqual(m.vh + 1);
+        expect(m.fixed.filter(c => !/record-mobile-dock/.test(c)), route + ' unexpected fixed overlays').toEqual([]);
+      }
+    });
+  }
+
+  test('phone clear workspace height beats the old overlay layout (was 594 px of 844)', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/studio');
+    const h = await page.evaluate(() => document.querySelector('main.workspace')!.getBoundingClientRect().height);
+    expect(h).toBeGreaterThanOrEqual(650);
+  });
+
+  test('phone More sheet saves, exports and edits click settings and closes with Escape', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/studio');
+    await page.getByRole('button', { name: 'More transport controls' }).click();
+    const sheet = page.locator('[data-more-transport]');
+    await expect(sheet).toBeVisible();
+    await sheet.getByRole('button', { name: 'Toggle count-in' }).click();
+    await expect(sheet.getByRole('button', { name: 'Toggle count-in' })).toHaveAttribute('aria-pressed', 'true');
+    await sheet.getByRole('slider', { name: 'Metronome level' }).fill('10');
+    await page.keyboard.press('Escape');
+    await expect(sheet).toHaveCount(0);
+    await page.reload();
+    await page.getByRole('button', { name: 'More transport controls' }).click();
+    await expect(page.getByRole('button', { name: 'Toggle count-in' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('slider', { name: 'Metronome level' })).toHaveValue('10');
+    await page.getByRole('button', { name: 'Export mix' }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(page.getByRole('dialog')).toContainText(/Print your sound|Export/i);
+  });
+
+  test('desktop chrome above the workspace is under 130 px at 1440x900 (was 174 px)', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/studio');
+    const top = await page.evaluate(() => document.querySelector('main.workspace')!.getBoundingClientRect().top);
+    expect(top).toBeLessThanOrEqual(130);
+    await expect(page.getByText(/LOCAL-FIRST/)).toHaveCount(0);
+  });
+});

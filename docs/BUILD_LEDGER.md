@@ -1,3 +1,13 @@
+## Release candidate 0.1.0-beta.33 — 17 December 2026
+
+- Authored by: Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. Why: shell layout fix for phone and desktop after beta.32 went live. How: measured beta.32, moved chrome into flow, re-targeted tests, re-measured, full local gate, one push to ClassicBrandCo main.
+- Back-fill: beta.32 CI run 49953155987 on `af763bd` was green and the owner reported beta.32 live. Mirror SHA and Cloudflare IDs are not observable from the sandbox.
+- Scope: phone dock plus More sheet, compact desktop transport, top-bar actions, no floating pills, navigation-only tab bar. No schema, engine or dependency change.
+- Measured: phone fixed chrome 194 px -> 121 px in flow; desktop chrome 174 px -> 114 px.
+- PASS (local): TypeScript (app and e2e), ESLint, 76 unit tests, 80 Playwright tests, npm audit (0), build, artifact smoke.
+- CI budget: one CI run, one mirror transfer, one Cloudflare build expected.
+- PENDING: CI run and SHA, mirror sync, Cloudflare build. NOT RUN: physical devices, touch, screen reader, Windows scaling, audio listening. Per-page density redesigns not done or verified.
+
 ## Release candidate 0.1.0-beta.32 (includes beta.31) — 16 December 2026
 
 - Authored by: Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac; beta.31 piano-roll gestures by OpenAI ChatGPT (GPT-6). Why: one heavy batch per the CI budget rule; close MIDI and transport gaps. How: fast-forward merge of the beta.31 branch, repair of its e2e test, new pure helpers with unit tests, UI wiring, Playwright acceptance, full local gate, one push to ClassicBrandCo main.

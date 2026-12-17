@@ -1,3 +1,32 @@
+## 0.1.0-beta.33 — 17 December 2026 (release candidate; shell layout redesign)
+
+**Authored by:** Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. **Why:** the owner asked for the mobile and desktop UI to be fixed after beta.32 went live, and pasted advice from another AI about 14 screenshots. Claude measured the real layout first (below) instead of trusting the advice. **How:** measure beta.32 in Chromium emulation, move chrome into normal document flow, re-target tests whose design contract changed, re-measure, run the full local gate. **CI runs for this batch:** one expected.
+
+### Assessment of the pasted advice (Claude could only see the text, not the 14 screenshots)
+- **Right (and fixed):** stacked chrome; a duplicate floating Play/Save/Export pill; a status strip under the transport; three layers at the bottom of the phone screen.
+- **Wrong or not adopted:** removing the Record tab (recording is a core producer workflow); 20 px M/S/R buttons (the repo's 44 px touch-target rule forbids it); the "30-35%" figure (measured 23% on phone).
+- **Not done in this batch and NOT verified:** per-page density work (Mixer fit-all strips, Vocal Studio tabs, two-column Palette, compact Preferences themes, Library table, Edit Session inspector drawer). These stay on the backlog.
+
+### Measured before (beta.32) and after (beta.33), Chromium emulation
+- Phone 390x844: fixed bottom chrome 194 px (23%) with a floating pill overlapping content -> in-flow dock 57 px + tab bar 64 px, no overlays. Clear workspace 594 px -> 667 px.
+- Desktop 1440x900: topbar 64 + transport 110 = 174 px -> 56 + 58 = 114 px. Workspace 726 px -> 786 px (1920x1080: 906 -> 966 px). The 291x60 floating pill is gone.
+- At 768 and 911 px the transport wraps to two rows (114 px); at 1024 and 1280 px it is 122 px. No horizontal overflow at 768, 911, 1024, 1280.
+
+### Changes
+- **Phone dock** (`PhoneTransport.tsx`): one in-flow strip with Play/Pause, emergency stop, time and bar.beat, BPM, loop and More. **More** opens a bottom sheet with Save, Export, BPM, signature, tap tempo, metronome, count-in, metronome level, audio settings and shortcuts. Count-in and metronome level are now reachable on phone.
+- **Desktop and tablet:** Transport is one compact row (`Transport.tsx`); the footer status strip is gone (source text is a tooltip); Play, Save, Export and help moved into the top bar; the floating edge-action pills are removed everywhere.
+- **Bottom nav** (`MobileTabBar.tsx`) is navigation only.
+- Shared hooks in `src/hooks/useTransportSettings.ts` (tap tempo, click settings, session playback, phone detection). CSS override layer "beta.33 shell layout" in `src/index.css`.
+- No schema, engine, DSP or dependency change.
+
+### Tests
+- Existing assertions in `e2e/responsive.spec.ts` and `e2e/shell.spec.ts` were re-targeted, not removed, because the design contract changed (Save is now under More on phone; the desktop dock test became "primary actions live in the top bar and nothing floats"). New tests cover the in-flow dock at 320x640, 360x800, 390x844 and 430x932 on eight routes, the More sheet, and the desktop chrome height.
+
+### Verification
+- PASS (local, Node 22.23.5): `tsc -p cam.typecheck.json`, `tsc -p cam.e2e.typecheck.json`, ESLint, 76 unit tests, 80 Playwright tests (Chromium emulation, temporary out-of-repo config), `npm audit` 0 vulnerabilities, `vite build`, artifact smoke. Layout numbers above come from measured screenshots and DOM boxes.
+- Owner-reported: beta.32 is live in the browser; its CI run 49953155987 was green.
+- PENDING: canonical CI on this push, mirror sync, Cloudflare build. NOT RUN: physical devices, real touch, screen readers, Windows scaling, count-in audio output and listening.
+
 ## 0.1.0-beta.32 — 16 December 2026 (release candidate; heavy batch including beta.31)
 
 **Authored by:** Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. The beta.31 piano-roll gesture feature was authored by OpenAI ChatGPT (GPT-6) on branch `feat/beta31-cross-device-midi-workstation`; Claude merged it (fast-forward on top of `58adf5d`) and fixed its test code. **Why:** the owner asked for one heavy batch instead of many small pushes (see the CI and build budget in `AGENTS.md`), and the audit's remaining shell and MIDI items were still open. **How:** pure helpers with unit tests first, then engine, Transport, Timeline and Inspector wiring, then Playwright acceptance, then the full local gate. **CI runs for this batch:** one (beta.31 plus beta.32 together).

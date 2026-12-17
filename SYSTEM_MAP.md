@@ -1,7 +1,7 @@
 # CAM Studio — system map
 
 **Last source review:** 16 December 2026  
-**Source application version:** `0.1.0-beta.32` (candidate including beta.31; CI, mirror and production promotion pending)
+**Source application version:** `0.1.0-beta.33` (candidate including beta.32 and beta.31; CI, mirror and production promotion pending)
 **Verified production application version:** `0.1.0-beta.27`  
 **Beta.27 release commit:** `8194f31687b20f456999a83fa496513453b94410` (source and production mirror main refs match)
 
@@ -39,8 +39,8 @@ ClassicBrandCo/CamStudio:main
 `src/App.tsx` owns the global application shell:
 - `Sidebar`: desktop/tablet workspace navigation and persisted collapse state.
 - `Topbar`: project-level controls and workspace actions.
-- `Transport`: shared playback status, emergency stop, BPM and desktop monitoring controls.
-- `MobileTabBar`: five mobile destinations plus New Project and the mobile/desktop Play/Save/Export action docks.
+- `Transport`: tablet/desktop compact transport row. `PhoneTransport`: phone-only in-flow dock with a More bottom sheet (beta.33). Shared hooks: `src/hooks/useTransportSettings.ts`.
+- `MobileTabBar`: five mobile destinations plus New Project (navigation only). Play, Save and Export live in the top bar on desktop and in the phone dock/More sheet; there are no floating action pills.
 - Routed `main.workspace`: independent route viewport with lazy-loaded pages.
 
 Routes:

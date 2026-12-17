@@ -445,3 +445,39 @@ button{min-height:44px!important;min-width:44px!important}
 .midi-clip[aria-pressed="true"]{outline:2px solid hsl(var(--primary));outline-offset:1px}
 @media(forced-colors:active){.midi-clip[aria-pressed="true"]{outline-color:Highlight}}
 @media(max-width:767px){.hide-on-phone{display:none!important}}
+
+/* beta.33 shell layout — final override layer. Replaces the beta.24 floating edge actions and fixed phone transport.
+   Phone: one in-flow dock (transport strip + tab bar). Tablet/desktop: Play/Save/Export live in the top bar. Nothing floats over content. */
+.desktop-edge-actions,.mobile-edge-actions{display:none!important}
+.phone-dock{display:none}
+.topbar-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 12px;border:1px solid hsl(var(--border));border-radius:11px;background:hsl(var(--raised));color:hsl(var(--foreground));font-size:12px;font-weight:700}
+.topbar-action:disabled{opacity:.45}
+.topbar-play{border-color:hsl(var(--primary)/.45);background:hsl(var(--primary));color:hsl(var(--primary-foreground))}
+.topbar-action-label{display:none}
+@media(min-width:1280px){.topbar-action-label{display:inline}}
+@media(min-width:768px){
+ .app-topbar{height:56px!important;min-height:56px!important}
+ .app-transport{top:56px}
+ .app-transport>div:first-child{min-height:56px}
+ .workspace>*{padding-bottom:12px!important}
+}
+@media(max-width:767px){
+ .app-topbar{height:56px!important}
+ .workspace>*{padding-bottom:12px!important}
+ .record-mobile-dock{bottom:calc(132px + env(safe-area-inset-bottom))!important}
+ .phone-dock{position:relative;z-index:40;display:flex;flex:0 0 auto;align-items:center;gap:4px;min-height:56px;padding:4px 8px;border-top:1px solid hsl(var(--border));background:hsl(var(--panel))}
+ .phone-dock-play{display:inline-flex;width:48px;height:48px;align-items:center;justify-content:center;border-radius:14px;background:hsl(var(--primary));color:hsl(var(--primary-foreground))}
+ .phone-dock-play:disabled{opacity:.5}
+ .phone-dock-time{display:flex;min-width:0;flex:1;flex-direction:column;justify-content:center;padding-inline:4px;font-family:ui-monospace,monospace;font-size:14px;line-height:1.15}
+ .phone-dock-bar{font-size:10px;color:hsl(var(--subtle))}
+ .phone-dock-bpm input{width:52px;min-width:52px;min-height:44px;padding:0 4px;border:1px solid hsl(var(--border)/.8);border-radius:9px;background:hsl(var(--raised)/.7);font-size:15px;text-align:center}
+ .mobile-tab-bar{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;flex:0 0 auto;background:hsl(var(--panel))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .mobile-tab-new{margin-top:0!important}
+}
+@media(max-width:359px){.narrow-hide{display:none!important}}
+@media(max-height:480px) and (orientation:landscape) and (max-width:900px){
+ .workspace>*{padding-bottom:12px!important}
+ .phone-dock{min-height:50px}
+}
+@media(forced-colors:active){.phone-dock,.topbar-action{border:1px solid CanvasText}}
+@media(min-width:768px){.app-transport .field,.app-transport .transport-tempo{flex-direction:row;align-items:center;gap:6px}}
