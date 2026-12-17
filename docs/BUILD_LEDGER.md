@@ -1,3 +1,13 @@
+## Release candidate 0.1.0-beta.34 — 17 December 2026
+
+- Authored by: Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. Why: remaining phone page density after beta.33. How: measured, class hooks plus one CSS layer, four new Playwright tests, full local gate, one push to ClassicBrandCo main.
+- Back-fill: beta.33 CI run 50015954339 on `f585ad0` passed all four jobs including the mirror transfer. Cloudflare IDs not observable from the sandbox.
+- Scope: Mixer strip row, compact theme grid, icon-only in-page Play/Stop, in-flow Record dock. No schema, engine or dependency change.
+- Measured (390x844): mixer strip 518 -> 394 px (1 -> 3 strips visible); theme picker 441 -> 236 px.
+- PASS (local): TypeScript (app and e2e), ESLint, 76 unit tests, 84 Playwright tests, npm audit, build, smoke.
+- CI budget: one CI run, one mirror transfer, one Cloudflare build expected.
+- PENDING: CI run and SHA, mirror sync, Cloudflare build. NOT RUN: physical devices, touch feel, screen reader, Windows scaling, human visual review. Desktop and other page redesigns not done.
+
 ## Release candidate 0.1.0-beta.33 — 17 December 2026
 
 - Authored by: Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. Why: shell layout fix for phone and desktop after beta.32 went live. How: measured beta.32, moved chrome into flow, re-targeted tests, re-measured, full local gate, one push to ClassicBrandCo main.

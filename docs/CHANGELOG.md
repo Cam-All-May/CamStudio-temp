@@ -1,3 +1,24 @@
+## 0.1.0-beta.34 — 17 December 2026 (release candidate; phone page density)
+
+**Authored by:** Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. **Why:** the owner asked to continue with the remaining page work after beta.33. Claude measured each page on a 390x844 phone first and fixed only what the measurements showed. **How:** small class hooks in three components plus one CSS override layer, then new Playwright tests, then the full local gate. **CI runs for this batch:** one expected.
+
+### Measured before (beta.33) and after (beta.34), Chromium emulation at 390x844
+- Mixer: one channel strip was 518 px tall and 1 strip was visible per screen; now 394 px with 3 strips visible in one swipeable row, and the strips start 102 px higher (351 -> 249 px).
+- Settings theme picker: 441 px tall -> 236 px (3-up grid, every tile still at least 44 px tall).
+- Mixer, Vocal Studio and Effects headers: in-page Play and Stop are now 44 px icon buttons on one row with the page action (they used to wrap onto two or three rows). They keep their workspace-specific playback; they were not hidden because they audition a different source than the dock.
+- Record: the take dock was `position: fixed` and covered the timer; it is now sticky inside the page scroller.
+- A test caught a real bug while building this: absolutely positioned screen-reader labels inside the new scroll row pushed the whole page 156 px wider than the screen (546 px). Fixed by making the scroller a positioned container; the page now has 0 px horizontal overflow.
+
+### Not done
+- Desktop density, Vocal Studio section layout, Library table, Palette two-column, Edit Session inspector drawer: not changed and not measured in this batch. Phone only.
+- `/effects` is not a route (the Effects page is `/fx`); noted so nobody repeats my first measurement mistake.
+- NOT RUN: physical devices, real touch and swipe feel, screen readers, Windows scaling, human review of the visual result.
+
+### Verification
+- PASS (local, Node 22.23.5): `tsc -p cam.typecheck.json`, `tsc -p cam.e2e.typecheck.json`, ESLint, 76 unit tests, 84 Playwright tests (4 new), `npm audit`, `vite build`, artifact smoke.
+- Back-fill: beta.33 canonical CI run 50015954339 (commit `f585ad0`) passed all four jobs, including the mirror transfer. Cloudflare build and Worker version are not observable from the sandbox: PENDING.
+- PENDING for this push: CI run, mirror sync, Cloudflare build.
+
 ## 0.1.0-beta.33 — 17 December 2026 (release candidate; shell layout redesign)
 
 **Authored by:** Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. **Why:** the owner asked for the mobile and desktop UI to be fixed after beta.32 went live, and pasted advice from another AI about 14 screenshots. Claude measured the real layout first (below) instead of trusting the advice. **How:** measure beta.32 in Chromium emulation, move chrome into normal document flow, re-target tests whose design contract changed, re-measure, run the full local gate. **CI runs for this batch:** one expected.

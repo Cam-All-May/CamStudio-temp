@@ -291,3 +291,52 @@ test.describe('beta.33 in-flow shell', () => {
     await expect(page.getByText(/LOCAL-FIRST/)).toHaveCount(0);
   });
 });
+
+test.describe('beta.34 phone density', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('mixer shows all strips in one swipeable row and each strip fits on screen', async ({ page }) => {
+    await page.goto('/mixer');
+    const strips = page.locator('.mixer-track-panel > article');
+    await expect(strips).toHaveCount(4);
+    const boxes = await strips.evaluateAll(els => els.map(el => { const r = el.getBoundingClientRect(); return { top: Math.round(r.top), height: Math.round(r.height), width: Math.round(r.width) }; }));
+    expect(new Set(boxes.map(b => b.top)).size, 'one row').toBe(1);
+    for (const b of boxes) { expect(b.height).toBeLessThanOrEqual(420); expect(b.width).toBeGreaterThanOrEqual(148); }
+    const docOverflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(docOverflow).toBe(0);
+    for (const key of ['mute', 'solo', 'arm']) {
+      const box = await page.getByRole('button', { name: new RegExp('^' + key + ' Audio 01') }).boundingBox();
+      expect(box!.width).toBeGreaterThanOrEqual(44); expect(box!.height).toBeGreaterThanOrEqual(44);
+    }
+  });
+
+  test('in-page Play and Stop stay as 44 px icon buttons on one row with the export action', async ({ page }) => {
+    await page.goto('/mixer');
+    const play = page.getByRole('button', { name: /^Play Mixer session playback/ });
+    const stop = page.getByRole('button', { name: /^Stop Mixer session playback/ });
+    const exportBtn = page.getByRole('button', { name: /Export stereo mix/ });
+    const [a, b, c] = await Promise.all([play.boundingBox(), stop.boundingBox(), exportBtn.boundingBox()]);
+    expect(a!.width).toBeGreaterThanOrEqual(44); expect(a!.height).toBeGreaterThanOrEqual(44);
+    expect(Math.abs(a!.y - b!.y)).toBeLessThan(4); expect(Math.abs(a!.y - c!.y)).toBeLessThan(6);
+    await expect(page.locator('.workspace-transport .wt-label').first()).toBeHidden();
+  });
+
+  test('theme picker is a compact grid and still switches themes', async ({ page }) => {
+    await page.goto('/settings');
+    const tiles = page.locator('[data-settings-section="appearance"] button[data-theme]');
+    await expect(tiles).toHaveCount(10);
+    const tops = await tiles.evaluateAll(els => els.map(el => Math.round(el.getBoundingClientRect().top)));
+    expect(new Set(tops).size, 'at most four rows').toBeLessThanOrEqual(4);
+    const heights = await tiles.evaluateAll(els => els.map(el => el.getBoundingClientRect().height));
+    for (const h of heights) expect(h).toBeGreaterThanOrEqual(44);
+    await tiles.nth(3).click();
+    await expect(tiles.nth(3)).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('record take dock is in the scroll flow, not fixed over the timer', async ({ page }) => {
+    await page.goto('/record');
+    const dock = page.locator('.record-mobile-dock');
+    await expect(dock).toBeVisible();
+    expect(await dock.evaluate(el => getComputedStyle(el).position)).toBe('sticky');
+  });
+});

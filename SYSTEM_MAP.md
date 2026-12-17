@@ -1,7 +1,7 @@
 # CAM Studio — system map
 
 **Last source review:** 16 December 2026  
-**Source application version:** `0.1.0-beta.33` (candidate including beta.32 and beta.31; CI, mirror and production promotion pending)
+**Source application version:** `0.1.0-beta.34` (candidate including beta.33, beta.32 and beta.31; CI, mirror and production promotion pending)
 **Verified production application version:** `0.1.0-beta.27`  
 **Beta.27 release commit:** `8194f31687b20f456999a83fa496513453b94410` (source and production mirror main refs match)
 
