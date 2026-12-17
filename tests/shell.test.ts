@@ -69,3 +69,65 @@ describe('beta.30 tap tempo', () => {
     assert.equal(bpmFromTaps(taps), 120);
   });
 });
+
+import { midiClipFromParsed, parseMidiFile, writeMidiFile } from '@/lib/midi/smf';
+describe('beta.32 standard MIDI file round trip', () => {
+  const build = () => {
+    let clip = createMidiClip('t1', 'Keys 1', 8, 0);
+    clip = replaceMidiNote(clip, createMidiNote(60, 0, 1, 100));
+    clip = replaceMidiNote(clip, createMidiNote(64, 1.5, 0.5, 80, 2));
+    clip = replaceMidiNote(clip, createMidiNote(67, 4, 2, 127));
+    return clip;
+  };
+  it('writes a valid format 0 header and parses it back with tempo, signature, name and notes', () => {
+    const bytes = writeMidiFile(build(), 96, '4/4');
+    assert.equal(String.fromCharCode(...bytes.slice(0, 4)), 'MThd');
+    const parsed = parseMidiFile(bytes);
+    assert.equal(Math.round(parsed.bpm ?? 0), 96);
+    assert.equal(parsed.signature, '4/4');
+    assert.equal(parsed.name, 'Keys 1');
+    assert.equal(parsed.notes.length, 3);
+    const { clip, dropped } = midiClipFromParsed(parsed, 't2', '4/4', 3, 'x');
+    assert.equal(dropped, 0);
+    assert.equal(clip.trackId, 't2');
+    assert.equal(clip.start, 3);
+    const sorted = [...clip.notes].sort((a, b) => a.startBeat - b.startBeat);
+    assert.deepEqual(sorted.map(n => [n.pitch, n.startBeat, n.durationBeats, n.velocity, n.channel]), [[60, 0, 1, 100, 0], [64, 1.5, 0.5, 80, 2], [67, 4, 2, 127, 0]]);
+  });
+  it('keeps beat positions in 6/8 where a beat is an eighth note', () => {
+    const parsed = parseMidiFile(writeMidiFile(build(), 120, '6/8'));
+    assert.equal(parsed.signature, '6/8');
+    const { clip } = midiClipFromParsed(parsed, 't', '6/8', 0, 'x');
+    assert.equal([...clip.notes].sort((a, b) => a.startBeat - b.startBeat)[2].startBeat, 4);
+  });
+  it('rejects garbage, truncated, SMPTE and oversized input with readable errors', () => {
+    assert.throws(() => parseMidiFile(new Uint8Array([1, 2, 3, 4])), /Not a Standard MIDI File|truncated/);
+    const good = writeMidiFile(build(), 120, '4/4');
+    assert.throws(() => parseMidiFile(good.slice(0, good.length - 6)), /truncated|damaged/);
+    const smpte = Uint8Array.from(good); smpte[12] = 0xe7;
+    assert.throws(() => parseMidiFile(smpte), /SMPTE/);
+    assert.throws(() => parseMidiFile(new Uint8Array(1_000_001)), /1 MB/);
+    assert.throws(() => writeMidiFile(build(), 0, '4/4'), /Tempo/);
+  });
+  it('handles running status and note-on velocity zero as note-off', () => {
+    const body = [0, 0xff, 0x2f, 0];
+    const track = [0, 0x90, 60, 100, 120, 60, 0, 0, 0xff, 0x2f, 0];
+    const bytes = Uint8Array.from([0x4d, 0x54, 0x68, 0x64, 0, 0, 0, 6, 0, 0, 0, 1, 1, 0xe0, 0x4d, 0x54, 0x72, 0x6b, 0, 0, 0, track.length, ...track]);
+    void body;
+    const parsed = parseMidiFile(bytes);
+    assert.equal(parsed.notes.length, 1);
+    assert.equal(parsed.notes[0].durationTicks, 120);
+  });
+});
+
+import { dragMidiClipStart } from '@/lib/midi/clipOps';
+describe('beta.32 MIDI clip drag', () => {
+  it('snaps, clamps at zero and tolerates bad input', () => {
+    assert.equal(dragMidiClipStart(2, 100, 50, 0.5), 4);
+    assert.equal(dragMidiClipStart(2, 26, 50, 0.5), 2.5);
+    assert.equal(dragMidiClipStart(1, -500, 50, 0.5), 0);
+    assert.equal(dragMidiClipStart(1, 25, 50, 0), 1.5);
+    assert.equal(dragMidiClipStart(3, Number.NaN, 50, 0.5), 3);
+    assert.equal(dragMidiClipStart(3, 10, 0, 0.5), 3);
+  });
+});

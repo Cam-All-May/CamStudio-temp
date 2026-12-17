@@ -1,5 +1,7 @@
 # CAM Studio — DAW reference research and merge decisions
 
+> **Brick status update (16 December 2026, Claude):** B1 tap tempo (beta.30), count-in and metronome level (beta.32; arrangement playback only) are done. B7b MIDI file import/export is done (beta.32); selectable instrument voices are not. B8 piano-roll drag/resize shipped in beta.31 (ChatGPT, test repaired by Claude); velocity lane, multi-select and touch long-press are not. B4, B9, B10, B11 and B12 remain open.
+
 **Status:** Research and decision record. Documentation only; no runtime change, no app version change.
 **Date:** 16 December 2026 (revised after reading `ClassicBrandCo/CamStudio:main` at `219f794`)
 **Baseline:** CAM Studio 0.1.0-beta.27 in production (Worker version 96). Beta.26 (persistent preview dock) and beta.27 (playable MIDI foundation) shipped after the first draft of this document; the brick plan below has been corrected for that.

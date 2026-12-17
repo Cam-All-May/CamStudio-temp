@@ -1,3 +1,29 @@
+## 0.1.0-beta.32 — 16 December 2026 (release candidate; heavy batch including beta.31)
+
+**Authored by:** Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. The beta.31 piano-roll gesture feature was authored by OpenAI ChatGPT (GPT-6) on branch `feat/beta31-cross-device-midi-workstation`; Claude merged it (fast-forward on top of `58adf5d`) and fixed its test code. **Why:** the owner asked for one heavy batch instead of many small pushes (see the CI and build budget in `AGENTS.md`), and the audit's remaining shell and MIDI items were still open. **How:** pure helpers with unit tests first, then engine, Transport, Timeline and Inspector wiring, then Playwright acceptance, then the full local gate. **CI runs for this batch:** one (beta.31 plus beta.32 together).
+
+### Merged from beta.31 (by ChatGPT, unchanged app code)
+- Piano-roll notes can be dragged for beat and pitch and resized from the right edge.
+- Its first CI run (branch run 49730705313) failed at "Typecheck browser acceptance suite" (`cam.e2e.typecheck.json`, TS2345 twice) before any browser test ran. After typing was fixed, its gesture test also failed for real: the note was below the visible scroll area on small viewports, the resize distance was fixed at 44 px although the grid width changes from 390 to 3440 px, and the length control's label was written as "Note length (beats)" when the app label is "Note length". Claude changed only the test (`e2e/responsive.spec.ts`) to scroll the note into view, scale drag distance by one beat's pixel width and use the real labels. The gesture now passes at 390, 768, 1366 and 3440 px. Application gesture code is untouched.
+
+### New in beta.32
+- **Standard MIDI File export and import** (`src/lib/midi/smf.ts`): "Export MIDI file" writes the selected clip as a format 0 `.mid` (480 PPQ, tempo, time signature, clip name; beats are 1/denominator notes so 6/8 round-trips). "Import MIDI file" reads format 0/1 PPQ files, merges tracks, handles running status and note-on velocity 0, rejects SMPTE timing, damaged or truncated data, files over 1 MB and more than 5000 notes, drops notes outside the supported range and says how many, and places the clip on the selected track at the playhead. Imports and exports are not sent anywhere; they stay on the device.
+- **MIDI clip drag-to-move** on the timeline with snapping (`dragMidiClipStart`), pointer capture and one undoable "Move MIDI clip" commit. A drag does not open the piano roll; a plain click still does. Arrow keys and the toolbar nudge buttons remain.
+- **MIDI inspector** (`src/lib/midi/selection.ts`, `Inspector.tsx`): selecting a MIDI clip shows name, start in seconds, track, note count, length and a mute toggle; edits are undoable and use existing project fields (no schema change).
+- **Count-in**: a transport toggle ("IN") adds one bar of clicks (the signature's numerator) before arrangement playback by delaying the playback anchor; pending clicks are cancelled by Stop. Tablet and desktop only for now (the phone transport row has no room).
+- **Metronome level** slider (0–100% of a capped gain, default unchanged at 0.07), persisted; metronome clicks are scheduled by one shared `click()` and no longer double up during a count-in.
+- Persisted keys: `cam-count-in`, `cam-metronome-level`.
+- Tests: 8 new unit tests (76 total) and 10 new Playwright tests (73 total including the repaired beta.31 gesture test).
+
+### Not in this release
+- Count-in for recording (the recorder uses its own path), phone access to count-in and metronome level, selectable instrument voices for MIDI, velocity lane and multi-select in the piano roll, MIDI hardware input, FX browser, drum maker, local generator.
+- Count-in and metronome timing were verified only by reading the scheduling logic and by UI persistence tests, not by measuring audio output or listening: NOT RUN by ear or with an audio analyser.
+
+### Verification
+- PASS (local, Node 22.23.5): `tsc -p cam.typecheck.json`, `tsc -p cam.e2e.typecheck.json`, ESLint, 76 unit tests, 73 Playwright tests (Chromium emulation, temporary out-of-repo config), `npm audit` 0 vulnerabilities, `vite build`, artifact smoke.
+- Lesson recorded: CI runs `tsc -p cam.e2e.typecheck.json` before Playwright. Earlier Claude batches passed it by luck of style, not because it was run; it is now in the documented local gate.
+- PENDING: canonical CI on the pushed commit, mirror sync, Cloudflare build. NOT RUN: physical devices, real touch, screen readers, MIDI hardware, human listening.
+
 ## 0.1.0-beta.31 — 16 December 2026 (cross-device MIDI workstation candidate)
 
 **Authored by:** OpenAI ChatGPT (GPT-6) for the project owner. **Why:** piano-roll notes supported numeric editing but not direct pointer manipulation. **How:** pointer-captured movement by beat/pitch and right-edge duration resizing using the existing immutable MIDI model; viewport-parameterized Playwright acceptance; release documentation.
@@ -10,7 +36,7 @@
 - App and lockfile root version advanced to beta.31.
 
 ### Verification
-- PENDING: source CI, browser acceptance, mirror synchronization, Cloudflare Workers Build and live bundle verification.
+- PENDING: source CI, browser acceptance, mirror synchronization, Cloudflare Workers Build and live bundle verification. (Update by Claude: the branch CI run failed on test typing; see beta.32 for the repair. It ships inside beta.32.)
 - NOT RUN: physical Android/iOS touch, Windows native scaling and trackpad, tablet rotation, screen reader, real MIDI hardware and human listening.
 - No MIDI hardware input, MIDI file import/export, selectable sample instruments, drum sequencer, sampler, buses or automation are added.
 

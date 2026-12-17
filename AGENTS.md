@@ -28,7 +28,7 @@ Every push to source `main` triggers the full GitHub Actions workflow (including
 1. **One push = one substantial release batch.** A push to `main` must carry a heavy batch: several related bricks or fixes together (for example, more than one feature plus its tests, version bump, lockfile and all docs). A single small tweak, a lone docs edit, a typo fix or a ledger back-fill is NOT a reason to push.
 2. **Never push docs-only or ledger-only commits on their own.** Recording a CI result, an owner confirmation or a Worker version belongs in the next release batch's ledger entry. Keep it in the working tree and ship it with the next code release.
 3. **Never push one release per feature.** Do not bump the version and push for each small brick. Accumulate bricks locally, run the full local gate once, bump once, push once.
-4. **Pre-push check, in this order:** (a) count what the batch contains; if it is a single small change, stop and keep working; (b) run the full local gate (typecheck, lint, unit tests, Playwright, audit, build, smoke); (c) confirm no other push is waiting on CI; (d) push once.
+4. **Pre-push check, in this order:** (a) count what the batch contains; other agents may have pushed branches, so `git fetch` and merge or rebase them into the batch first; if it is a single small change, stop and keep working; (b) run the full local gate (typecheck, lint, unit tests, Playwright, audit, build, smoke); (c) confirm no other push is waiting on CI; (d) push once.
 5. **Do not wait on CI by pushing again.** If a CI run is in progress, do not push another commit on top of it. Fix failures locally and push the fix inside the next batch, unless production is broken.
 6. **When in doubt, ask the owner** before pushing a batch that is not clearly substantial. Pushing less is always safe; pushing too often is not recoverable (the runs are already spent).
 7. Never work around the budget by editing workflows, disabling gates, using skip flags to bypass the checks that guard the mirror, or pushing to the mirror directly. Workflow or trigger changes require explicit owner approval.
@@ -54,6 +54,7 @@ Run the same commands used by canonical CI, using Node 22 and the committed lock
 ```bash
 npm ci
 npx tsc -p cam.typecheck.json
+npx tsc -p cam.e2e.typecheck.json   # CI runs this before Playwright; type errors in e2e/ fail the run before any test executes
 npx eslint src tests e2e playwright.config.ts --config eslint.config.mjs
 node --test scripts/run-tests.mjs
 npm audit --audit-level=low

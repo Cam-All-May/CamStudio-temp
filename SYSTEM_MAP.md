@@ -1,7 +1,7 @@
 # CAM Studio — system map
 
 **Last source review:** 16 December 2026  
-**Source application version:** `0.1.0-beta.31` (candidate; CI, mirror and production promotion pending)
+**Source application version:** `0.1.0-beta.32` (candidate including beta.31; CI, mirror and production promotion pending)
 **Verified production application version:** `0.1.0-beta.27`  
 **Beta.27 release commit:** `8194f31687b20f456999a83fa496513453b94410` (source and production mirror main refs match)
 
@@ -120,3 +120,5 @@ Still separate NOT RUN gates: physical Android/iOS, actual Windows scaling/input
 - Timeline snap preference lives in `localStorage` key `cam-timeline-snap` (`src/lib/timeline/snapPref.ts`). MIDI clip edits go through `src/lib/midi/clipOps.ts`.
 - Loop window is edited through the timeline "Set loop range" dialog (`src/lib/timeline/loopRange.ts`); phones hide the Studio header Play group (`hide-on-phone`) because the edge dock owns Play there.
 - Tempo can be set by tapping (`src/lib/timeline/tapTempo.ts`, button in `Transport.tsx`); the change is committed once after 1.2 s of no taps.
+- MIDI files: `src/lib/midi/smf.ts` (pure reader/writer). MIDI clip selection is a small shared store (`src/lib/midi/selection.ts`) used by `Timeline.tsx` and `Inspector.tsx`; drag math is `dragMidiClipStart` in `clipOps.ts`.
+- Engine: `engine.countIn` (one bar before arrangement playback, `cam-count-in`) and `engine.metronomeLevel` (`cam-metronome-level`); all clicks go through `engine.click()` and are cancelled by `stop()`.

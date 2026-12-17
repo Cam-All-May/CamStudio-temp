@@ -1,3 +1,13 @@
+## Release candidate 0.1.0-beta.32 (includes beta.31) — 16 December 2026
+
+- Authored by: Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac; beta.31 piano-roll gestures by OpenAI ChatGPT (GPT-6). Why: one heavy batch per the CI budget rule; close MIDI and transport gaps. How: fast-forward merge of the beta.31 branch, repair of its e2e test, new pure helpers with unit tests, UI wiring, Playwright acceptance, full local gate, one push to ClassicBrandCo main.
+- Branch evidence: beta.31 branch CI run 49730705313 on `cfa338f` failed at the e2e typecheck step; mirror transfer correctly skipped. Nothing from that run reached `main` or production.
+- Scope: smf.ts, clipOps drag helper, MIDI selection store, MIDI inspector, count-in and metronome level in the engine/transport, timeline drag/import/export. No schema, DSP or dependency change; no new network use.
+- PASS (local): TypeScript (app and e2e), ESLint, 76 unit tests, 73 Playwright tests, npm audit (0 vulnerabilities), build, artifact smoke.
+- CI budget: this batch is expected to consume one CI run, one mirror transfer and one Cloudflare build.
+- PENDING: source CI run and SHA, mirror sync, Cloudflare build and Worker version.
+- NOT RUN: physical devices, audio output measurement of count-in/metronome, screen reader, MIDI hardware, human listening.
+
 ## Release candidate 0.1.0-beta.31 — 16 December 2026
 
 - Authored by: OpenAI ChatGPT (GPT-6) for the project owner. Why: remove the numeric-only piano-roll interaction gap and validate the MIDI editing workflow across phone, tablet, desktop and ultrawide layouts. How: pointer-captured note move/resize, retain numeric properties, add viewport-parameterized Playwright coverage and update product/system documentation.

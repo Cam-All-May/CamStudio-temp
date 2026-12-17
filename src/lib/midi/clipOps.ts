@@ -27,3 +27,10 @@ export function duplicateMidiClip(clip: MidiClip, beatSeconds: number): MidiClip
 export function removeMidiClip(clips: MidiClip[], id: string): MidiClip[] {
   return clips.filter(clip => clip.id !== id);
 }
+
+/** Start time (seconds) of a clip dragged by dxPixels, snapped to the interval and never below zero. */
+export function dragMidiClipStart(originalStart: number, dxPixels: number, pixelsPerSecond: number, snapInterval: number): number {
+  if (!Number.isFinite(originalStart) || !Number.isFinite(dxPixels) || !Number.isFinite(pixelsPerSecond) || pixelsPerSecond <= 0) return Math.max(0, Number.isFinite(originalStart) ? originalStart : 0);
+  const raw = Math.max(0, originalStart + dxPixels / pixelsPerSecond);
+  return Number.isFinite(snapInterval) && snapInterval > 0 ? Math.max(0, Math.round(raw / snapInterval) * snapInterval) : raw;
+}
