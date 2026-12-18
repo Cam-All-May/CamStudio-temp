@@ -509,3 +509,53 @@ button{min-height:44px!important;min-width:44px!important}
   /* Record: the take dock is sticky inside the scroller, never fixed over the timer. */
   .record-mobile-dock{position:sticky!important;bottom:6px!important;left:auto!important;right:auto!important;margin:10px 0 4px!important;z-index:5!important}
 }
+
+/* beta.35 dock layer: docked zones, floating windows, splitters. Desktop only (DockHost renders nothing on phone). */
+.dock-zone{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;background:hsl(var(--panel));flex:0 0 auto}
+.dock-zone-left{border-right:1px solid hsl(var(--border))}
+.dock-zone-right{border-left:1px solid hsl(var(--border))}
+.dock-zone-bottom{border-top:1px solid hsl(var(--border));width:100%}
+.dock-splitter{position:absolute;z-index:6;background:transparent;transition:background .15s}
+.dock-splitter:hover,.dock-splitter:focus-visible,body.dock-dragging .dock-splitter{background:hsl(var(--primary)/.55)}
+.dock-splitter-left{right:-3px;top:0;bottom:0;width:6px;cursor:col-resize}
+.dock-splitter-right{left:-3px;top:0;bottom:0;width:6px;cursor:col-resize}
+.dock-splitter-bottom{top:-3px;left:0;right:0;height:6px;cursor:row-resize}
+.dock-tabs,.dock-title{display:flex;align-items:center;gap:2px;min-height:38px;padding:0 6px 0 4px;border-bottom:1px solid hsl(var(--border));background:hsl(var(--raised)/.55);user-select:none;touch-action:none}
+.dock-tab{min-height:34px!important;min-width:0!important;padding:0 12px;font-size:12px;font-weight:600;letter-spacing:.02em;color:hsl(var(--subtle));border-bottom:2px solid transparent}
+.dock-tab[aria-selected="true"]{color:hsl(var(--foreground));border-bottom-color:hsl(var(--primary))}
+.dock-grip{flex:1;align-self:stretch;cursor:grab;min-width:16px}
+.dock-actions{display:flex;align-items:center;gap:2px;margin-left:auto}
+.dock-btn{min-height:30px!important;min-width:30px!important;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;color:hsl(var(--subtle))}
+.dock-btn:hover{background:hsl(var(--raised));color:hsl(var(--foreground))}
+.dock-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+.dock-float-layer{position:absolute;inset:0;pointer-events:none;z-index:25;overflow:hidden}
+.dock-window{position:absolute;display:flex;flex-direction:column;pointer-events:auto;background:hsl(var(--panel));border:1px solid hsl(var(--border));border-radius:12px;overflow:hidden;box-shadow:0 18px 48px -12px rgb(0 0 0/.55),0 0 0 1px hsl(var(--primary)/.12)}
+.dock-window:focus-within{border-color:hsl(var(--primary)/.6)}
+.dock-title{cursor:grab;touch-action:none}
+.dock-title:active{cursor:grabbing}
+.dock-title-text{padding:0 8px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:hsl(var(--foreground))}
+.dock-resize{position:absolute;right:0;bottom:0;width:18px;height:18px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 55%,hsl(var(--subtle)/.7) 55%,hsl(var(--subtle)/.7) 62%,transparent 62%,transparent 74%,hsl(var(--subtle)/.7) 74%,hsl(var(--subtle)/.7) 81%,transparent 81%)}
+.dock-drop-hint{position:absolute;z-index:30;pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:hsl(var(--primary));background:hsl(var(--primary)/.14);border:2px dashed hsl(var(--primary)/.7);border-radius:10px;margin:6px}
+.dock-drop-left{left:0;top:0;bottom:0;width:260px}
+.dock-drop-right{right:0;top:0;bottom:0;width:300px}
+.dock-drop-bottom{left:0;right:0;bottom:0;height:200px}
+body.dock-dragging{user-select:none;cursor:grabbing}
+.dock-hint{padding:10px 12px;font-size:11px;line-height:1.5;color:hsl(var(--subtle))}
+.dock-empty{padding:12px;font-size:12px;color:hsl(var(--subtle))}
+.dock-tree ul{margin:0;padding:0 0 0 14px;list-style:none}.dock-tree{margin:0;padding:4px 6px;list-style:none}
+.dock-row{display:flex;width:100%;align-items:center;gap:8px;min-height:36px!important;padding:0 10px;border-radius:8px;font-size:12px;text-align:left;color:hsl(var(--foreground))}
+.dock-row:hover{background:hsl(var(--raised))}
+.dock-row[aria-pressed="true"]{background:hsl(var(--primary)/.16);color:hsl(var(--primary))}
+.dock-row-track{font-weight:600}.dock-row-clip{color:hsl(var(--subtle))}
+.dock-dot{width:9px;height:9px;border-radius:99px;flex:none}
+.dock-meta{margin-left:auto;font-size:10px;letter-spacing:.06em;color:hsl(var(--subtle));text-transform:uppercase}
+.dock-meters{padding:14px}.dock-meter-label{display:flex;justify-content:space-between;margin-bottom:10px;font-size:10px;letter-spacing:.14em;color:hsl(var(--subtle))}
+.dock-assistant{padding:10px;display:flex;flex-direction:column;gap:8px}
+.dock-ask{display:flex;align-items:center;gap:8px;padding:0 4px 0 12px;border:1px solid hsl(var(--border));border-radius:10px;background:hsl(var(--background));color:hsl(var(--primary))}
+.dock-ask:focus-within{border-color:hsl(var(--primary)/.7);box-shadow:0 0 0 3px hsl(var(--primary)/.14)}
+.dock-ask input{flex:1;min-width:0;min-height:44px;background:transparent;outline:none;font-size:13px;color:hsl(var(--foreground))}
+.dock-suggest{margin:0;padding:0;list-style:none}
+.dock-menu [role=menuitemcheckbox],.dock-menu [role=menuitem]{min-height:40px}
+@media (prefers-reduced-motion:reduce){.dock-splitter{transition:none}}
+@media (forced-colors:active){.dock-window,.dock-zone{border:1px solid CanvasText}.dock-tab[aria-selected="true"]{border-bottom-color:Highlight}}
+@media (max-width:767px){.dock-zone,.dock-float-layer{display:none!important}}

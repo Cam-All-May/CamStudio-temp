@@ -16,6 +16,7 @@ import NewProjectDialog from '@/components/features/NewProjectDialog';
 import ExportDialog from '@/components/features/ExportDialog';
 import CommandPalette from '@/components/features/CommandPalette';
 import HelpDialog from '@/components/features/HelpDialog';
+import DockHost from '@/components/dock/DockHost';
 import AssetPreviewDock from '@/components/features/AssetPreviewDock';
 const Home=lazy(()=>import('@/pages/Home')),Studio=lazy(()=>import('@/pages/Studio')),Record=lazy(()=>import('@/pages/Record')),Vocals=lazy(()=>import('@/pages/Vocals')),Mixer=lazy(()=>import('@/pages/Mixer')),Effects=lazy(()=>import('@/pages/Effects')),Library=lazy(()=>import('@/pages/Library')),Bridge=lazy(()=>import('@/pages/Bridge')),Settings=lazy(()=>import('@/pages/Settings')),NotFound=lazy(()=>import('@/pages/NotFound'));
 export default function App(){
@@ -30,6 +31,7 @@ export default function App(){
    <Topbar onAction={a.onAction}/>
    {!phone&&<Transport onAction={a.onAction}/>}
    {a.working&&<div className="shrink-0 border-b bg-primary/10 px-6 py-2 text-xs text-primary" role="status">{a.working} Indeterminate progress; original files remain unchanged.</div>}
+   <DockHost onAction={a.onAction}>
    <AnimatePresence mode="wait" initial={false}>
     <motion.main key={location.pathname} className="workspace min-h-0 flex-1 overflow-hidden" initial={reduceMotion?false:{opacity:0,y:7}} animate={{opacity:1,y:0}} exit={reduceMotion?undefined:{opacity:0,y:-4}} transition={{duration:reduceMotion?0:.18,ease:[.2,.75,.25,1]}}>
      <Suspense fallback={<div className="flex h-full items-center justify-center text-sm text-subtle">Opening workspace…</div>}>
@@ -50,6 +52,7 @@ export default function App(){
      </Suspense>
     </motion.main>
    </AnimatePresence>
+   </DockHost>
    <AssetPreviewDock />
    {phone&&<PhoneTransport onAction={a.onAction}/>}
    <MobileTabBar onAction={a.onAction}/>

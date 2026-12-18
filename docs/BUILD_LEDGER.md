@@ -1,3 +1,13 @@
+## Release candidate 0.1.0-beta.35 — 19 December 2026
+
+- Authored by: Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. Why: the owner asked for a dockable, floating, customizable desktop studio, a rethink of menus and an AI-ready core. How: pure tested layout model, dock UI, shared command registry, offline CoProducer panel, plans written as docs, then tests and the full local gate, one push to ClassicBrandCo main.
+- Back-fill: beta.34 CI run 50111994807 on `d5fc86e` passed. Mirror SHA and Cloudflare IDs not observable from the sandbox.
+- Scope: `src/lib/dock/*`, `src/components/dock/*`, `src/lib/commands/*`, `src/lib/assistant/provider.ts`, Command center rewired to the registry, Studio hides its embedded inspector only while the docked one is open, View menu in the top bar, `docs/STUDIO_TRANSITION_PLAN.md`, `docs/AI_INTEGRATION_ARCHITECTURE.md`. No schema, engine, dependency or route change; phone unchanged.
+- Bugs caught by tests during this batch: side docks squeezed the page to 192 px at 1024 px (fixed with `effectiveSizes`); an `isolation:isolate` on the dock host trapped modals under the transport and broke the piano-roll close button in 6 existing tests (removed; all pass).
+- PASS (local): TypeScript (app and e2e), ESLint, 89 unit tests (13 new), 93 Playwright tests (9 new in `e2e/dock.spec.ts`), npm audit (0), build, artifact smoke.
+- CI budget: one CI run, one mirror transfer, one Cloudflare build expected.
+- PENDING: CI run and SHA, mirror sync, Cloudflare build. NOT RUN: Safari, Firefox, touch dragging, screen readers, multi-monitor, human judgement of look and feel. Not done: page-to-panel conversion, menu merge (awaiting owner decision), new themes, any language-model provider.
+
 ## Release candidate 0.1.0-beta.34 — 17 December 2026
 
 - Authored by: Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. Why: remaining phone page density after beta.33. How: measured, class hooks plus one CSS layer, four new Playwright tests, full local gate, one push to ClassicBrandCo main.

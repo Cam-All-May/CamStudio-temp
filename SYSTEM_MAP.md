@@ -1,7 +1,7 @@
 # CAM Studio — system map
 
 **Last source review:** 16 December 2026  
-**Source application version:** `0.1.0-beta.34` (candidate including beta.33, beta.32 and beta.31; CI, mirror and production promotion pending)
+**Source application version:** `0.1.0-beta.35` (candidate including beta.34, beta.33, beta.32 and beta.31; CI, mirror and production promotion pending)
 **Verified production application version:** `0.1.0-beta.27`  
 **Beta.27 release commit:** `8194f31687b20f456999a83fa496513453b94410` (source and production mirror main refs match)
 
@@ -122,3 +122,9 @@ Still separate NOT RUN gates: physical Android/iOS, actual Windows scaling/input
 - Tempo can be set by tapping (`src/lib/timeline/tapTempo.ts`, button in `Transport.tsx`); the change is committed once after 1.2 s of no taps.
 - MIDI files: `src/lib/midi/smf.ts` (pure reader/writer). MIDI clip selection is a small shared store (`src/lib/midi/selection.ts`) used by `Timeline.tsx` and `Inspector.tsx`; drag math is `dragMidiClipStart` in `clipOps.ts`.
 - Engine: `engine.countIn` (one bar before arrangement playback, `cam-count-in`) and `engine.metronomeLevel` (`cam-metronome-level`); all clicks go through `engine.click()` and are cancelled by `stop()`.
+
+## Dock, commands and assistant (beta.35)
+- `src/lib/dock/layout.ts`: pure dock model (zones left/right/bottom, floating rects, presets, `sanitizeLayout`, `effectiveSizes`). `src/lib/dock/store.ts`: external store persisted at `localStorage` key `cam-dock-layout-v1`.
+- `src/components/dock/DockHost.tsx` wraps `<main class="workspace">` in `App.tsx` on tablet/desktop only (phone renders children unchanged). `ViewMenu.tsx` is in the top bar. `panels.tsx` holds Inspector, Browser, Meters and CoProducer.
+- `src/lib/commands/registry.ts` and `run.ts`: one command list used by the Command center, the CoProducer panel and (planned) menus and shortcuts. `src/lib/assistant/provider.ts`: proposal-only provider boundary; only the local offline matcher exists.
+- Plans: `docs/STUDIO_TRANSITION_PLAN.md`, `docs/AI_INTEGRATION_ARCHITECTURE.md`.

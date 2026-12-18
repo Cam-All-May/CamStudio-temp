@@ -1,3 +1,30 @@
+## 0.1.0-beta.35 — 19 December 2026 (release candidate; dockable desktop studio foundation)
+
+**Authored by:** Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. **Why:** the owner said beta.33 and beta.34 changed mostly the phone and asked for the desktop and web to become a full-screen studio with floating, freely dockable, customizable panels, rethought menus, strong themes and an AI-ready core. **How:** a pure, tested layout model first; then the dock UI; a shared command registry; then tests, which found two real bugs. **CI runs for this batch:** one expected.
+
+### What changed
+- **Dock system (desktop and tablet only):** left, right and bottom docks with tabs and draggable splitters; floating windows (drag, resize, keyboard move and resize); drag a window to a screen edge to dock it, drag a docked tab strip out to float it; five layouts (Clean, Compose, Mix, Assist, Floating) and Reset; saved in `localStorage` (`cam-dock-layout-v1`), validated on load. Default is Clean, so a fresh desktop looks like beta.34.
+- **View menu** in the top bar: toggle panels, apply a layout, reset, full screen.
+- **Four real panels:** Inspector (the existing inspector, docked; the Studio page hides its embedded copy only while the docked one is open), Browser (tracks, audio clips and MIDI clips with selection), Meters (master output), CoProducer.
+- **Command registry** (`src/lib/commands/registry.ts`): one list of every action, used by the Command center (rewired from its private list) and CoProducer; includes panel, layout and full-screen commands. Machine-readable catalogue for a future assistant.
+- **CoProducer panel:** offline command matcher with a provider boundary; destructive commands need a second click; no model, no network.
+- **Docs:** `docs/STUDIO_TRANSITION_PLAN.md` (honest status, menu rethink proposal, phases) and `docs/AI_INTEGRATION_ARCHITECTURE.md`.
+- No schema, engine, DSP, dependency or route change. Phone is unchanged.
+
+### Bugs found by the new tests and fixed in this batch
+- An `isolation:isolate` rule on the dock host trapped modals beneath the transport and broke the piano-roll close button (6 existing tests failed); removed, all pass.
+- With two docks open at 1024 px the page in the middle was squeezed to 192 px. The side docks now shrink together so the page keeps at least 420 px (`effectiveSizes`, unit-tested).
+- (beta.34 back-fill) a scroll-row overflow bug, already recorded under beta.34.
+
+### Not done, stated plainly
+- The existing pages (Mixer, Vocal Studio, Effects, Library, Settings) are NOT converted to panels yet; they still fill the centre. The menu rethink (merge Studio and Edit, File menu, FX Browser) is a PROPOSAL awaiting owner decisions. New themes and motion are planned. No language model is connected.
+- NOT RUN: Safari, Firefox, touch dragging, screen readers, real multi-monitor use, human judgement of look and feel.
+
+### Verification
+- PASS (local, Node 22.23.5): `tsc` (app and e2e), ESLint, 89 unit tests (13 new), 93 Playwright tests (9 new), `npm audit`, `vite build`, artifact smoke.
+- Back-fill: beta.34 canonical CI run 50111994807 on `d5fc86e` passed. Cloudflare build and mirror SHA are not observable from the sandbox: PENDING.
+- PENDING for this push: CI run, mirror sync, Cloudflare build.
+
 ## 0.1.0-beta.34 — 17 December 2026 (release candidate; phone page density)
 
 **Authored by:** Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. **Why:** the owner asked to continue with the remaining page work after beta.33. Claude measured each page on a 390x844 phone first and fixed only what the measurements showed. **How:** small class hooks in three components plus one CSS override layer, then new Playwright tests, then the full local gate. **CI runs for this batch:** one expected.
