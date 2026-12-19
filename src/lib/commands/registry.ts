@@ -17,13 +17,14 @@ export interface Command {
 }
 
 const act = (id: string, title: string, group: Command['group'], action: string, keywords: string[] = [], destructive = false): Command => ({ id, title, group, action, keywords, kind: 'action', destructive });
-const WORKSPACES: Array<[string, string]> = [['Home', 'home'], ['Studio', 'studio'], ['Record', 'record'], ['Edit', 'edit'], ['Vocals', 'vocals'], ['Mixer', 'mixer'], ['FX', 'fx'], ['Library', 'library'], ['Bridge', 'bridge'], ['Settings', 'settings']];
+const WORKSPACES: Array<[string, string]> = [['Home', 'home'], ['Studio (Arrange)', 'studio'], ['Record', 'record'], ['Studio in Edit mode', 'edit'], ['Vocals', 'vocals'], ['Mixer', 'mixer'], ['FX', 'fx'], ['Library', 'library'], ['Import & Backup', 'bridge'], ['Settings', 'settings']];
 
 export const COMMANDS: readonly Command[] = [
   act('session.new', 'Create a new session', 'Session', 'new', ['project', 'blank']),
   act('session.save', 'Save project locally', 'Session', 'save', ['store']),
   act('session.saveAs', 'Duplicate session / Save as', 'Session', 'save-as', ['copy']),
   act('session.import', 'Import audio', 'Session', 'import', ['file', 'wav', 'mp3']),
+  act('session.importPackage', 'Restore from CAMX backup', 'Session', 'import-package', ['camx', 'restore', 'open project', 'zip']),
   act('session.export', 'Export stereo mix', 'Session', 'export', ['bounce', 'render', 'wav']),
   act('session.backup', 'Export project backup (.camx)', 'Session', 'backup', ['camx', 'archive']),
   act('session.record', 'Record / stop dry take', 'Session', 'record-toggle', ['mic', 'capture']),
@@ -70,5 +71,10 @@ export function searchCommands(query: string, limit = 8): Match[] {
 
 /** Machine-readable catalogue for a future tool-calling assistant. Contains no user data. */
 export function describeForAgents(): Array<{ id: string; title: string; group: string; destructive: boolean; requiresHumanConfirmation: boolean }> {
-  return COMMANDS.map(c => ({ id: c.id, title: c.title, group: c.group, destructive: !!c.destructive, requiresHumanConfirmation: !!c.destructive || c.id === 'session.new' || c.id === 'session.import' }));
+  return COMMANDS.map(c => ({ id: c.id, title: c.title, group: c.group, destructive: !!c.destructive, requiresHumanConfirmation: !!c.destructive || c.id === 'session.new' || c.id === 'session.import' || c.id === 'session.importPackage' }));
 }
+
+/** Menus are data: every item is a registry command id, so menus, palette, CoProducer and (later) shortcuts cannot drift apart. */
+export const FILE_MENU: readonly string[] = ['session.new', 'session.save', 'session.saveAs', '-', 'session.import', 'session.importPackage', 'session.export', '-', 'session.backup', 'go.bridge', '-', 'go.home', 'go.settings', 'help.help'];
+export const EDIT_MENU: readonly string[] = ['edit.undo', 'edit.redo', '-', 'edit.addTrack', 'edit.split', 'edit.duplicate', 'edit.delete', '-', 'edit.loop', 'session.record'];
+

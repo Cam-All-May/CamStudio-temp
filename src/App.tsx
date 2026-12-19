@@ -39,7 +39,7 @@ export default function App(){
        <Route path="/" element={<Navigate to="/studio" replace/>}/>
        <Route path="/home" element={<Home onAction={a.onAction}/>}/>
        <Route path="/studio" element={<Studio onAction={a.onAction}/>}/>
-       <Route path="/edit" element={<Studio editing onAction={a.onAction}/>}/>
+       <Route path="/edit" element={<Navigate to="/studio?mode=edit" replace/>}/>
        <Route path="/record" element={<Record onAction={a.onAction}/>}/>
        <Route path="/vocals" element={<Vocals onAction={a.onAction}/>}/>
        <Route path="/mixer" element={<Mixer onAction={a.onAction}/>}/>

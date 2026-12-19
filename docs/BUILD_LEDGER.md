@@ -1,3 +1,13 @@
+## Release candidate 0.1.0-beta.36 — 19 December 2026
+
+- Authored by: Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. Why: the owner approved the menu proposals (merge Studio and Edit, Import & Backup into File) and asked for the Mixer dock, FX Browser and a heavy batch. How: built on the beta.35 registry and dock model, tests per behaviour, full local gate, one push to ClassicBrandCo main.
+- Back-fill: beta.35 CI run 50410445313 on `77cf7e3` passed all four jobs including the mirror transfer. Cloudflare IDs not observable from the sandbox.
+- Scope: Arrange/Edit switch and `/edit` redirect, registry-driven File and Edit menu bar, Mixer and FX Browser panels, Mix and Sound design layouts, themed menu surfaces, top-bar overlap fix, docs (plan statuses, system map, responsive acceptance list). No schema, engine, dependency or CAMX change; phone unchanged.
+- Bugs caught by tests or screenshots during this batch: unstyled (transparent) dropdown menus; project-name button overlapping the new menus at 1024 to 1600 px; a keyboard-focus-loss design in my first fader (replaced by a commit-on-release control that keeps focus); two beta.35 tests that became ambiguous once "FX Browser" existed (tests tightened).
+- PASS (local): TypeScript (app and e2e), ESLint, 91 unit tests, 102 Playwright tests, npm audit (0), build, artifact smoke (run just before the push).
+- CI budget: one CI run, one mirror transfer, one Cloudflare build expected. This is the largest batch so far: 6 new/changed UI surfaces, 11 new tests.
+- PENDING: CI run and SHA, mirror sync, Cloudflare build. NOT RUN: Safari, Firefox, touch, screen readers, multi-monitor, human look-and-feel review. Not done: Record/Vocals/Library/Settings as panels, live-sounding fader in the Mixer panel, Track/Tools/Help menus, any language model.
+
 ## Release candidate 0.1.0-beta.35 — 19 December 2026
 
 - Authored by: Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. Why: the owner asked for a dockable, floating, customizable desktop studio, a rethink of menus and an AI-ready core. How: pure tested layout model, dock UI, shared command registry, offline CoProducer panel, plans written as docs, then tests and the full local gate, one push to ClassicBrandCo main.

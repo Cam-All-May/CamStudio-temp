@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { applyPreset, clampRect, clampZoneSize, closePanel, effectiveSizes, MIN_CENTER, defaultLayout, dockPanel, dockedIn, edgeHit, floatPanel, floating, focusPanel, moveFloat, openPanel, PANEL_IDS, PRESETS, resizeZone, sanitizeLayout, togglePanel } from '../src/lib/dock/layout';
-import { COMMANDS, describeForAgents, getCommand, searchCommands } from '../src/lib/commands/registry';
+import { COMMANDS, EDIT_MENU, FILE_MENU, describeForAgents, getCommand, searchCommands } from '../src/lib/commands/registry';
 import { localCommandProvider, validateProposals } from '../src/lib/assistant/provider';
 
 const B = { width: 1200, height: 700 };
@@ -93,6 +93,20 @@ test('agent catalogue flags destructive commands for human confirmation', () => 
   const cat = describeForAgents();
   assert.equal(cat.find(c => c.id === 'edit.delete')!.requiresHumanConfirmation, true);
   assert.equal(cat.find(c => c.id === 'edit.undo')!.requiresHumanConfirmation, false);
+});
+
+test('menu bar items are all real registry commands and Import & Backup lives in the File menu', () => {
+  for (const id of [...FILE_MENU, ...EDIT_MENU]) if (id !== '-') assert.ok(getCommand(id), id);
+  assert.ok(FILE_MENU.includes('go.bridge') && FILE_MENU.includes('session.backup') && FILE_MENU.includes('session.importPackage'));
+  assert.equal(getCommand('go.edit')!.action, 'edit');
+});
+
+test('mix and sound-design layouts dock the mixer along the bottom', () => {
+  assert.equal(applyPreset('mix')!.panels.mixer.zone, 'bottom');
+  assert.equal(applyPreset('mix')!.panels.mixer.placement, 'docked');
+  const sound = applyPreset('sound')!;
+  assert.equal(sound.panels.fx.placement, 'docked'); assert.equal(sound.panels.fx.zone, 'left');
+  assert.equal(sound.panels.meters.placement, 'hidden');
 });
 
 test('assistant provider proposes only real commands and validation drops invented ids', async () => {

@@ -1,6 +1,6 @@
 // Pure dock layout model for the desktop studio. No DOM, no storage: everything here is unit-testable.
 export type DockZone = 'left' | 'right' | 'bottom';
-export type DockPanelId = 'inspector' | 'browser' | 'meters' | 'assistant';
+export type DockPanelId = 'inspector' | 'browser' | 'meters' | 'assistant' | 'mixer' | 'fx';
 export type Placement = 'hidden' | 'docked' | 'floating';
 export interface Rect { x: number; y: number; w: number; h: number }
 export interface PanelState { placement: Placement; zone: DockZone; rect: Rect; z: number }
@@ -8,18 +8,20 @@ export interface ZoneState { size: number; active: DockPanelId | null }
 export interface DockLayout { version: 1; panels: Record<DockPanelId, PanelState>; zones: Record<DockZone, ZoneState>; zCounter: number }
 export interface Bounds { width: number; height: number }
 
-export const PANEL_IDS: readonly DockPanelId[] = ['inspector', 'browser', 'meters', 'assistant'];
+export const PANEL_IDS: readonly DockPanelId[] = ['inspector', 'browser', 'meters', 'assistant', 'mixer', 'fx'];
 export const ZONES: readonly DockZone[] = ['left', 'right', 'bottom'];
 export const PANEL_META: Record<DockPanelId, { title: string; zone: DockZone; w: number; h: number; hint: string }> = {
   inspector: { title: 'Inspector', zone: 'right', w: 320, h: 460, hint: 'Exact values for the selected track, clip or MIDI clip' },
   browser: { title: 'Browser', zone: 'left', w: 280, h: 460, hint: 'Tracks and clips in this session; click to select' },
   meters: { title: 'Meters', zone: 'right', w: 280, h: 220, hint: 'Master output level' },
   assistant: { title: 'CoProducer', zone: 'right', w: 360, h: 420, hint: 'Type what you want; runs the same commands as the palette' },
+  mixer: { title: 'Mixer', zone: 'bottom', w: 760, h: 280, hint: 'Level, pan, mute, solo and arm for every track' },
+  fx: { title: 'FX Browser', zone: 'left', w: 300, h: 460, hint: 'Search factory and user presets and load one on the selected track' },
 };
 export const ZONE_LIMITS: Record<DockZone, { min: number; max: number; fallback: number }> = {
   left: { min: 200, max: 560, fallback: 280 },
   right: { min: 240, max: 600, fallback: 320 },
-  bottom: { min: 120, max: 520, fallback: 220 },
+  bottom: { min: 120, max: 520, fallback: 300 },
 };
 export const MIN_FLOAT = { w: 220, h: 140 };
 const TITLE_GRAB = 80; // px of a floating title bar that must stay reachable
@@ -149,7 +151,8 @@ function preset(spec: Partial<Record<DockPanelId, { zone: DockZone } | 'float'>>
 export const PRESETS: readonly Preset[] = [
   { id: 'clean', name: 'Clean', description: 'Only the page. No docked panels.', build: defaultLayout },
   { id: 'compose', name: 'Compose', description: 'Browser on the left, Inspector on the right.', build: () => preset({ browser: { zone: 'left' }, inspector: { zone: 'right' } }) },
-  { id: 'mix', name: 'Mix', description: 'Inspector and Meters docked right, Browser left.', build: () => preset({ browser: { zone: 'left' }, inspector: { zone: 'right' }, meters: { zone: 'right' } }) },
+  { id: 'mix', name: 'Mix', description: 'Mixer along the bottom, Inspector and Meters right, Browser left.', build: () => preset({ browser: { zone: 'left' }, inspector: { zone: 'right' }, meters: { zone: 'right' }, mixer: { zone: 'bottom' } }) },
+  { id: 'sound', name: 'Sound design', description: 'FX Browser left, Inspector right, Mixer along the bottom.', build: () => preset({ fx: { zone: 'left' }, inspector: { zone: 'right' }, mixer: { zone: 'bottom' } }) },
   { id: 'assist', name: 'Assist', description: 'CoProducer on the right with the Browser on the left.', build: () => preset({ browser: { zone: 'left' }, assistant: { zone: 'right' } }) },
   { id: 'float', name: 'Floating', description: 'Inspector, Meters and CoProducer as free windows.', build: () => preset({ inspector: 'float', meters: 'float', assistant: 'float' }) },
 ];

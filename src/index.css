@@ -559,3 +559,29 @@ body.dock-dragging{user-select:none;cursor:grabbing}
 @media (prefers-reduced-motion:reduce){.dock-splitter{transition:none}}
 @media (forced-colors:active){.dock-window,.dock-zone{border:1px solid CanvasText}.dock-tab[aria-selected="true"]{border-bottom-color:Highlight}}
 @media (max-width:767px){.dock-zone,.dock-float-layer{display:none!important}}
+
+/* beta.36: Mixer and FX Browser dock panels, menu bar */
+.dock-mixer{display:flex;gap:8px;padding:10px;overflow-x:auto;min-height:100%;align-items:stretch}
+.dock-strip{flex:0 0 168px;display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid hsl(var(--border));border-radius:10px;background:hsl(var(--raised)/.5)}
+.dock-strip-name{display:flex;align-items:center;gap:8px;width:100%;padding:0 8px;border-radius:8px;font-size:12px;font-weight:600;text-align:left;color:hsl(var(--foreground))}
+.dock-strip-name[aria-pressed="true"]{background:hsl(var(--primary)/.16);color:hsl(var(--primary))}
+.dock-strip-toggles{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.dock-strip-toggles button{font-size:12px;font-weight:700;border:1px solid hsl(var(--border));border-radius:8px;color:hsl(var(--subtle))}
+.dock-strip-toggles button[aria-pressed="true"]{background:hsl(var(--primary)/.2);border-color:hsl(var(--primary)/.6);color:hsl(var(--primary))}
+.dock-strip-field{display:flex;flex-direction:column;gap:2px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--subtle))}
+.dock-strip-field>span{display:flex;justify-content:space-between}.dock-strip-field output{font-family:ui-monospace,monospace;color:hsl(var(--foreground))}
+.dock-strip-field input{width:100%}
+.dock-fx{display:flex;flex-direction:column;min-height:0}
+.dock-fx-controls{display:flex;gap:6px;padding:8px 8px 0}
+.dock-fx-controls input,.dock-fx-controls select{min-height:40px;border:1px solid hsl(var(--border));border-radius:8px;background:hsl(var(--background));padding:0 10px;font-size:12px;color:hsl(var(--foreground))}
+.dock-fx-controls input{flex:1;min-width:0}.dock-fx-controls select{max-width:42%}
+.menubar{margin-left:4px}.menubar-trigger{gap:6px}
+@media (max-width:1023px){.menubar-label{display:none}}
+/* beta.36: menus must paint their own surface (the shared dropdown classes are not themed). */
+.dock-menu{z-index:60;min-width:220px;padding:6px;border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--raised));color:hsl(var(--foreground));box-shadow:0 18px 48px -10px rgb(0 0 0/.6)}
+.dock-menu [role=menuitem],.dock-menu [role=menuitemcheckbox]{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 28px;border-radius:8px;font-size:13px;cursor:pointer;outline:none;position:relative}
+.dock-menu [role=menuitem]{padding-left:12px}
+.dock-menu [role=menuitem][data-highlighted],.dock-menu [role=menuitemcheckbox][data-highlighted]{background:hsl(var(--primary)/.16);color:hsl(var(--primary))}
+.dock-menu [role=menuitemcheckbox] span:first-child{position:absolute;left:8px;display:inline-flex}
+.dock-menu [role=separator]{height:1px;margin:6px 4px;background:hsl(var(--border))}
+.dock-menu [role=presentation],.dock-menu .dock-menu-label{padding:6px 12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:hsl(var(--subtle))}

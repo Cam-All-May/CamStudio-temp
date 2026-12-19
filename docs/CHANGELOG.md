@@ -1,3 +1,25 @@
+## 0.1.0-beta.36 — 19 December 2026 (release candidate; merged Arrange/Edit, menu bar, Mixer and FX Browser docks)
+
+**Authored by:** Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. **Why:** the owner approved the menu proposals in `docs/STUDIO_TRANSITION_PLAN.md` (merge Studio and Edit, move Import & Backup into a File menu) and asked for the Mixer dock and FX Browser plus a heavy batch. **How:** panels and menus are built on the beta.35 registry and dock model; each new behaviour has a Playwright or unit test. **CI runs for this batch:** one expected.
+
+### What changed
+- **Studio and Edit are one workspace.** An Arrange / Edit switch in the Studio header (`/studio?mode=edit`). `/edit` redirects there, so bookmarks and the `edit` command still work. The sidebar no longer lists Edit.
+- **File and Edit menus** in the desktop top bar, built from registry command ids (`FILE_MENU`, `EDIT_MENU`), so menus, Command center and CoProducer cannot drift apart. File holds New, Save, Save as, Import audio, Restore from CAMX backup, Export, Backup, Open Import & Backup workspace, Home, Settings, Help. Import & Backup left the sidebar; the `/bridge` route and the CAMX format are unchanged. New registry command: Restore from CAMX backup (flagged for human confirmation in the AI catalogue).
+- **Mixer dock panel** (bottom dock): per-track select, mute, solo, arm, level (dB) and pan, using the existing session API, one undo step per change; keyboard focus is kept while adjusting.
+- **FX Browser dock panel** (left dock): search and category filter over factory and user presets; loading replaces the selected track's insert chain after a confirmation and can be undone.
+- **Layouts:** Mix now includes the Mixer along the bottom; new Sound design layout (FX Browser, Inspector, Mixer). Default stays Clean.
+- **Fixes found while testing:** menus had no background (the shared dropdown classes are not themed) and now paint their own themed surface; the project-name button overlapped the new menus on 1024 to 1600 px top bars (fixed, with a no-overlap test at 768, 1024, 1280 and 1600 px); "Saved locally" text now shows from 2xl widths and stays available to screen readers below that.
+- No schema, engine, DSP or dependency change. Phone unchanged (the menu bar, docks and mode switch are desktop-only).
+
+### Not done, stated plainly
+- Record, Vocal Studio, Library, Settings and the piano roll are still full pages. The Mixer and Effects pages still exist beside their panels. The Mixer panel fader does not sound live while dragging (it commits on release) and has no meters. No Track/Tools/Help menus, no shortcut map from the registry yet. No language model.
+- NOT RUN: Safari, Firefox, touch, screen readers, multi-monitor, human judgement of look and feel.
+
+### Verification
+- PASS (local, Node 22.23.5): `tsc` (app and e2e), ESLint, 91 unit tests (2 new), 102 Playwright tests (9 new in `e2e/dock.spec.ts`), `npm audit`, `vite build`, artifact smoke.
+- Back-fill: beta.35 canonical CI run 50410445313 on `77cf7e3` passed all four jobs including the mirror transfer. Cloudflare build not observable from the sandbox: PENDING.
+- PENDING for this push: CI run, mirror sync, Cloudflare build.
+
 ## 0.1.0-beta.35 — 19 December 2026 (release candidate; dockable desktop studio foundation)
 
 **Authored by:** Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. **Why:** the owner said beta.33 and beta.34 changed mostly the phone and asked for the desktop and web to become a full-screen studio with floating, freely dockable, customizable panels, rethought menus, strong themes and an AI-ready core. **How:** a pure, tested layout model first; then the dock UI; a shared command registry; then tests, which found two real bugs. **CI runs for this batch:** one expected.

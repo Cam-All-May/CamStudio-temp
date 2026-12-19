@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { BUILD } from '@/lib/buildInfo';
-import { House,AudioLines,Mic,Scissors,MicVocal,SlidersHorizontal,WandSparkles,FolderOpen,ArrowLeftRight,Settings2,PanelLeftClose,PanelLeftOpen } from 'lucide-react';
-const items=[{to:'home',name:'Home',Icon:House},{to:'studio',name:'Studio',Icon:AudioLines},{to:'record',name:'Record',Icon:Mic},{to:'edit',name:'Edit',Icon:Scissors},{to:'vocals',name:'Vocal Studio',Icon:MicVocal},{to:'mixer',name:'Mixer',Icon:SlidersHorizontal},{to:'fx',name:'Effects',Icon:WandSparkles},{to:'library',name:'Library',Icon:FolderOpen},{to:'bridge',name:'Import & Backup',Icon:ArrowLeftRight}];
+import { House,AudioLines,Mic,MicVocal,SlidersHorizontal,WandSparkles,FolderOpen,Settings2,PanelLeftClose,PanelLeftOpen } from 'lucide-react';
+const items=[{to:'home',name:'Home',Icon:House},{to:'studio',name:'Studio',Icon:AudioLines},{to:'record',name:'Record',Icon:Mic},{to:'vocals',name:'Vocal Studio',Icon:MicVocal},{to:'mixer',name:'Mixer',Icon:SlidersHorizontal},{to:'fx',name:'Effects',Icon:WandSparkles},{to:'library',name:'Library',Icon:FolderOpen}];
 interface Props{collapsed:boolean;onToggle:()=>void}
 export default function Sidebar({collapsed,onToggle}:Props){
  return <aside data-desktop-sidebar data-collapsed={collapsed} className={`app-sidebar z-30 hidden shrink-0 flex-col border-r bg-panel transition-[width] duration-200 ease-out md:flex ${collapsed?'app-sidebar-collapsed':'app-sidebar-expanded'}`}>

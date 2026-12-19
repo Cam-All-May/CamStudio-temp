@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Send, Sparkles } from 'lucide-react';
 import { useSession } from '@/hooks/useSession';
 import Inspector from '@/components/features/Inspector';
@@ -8,7 +8,9 @@ import { setMidiSelection, useMidiSelection } from '@/lib/midi/selection';
 import { getCommand } from '@/lib/commands/registry';
 import { runCommand } from '@/lib/commands/run';
 import { localCommandProvider, validateProposals, type Proposal } from '@/lib/assistant/provider';
+import { BUILT_IN_PRESETS } from '@/constants/allPresets';
 import type { DockPanelId } from '@/lib/dock/layout';
+import type { Preset } from '@/types/project';
 
 function BrowserPanel() {
   const s = useSession(); const midiSel = useMidiSelection();
@@ -38,6 +40,65 @@ function MetersPanel() {
     <div className="dock-meter-label"><span>MASTER OUTPUT</span></div>
     <Meter getAnalyser={() => engine.master} label />
     <p className="dock-hint">Live from the shared audio engine. Silent until audio plays.</p>
+  </div>;
+}
+
+/** Range input that previews locally and commits once on release, so a drag is one undo step and keyboard focus is never lost. */
+function CommitRange({ value, min, max, step, label, disabled, onCommit }: { value: number; min: number; max: number; step: number; label: string; disabled?: boolean; onCommit: (v: number) => void }) {
+  const [local, setLocal] = useState(value); const dragging = useRef(false);
+  useEffect(() => { if (!dragging.current) setLocal(value); }, [value]);
+  const commit = () => { dragging.current = false; if (local !== value) onCommit(local); };
+  return <input type="range" min={min} max={max} step={step} value={local} aria-label={label} disabled={disabled}
+    onPointerDown={() => { dragging.current = true; }} onChange={e => setLocal(Number(e.target.value))}
+    onPointerUp={e => { dragging.current = false; const v = Number(e.currentTarget.value); if (v !== value) onCommit(v); }}
+    onKeyUp={commit} onBlur={commit} />;
+}
+
+function MixerPanel() {
+  const s = useSession(); const tracks = s.project.tracks;
+  return <div className="dock-mixer" data-testid="panel-mixer">
+    {tracks.length === 0 && <p className="dock-empty">No tracks yet.</p>}
+    {tracks.map(t => {
+      const selected = s.selectedTrack === t.id;
+      return <div key={t.id} className="dock-strip" role="group" aria-label={`${t.name} channel`}>
+        <button type="button" className="dock-strip-name" aria-pressed={selected} onClick={() => s.selectTrack(t.id)}><span className="dock-dot" style={{ background: t.color }} aria-hidden /><span className="truncate">{t.name}</span></button>
+        <div className="dock-strip-toggles">
+          <button type="button" aria-pressed={t.mute} aria-label={`Mute ${t.name}`} disabled={s.recording} onClick={() => s.updateTrack(t.id, { mute: !t.mute })}>M</button>
+          <button type="button" aria-pressed={t.solo} aria-label={`Solo ${t.name}`} disabled={s.recording} onClick={() => s.updateTrack(t.id, { solo: !t.solo })}>S</button>
+          <button type="button" aria-pressed={t.arm} aria-label={`Arm ${t.name}`} disabled={s.recording} onClick={() => s.updateTrack(t.id, { arm: !t.arm })}>R</button>
+        </div>
+        <label className="dock-strip-field"><span>Level <output>{t.gain.toFixed(1)} dB</output></span>
+          <CommitRange value={t.gain} min={-60} max={12} step={0.1} label={`${t.name} level in decibels`} disabled={s.recording} onCommit={v => s.updateTrack(t.id, { gain: v })} /></label>
+        <label className="dock-strip-field"><span>Pan <output>{t.pan === 0 ? 'C' : `${Math.round(Math.abs(t.pan) * 100)}${t.pan < 0 ? 'L' : 'R'}`}</output></span>
+          <CommitRange value={t.pan} min={-1} max={1} step={0.01} label={`${t.name} pan`} disabled={s.recording} onCommit={v => s.updateTrack(t.id, { pan: v })} /></label>
+      </div>;
+    })}
+  </div>;
+}
+
+function FxBrowserPanel() {
+  const s = useSession(); const [query, setQuery] = useState(''); const [category, setCategory] = useState('All');
+  const users = useMemo<Preset[]>(() => { try { const v = JSON.parse(localStorage.getItem('cam-user-presets') || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } }, []);
+  const all = useMemo(() => [...BUILT_IN_PRESETS, ...users], [users]);
+  const categories = useMemo(() => ['All', ...Array.from(new Set(all.map(p => p.category)))], [all]);
+  const q = query.trim().toLowerCase();
+  const found = all.filter(p => (category === 'All' || p.category === category) && (!q || `${p.name} ${p.tags.join(' ')} ${p.description}`.toLowerCase().includes(q)));
+  const shown = found.slice(0, 80);
+  const target = s.project.tracks.find(t => t.id === s.selectedTrack) ?? s.project.tracks[0];
+  const load = (p: Preset) => {
+    if (!target || s.recording) return;
+    if (!window.confirm(`Replace the insert chain on "${target.name}" with "${p.name}"? Source recordings stay unchanged. Undo restores the previous chain.`)) return;
+    s.updateTrack(target.id, { chain: structuredClone(p.chain) });
+  };
+  return <div className="dock-fx" data-testid="panel-fx">
+    <div className="dock-fx-controls">
+      <input type="search" aria-label="Search presets" placeholder="Search presets" value={query} onChange={e => setQuery(e.target.value)} autoComplete="off" />
+      <select aria-label="Preset category" value={category} onChange={e => setCategory(e.target.value)}>{categories.map(c => <option key={c}>{c}</option>)}</select>
+    </div>
+    <p className="dock-hint">{target ? <>Loads onto <strong>{target.name}</strong>. </> : 'Add a track first. '}{found.length} match{found.length === 1 ? '' : 'es'}{found.length > shown.length ? `, showing ${shown.length}` : ''}.</p>
+    <ul className="dock-tree" aria-label="Presets">
+      {shown.map(p => <li key={p.id}><button type="button" className="dock-row" title={p.description} disabled={!target || s.recording} aria-label={`Load ${p.name} on ${target?.name ?? 'track'}`} onClick={() => load(p)}><span className="truncate">{p.name}</span><span className="dock-meta">{p.category}</span></button></li>)}
+    </ul>
   </div>;
 }
 
@@ -73,5 +134,7 @@ export function PanelContent({ id, onAction }: { id: DockPanelId; onAction: (a: 
     case 'browser': return <BrowserPanel />;
     case 'meters': return <MetersPanel />;
     case 'assistant': return <AssistantPanel onAction={onAction} />;
+    case 'mixer': return <MixerPanel />;
+    case 'fx': return <FxBrowserPanel />;
   }
 }

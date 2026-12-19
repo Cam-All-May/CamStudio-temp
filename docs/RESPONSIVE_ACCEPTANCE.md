@@ -26,7 +26,7 @@ Prevent responsive regressions across the ten workspace routes before a source c
 
 ## Route coverage
 
-Every profile loads Home, Studio, Edit, Record, Vocal Studio, Mixer, Effects, Library, Import & Backup and Settings.
+Every profile loads Home, Studio (Arrange and Edit mode; `/edit` redirects), Record, Vocal Studio, Mixer, Effects, Library, Import & Backup (reached from the File menu, no longer in the sidebar) and Settings.
 
 Each route must keep the application shell visible and avoid document-level or workspace-level horizontal overflow.
 

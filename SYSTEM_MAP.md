@@ -37,21 +37,21 @@ ClassicBrandCo/CamStudio:main
 ## 3. UI and route map
 
 `src/App.tsx` owns the global application shell:
-- `Sidebar`: desktop/tablet workspace navigation and persisted collapse state.
-- `Topbar`: project-level controls and workspace actions.
+- `Sidebar`: desktop/tablet workspace navigation and persisted collapse state. Eight destinations since beta.36 (Edit and Import & Backup removed; see routes).
+- `Topbar`: project-level controls and workspace actions. Desktop also has a registry-driven `MenuBar` (File, Edit; `src/components/dock/MenuBar.tsx`) next to the View menu.
 - `Transport`: tablet/desktop compact transport row. `PhoneTransport`: phone-only in-flow dock with a More bottom sheet (beta.33). Shared hooks: `src/hooks/useTransportSettings.ts`.
 - `MobileTabBar`: five mobile destinations plus New Project (navigation only). Play, Save and Export live in the top bar on desktop and in the phone dock/More sheet; there are no floating action pills.
 - Routed `main.workspace`: independent route viewport with lazy-loaded pages.
 
 Routes:
 - `/home`: project overview and project management.
-- `/studio` and `/edit`: multitrack arrangement and non-destructive editing.
+- `/studio`: multitrack arrangement with an Arrange / Edit mode switch (`/studio?mode=edit`). `/edit` is kept only as a redirect to `/studio?mode=edit` so old links and bookmarks still work (beta.36).
 - `/record`: microphone capture, take management and recording recovery.
 - `/vocals`: vocal chain editing and native processing.
 - `/mixer`: track controls and master metering.
 - `/fx`: factory/user effect chains and preset management.
 - `/library`: source/take/render asset browser.
-- `/bridge`: CAMX import/export and backup/restore.
+- `/bridge`: CAMX import/export and backup/restore. No longer in the sidebar (beta.36); reach it from File menu > Open Import & Backup workspace, the Command center, or the Home page.
 - `/settings`: themes, local storage, diagnostics and optional cloud settings.
 
 Responsive breakpoints: phone below 768px; compact tablet rail 768–1023px; desktop rail from 1024px. Desktop Home/Mixer panels use bounded grid regions and independent scroll. Mobile transport sits above the safe-area-aware bottom navigation; floating actions remain in the thumb zone.
@@ -125,6 +125,6 @@ Still separate NOT RUN gates: physical Android/iOS, actual Windows scaling/input
 
 ## Dock, commands and assistant (beta.35)
 - `src/lib/dock/layout.ts`: pure dock model (zones left/right/bottom, floating rects, presets, `sanitizeLayout`, `effectiveSizes`). `src/lib/dock/store.ts`: external store persisted at `localStorage` key `cam-dock-layout-v1`.
-- `src/components/dock/DockHost.tsx` wraps `<main class="workspace">` in `App.tsx` on tablet/desktop only (phone renders children unchanged). `ViewMenu.tsx` is in the top bar. `panels.tsx` holds Inspector, Browser, Meters and CoProducer.
+- `src/components/dock/DockHost.tsx` wraps `<main class="workspace">` in `App.tsx` on tablet/desktop only (phone renders children unchanged). `ViewMenu.tsx` is in the top bar. `panels.tsx` holds six panels: Inspector, Browser, Meters, CoProducer, Mixer (bottom dock) and FX Browser.
 - `src/lib/commands/registry.ts` and `run.ts`: one command list used by the Command center, the CoProducer panel and (planned) menus and shortcuts. `src/lib/assistant/provider.ts`: proposal-only provider boundary; only the local offline matcher exists.
 - Plans: `docs/STUDIO_TRANSITION_PLAN.md`, `docs/AI_INTEGRATION_ARCHITECTURE.md`.

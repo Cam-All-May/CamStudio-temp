@@ -10,14 +10,14 @@ test.beforeEach(async ({ page }) => { await page.goto('/studio'); await expect(p
 
 test('View menu toggles panels and docks the Browser on the left with selectable tracks', async ({ page }) => {
   await openView(page);
-  await page.getByRole('menuitemcheckbox', { name: 'Browser' }).click();
+  await page.getByRole('menuitemcheckbox', { name: 'Browser', exact: true }).click();
   const zone = page.locator('[data-dock-zone="left"]');
   await expect(zone).toBeVisible();
   const row = zone.getByRole('button', { name: /Audio 02/ });
   await row.click();
   await expect(row).toHaveAttribute('aria-pressed', 'true');
   await openView(page);
-  await page.getByRole('menuitemcheckbox', { name: 'Browser' }).click();
+  await page.getByRole('menuitemcheckbox', { name: 'Browser', exact: true }).click();
   await expect(zone).toHaveCount(0);
 });
 
@@ -65,7 +65,7 @@ test('floating windows move by mouse and keyboard, resize, and dock back with En
 });
 
 test('dragging a docked tab strip out floats it and dropping at the edge docks it again', async ({ page }) => {
-  await openView(page); await page.getByRole('menuitemcheckbox', { name: 'Browser' }).click();
+  await openView(page); await page.getByRole('menuitemcheckbox', { name: 'Browser', exact: true }).click();
   const grip = page.locator('[data-dock-zone="left"] .dock-grip');
   const g = (await grip.boundingBox())!;
   await page.mouse.move(g.x + 4, g.y + 10); await page.mouse.down(); await page.mouse.move(g.x + 400, g.y + 200, { steps: 10 }); await page.mouse.up();
@@ -122,4 +122,98 @@ test('phone has no dock chrome at all', async ({ browser }) => {
   await expect(page.getByRole('button', { name: 'View and layout' })).toBeHidden();
   await expect(page.locator('[data-dock-zone], [data-dock-float]')).toHaveCount(0);
   await ctx.close();
+});
+
+test.describe('beta.36 merged Arrange/Edit, menu bar, Mixer and FX Browser', () => {
+  test('old /edit link redirects into Studio Edit mode and the mode switch round-trips', async ({ page }) => {
+    await page.goto('/edit');
+    await expect(page).toHaveURL(/\/studio\?mode=edit$/);
+    const group = page.getByRole('group', { name: 'Workspace mode' });
+    await expect(group.getByRole('button', { name: 'Edit' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('heading', { name: 'Edit session' })).toBeVisible();
+    await group.getByRole('button', { name: 'Arrange' }).click();
+    await expect(page).toHaveURL(/\/studio$/);
+    await expect(page.getByRole('heading', { name: 'Session studio' })).toBeVisible();
+    const nav = page.getByRole('navigation', { name: 'Workspaces' });
+    await expect(nav.getByRole('link', { name: 'Studio', exact: true })).toBeVisible();
+    await expect(nav.getByRole('link', { name: 'Edit', exact: true })).toHaveCount(0);
+    await expect(nav.getByRole('link', { name: /Import & Backup/ })).toHaveCount(0);
+  });
+
+  test('File menu holds import, backup and the Import & Backup workspace', async ({ page }) => {
+    await page.getByRole('button', { name: 'File menu' }).click();
+    for (const name of ['Create a new session', 'Save project locally', 'Import audio', 'Restore from CAMX backup', 'Export stereo mix', 'Export project backup (.camx)']) await expect(page.getByRole('menuitem', { name })).toBeVisible();
+    const chooser = page.waitForEvent('filechooser');
+    await page.getByRole('menuitem', { name: 'Restore from CAMX backup' }).click();
+    await chooser;
+    await page.getByRole('button', { name: 'File menu' }).click();
+    await page.getByRole('menuitem', { name: 'Open Import & Backup workspace' }).click();
+    await expect(page).toHaveURL(/\/bridge$/);
+  });
+
+  test('Edit menu adds a track and undo takes it back', async ({ page }) => {
+    await preset(page, 'Mix');
+    const strips = page.getByTestId('panel-mixer').getByRole('group');
+    const before = await strips.count();
+    await page.getByRole('button', { name: 'Edit menu' }).click();
+    await page.getByRole('menuitem', { name: 'Add audio track' }).click();
+    await expect(strips).toHaveCount(before + 1);
+    await page.getByRole('button', { name: 'Edit menu' }).click();
+    await page.getByRole('menuitem', { name: 'Undo', exact: true }).click();
+    await expect(strips).toHaveCount(before);
+  });
+
+  test('Mixer dock: mute toggles, level is keyboard-adjustable without losing focus, and undo reverts', async ({ page }) => {
+    await preset(page, 'Mix');
+    const mixer = page.getByTestId('panel-mixer');
+    const mute = mixer.getByRole('button', { name: 'Mute Audio 01' });
+    await expect(mute).toHaveAttribute('aria-pressed', 'false');
+    await mute.click();
+    await expect(mute).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'Undo', exact: true }).click();
+    await expect(mute).toHaveAttribute('aria-pressed', 'false');
+    const level = mixer.getByRole('slider', { name: 'Audio 01 level in decibels' });
+    await level.focus();
+    await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight');
+    await expect(level).toBeFocused();
+    await expect(page.getByTestId('panel-mixer').getByRole('group', { name: 'Audio 01 channel' }).locator('output').first()).toHaveText('0.3 dB');
+    await level.blur();
+    await expect(level).toHaveValue('0.3');
+  });
+
+  test('FX Browser searches presets and loads one onto the selected track with confirmation and undo', async ({ page }) => {
+    await preset(page, 'Sound design');
+    const panel = page.getByTestId('panel-fx');
+    await expect(panel).toBeVisible();
+    const undo = page.getByRole('button', { name: 'Undo', exact: true });
+    await expect(undo).toBeDisabled();
+    const first = panel.getByRole('list', { name: 'Presets' }).getByRole('button').first();
+    const label = (await first.getAttribute('aria-label'))!;
+    expect(label).toMatch(/^Load .+ on Audio 01$/);
+    const name = label.replace(/^Load /, '').replace(/ on Audio 01$/, '');
+    await panel.getByRole('searchbox', { name: 'Search presets' }).fill(name);
+    let message = '';
+    page.once('dialog', d => { message = d.message(); void d.accept(); });
+    await panel.getByRole('button', { name: label }).first().click();
+    await expect.poll(() => message).toContain(name);
+    await expect(undo).toBeEnabled();
+    await panel.getByRole('searchbox', { name: 'Search presets' }).fill('zzzz-no-such-preset');
+    await expect(panel.getByText('0 matches')).toBeVisible();
+  });
+
+  for (const w of [768, 1024, 1280, 1600]) {
+    test(`top bar controls never overlap at ${w}px`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: 800 });
+      await page.goto('/studio');
+      await expect(page.getByRole('button', { name: 'File menu' })).toBeVisible();
+      const overlaps = await page.evaluate(() => {
+        const boxes = [...document.querySelectorAll('.app-topbar button')].map(e => ({ n: e.getAttribute('aria-label') || e.textContent?.trim().slice(0, 16) || '?', r: e.getBoundingClientRect() })).filter(b => b.r.width > 0);
+        const out: string[] = [];
+        for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) { const a = boxes[i].r, b = boxes[j].r; if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) out.push(`${boxes[i].n} / ${boxes[j].n}`); }
+        return out;
+      });
+      expect(overlaps).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+    });
+  }
 });
