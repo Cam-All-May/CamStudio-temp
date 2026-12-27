@@ -44,6 +44,7 @@ async function registerSharedAsset(user: User, projectId: string, asset: Asset, 
 
 export interface CloudTakeRow {
   id: string;
+  source_app: string;
   project_id: string | null;
   storage_path: string;
   file_name: string;
@@ -69,7 +70,7 @@ export async function listCloudTakes(): Promise<CloudTakeRow[]> {
   const db = client();
   const user = await requireCloudUser();
   const { data, error } = await db.from('creative_shared_assets')
-    .select('id,project_id,storage_path,file_name,mime_type,byte_size,sha256,metadata,updated_at')
+    .select('id,source_app,project_id,storage_path,file_name,mime_type,byte_size,sha256,metadata,updated_at')
     .eq('owner_id', user.id).eq('source_app', 'camstudio')
     .order('updated_at', { ascending: false });
   if (error) throw error;
@@ -91,6 +92,11 @@ export async function saveCloudTake(projectId: string, asset: Asset) {
   const storagePath = user.id + '/' + projectId + '/' + asset.id + '/' + checksum;
   assertOwnedCloudPath(user.id, storagePath);
   const safeMime = (asset.mime || 'application/octet-stream').split(';')[0].trim().toLowerCase();
+  const { data: registryMatch, error: registryLookupError } = await db.from('creative_shared_assets')
+    .select('id,source_app,sha256').eq('owner_id', user.id).eq('storage_path', storagePath).maybeSingle();
+  if (registryLookupError) throw registryLookupError;
+  if (registryMatch && registryMatch.source_app !== 'camstudio') throw new Error('This storage path belongs to another CAM application; no data was changed.');
+  if (registryMatch?.sha256 && registryMatch.sha256 !== checksum) throw new Error('Cloud registry checksum conflict; no data was changed.');
   const now = new Date().toISOString();
   let uploadedNow = false;
   const { error: uploadError } = await db.storage.from(SHARED_BUCKET).upload(storagePath, asset.blob, {
@@ -133,14 +139,25 @@ export async function saveCloudTake(projectId: string, asset: Asset) {
   return { storagePath, checksum, size: asset.size };
 }
 
+
+async function resolveOwnedCloudTake(db: ReturnType<typeof client>, userId: string, row: CloudTakeRow): Promise<CloudTakeRow> {
+  assertOwnedCloudPath(userId, row.storage_path);
+  const { data, error } = await db.from('creative_shared_assets')
+    .select('id,source_app,project_id,storage_path,file_name,mime_type,byte_size,sha256,metadata,updated_at')
+    .eq('id', row.id).eq('owner_id', userId).eq('source_app', 'camstudio').maybeSingle();
+  if (error) throw error;
+  if (!data || data.storage_path !== row.storage_path) throw new Error('Cloud take record is missing or no longer belongs to this account.');
+  return data as unknown as CloudTakeRow;
+}
+
 export async function downloadCloudTake(row: CloudTakeRow): Promise<Blob> {
   const db = client();
   const user = await requireCloudUser();
-  assertOwnedCloudPath(user.id, row.storage_path);
-  if (!row.sha256) throw new Error('This cloud asset has no integrity checksum and cannot be restored safely.');
-  const { data, error } = await db.storage.from(SHARED_BUCKET).download(row.storage_path);
+  const verifiedRow = await resolveOwnedCloudTake(db, user.id, row);
+  if (!verifiedRow.sha256) throw new Error('This cloud asset has no integrity checksum and cannot be restored safely.');
+  const { data, error } = await db.storage.from(SHARED_BUCKET).download(verifiedRow.storage_path);
   if (error || !data) throw error ?? new Error('Cloud media was not found.');
-  if (data.size !== Number(row.byte_size) || await hash(data) !== row.sha256) {
+  if (data.size !== Number(verifiedRow.byte_size) || await hash(data) !== verifiedRow.sha256) {
     throw new Error('Cloud media integrity check failed. No local copy was created.');
   }
   return data;
@@ -149,15 +166,15 @@ export async function downloadCloudTake(row: CloudTakeRow): Promise<Blob> {
 export async function deleteCloudTake(row: CloudTakeRow) {
   const db = client();
   const user = await requireCloudUser();
-  assertOwnedCloudPath(user.id, row.storage_path);
+  const verifiedRow = await resolveOwnedCloudTake(db, user.id, row);
   const { data: linkedAsset, error: linkedAssetError } = await db.from('cam_studio_assets')
-    .select('id').eq('user_id', user.id).eq('storage_path', row.storage_path).limit(1).maybeSingle();
+    .select('id').eq('user_id', user.id).eq('storage_path', verifiedRow.storage_path).limit(1).maybeSingle();
   if (linkedAssetError) throw linkedAssetError;
   if (linkedAsset) throw new Error('This media is still referenced by a cloud project snapshot. Keep it in Cloud Library until that project reference is removed.');
-  const { error: storageError } = await db.storage.from(SHARED_BUCKET).remove([row.storage_path]);
+  const { error: storageError } = await db.storage.from(SHARED_BUCKET).remove([verifiedRow.storage_path]);
   if (storageError) throw storageError;
   const { error: rowError } = await db.from('creative_shared_assets').delete()
-    .eq('id', row.id).eq('owner_id', user.id).eq('source_app', 'camstudio');
+    .eq('id', verifiedRow.id).eq('owner_id', user.id).eq('source_app', 'camstudio');
   if (rowError) throw rowError;
 }
 

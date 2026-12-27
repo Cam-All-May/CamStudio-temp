@@ -1,5 +1,5 @@
 import { useCallback,useEffect,useState } from 'react';
-import { Cloud,Download,HardDriveDownload,RefreshCw,Trash2 } from 'lucide-react';
+import { Cloud,Download,Download,RefreshCw,Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useSession } from '@/hooks/useSession';
 import { supabase } from '@/lib/supabase';
@@ -96,7 +96,7 @@ export function CloudTakeLibraryPanel({onAction}:{onAction:(action:string)=>void
           <p className="mt-1 truncate font-mono text-[9px] text-subtle">SHA-256 {row.sha256?.slice(0,16)||'unavailable'}…</p>
         </div>
         <div className="flex flex-wrap items-center gap-1">
-          <button className="btn min-h-[44px] px-2 text-[11px] md:min-h-[36px]" disabled={!!active} onClick={()=>void restoreLocal(row)} title={row.byte_size>LOCAL_RESTORE_LIMIT?'Over the in-app restore limit; download the file instead.':'Verify and restore into this device’s local Library.'}><HardDriveDownload size={12}/>Restore</button>
+          <button className="btn min-h-[44px] px-2 text-[11px] md:min-h-[36px]" disabled={!!active} onClick={()=>void restoreLocal(row)} title={row.byte_size>LOCAL_RESTORE_LIMIT?'Over the in-app restore limit; download the file instead.':'Verify and restore into this device’s local Library.'}><Download size={12}/>Restore</button>
           <button className="btn min-h-[44px] px-2 text-[11px] md:min-h-[36px]" disabled={!!active} onClick={()=>void downloadOriginal(row)}><Download size={12}/>Download</button>
           <button className="icon-btn h-11 w-11 text-danger md:h-9 md:w-9" aria-label={'Delete cloud copy of '+row.file_name} title="Delete cloud copy only" disabled={!!active} onClick={()=>void removeCloudCopy(row)}><Trash2 size={14}/></button>
         </div>

@@ -634,3 +634,9 @@ body.dock-dragging{user-select:none;cursor:grabbing}
   [data-density=compact] .workspace select,
   [data-density=compact] .workspace textarea{min-height:44px}
 }
+
+@media(max-width:767px){
+  [data-density=compact] .workspace input:not([type=range]),
+  [data-density=compact] .workspace select,
+  [data-density=compact] .workspace textarea{min-height:44px}
+}
