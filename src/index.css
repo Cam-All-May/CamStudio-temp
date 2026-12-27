@@ -585,3 +585,52 @@ body.dock-dragging{user-select:none;cursor:grabbing}
 .dock-menu [role=menuitemcheckbox] span:first-child{position:absolute;left:8px;display:inline-flex}
 .dock-menu [role=separator]{height:1px;margin:6px 4px;background:hsl(var(--border))}
 .dock-menu [role=presentation],.dock-menu .dock-menu-label{padding:6px 12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:hsl(var(--subtle))}
+
+
+/* beta.37 compact-by-default workstation density.
+   Density changes spacing and panel chrome, never body copy or essential hit areas. */
+:root{
+  --cam-density-panel-pad:14px;
+  --cam-density-section-gap:14px;
+  --cam-density-radius:10px;
+}
+[data-density=comfortable]{
+  --cam-density-panel-pad:22px;
+  --cam-density-section-gap:22px;
+  --cam-density-radius:12px;
+}
+[data-density=compact]{
+  --cam-density-panel-pad:14px;
+  --cam-density-section-gap:14px;
+  --cam-density-radius:10px;
+}
+[data-density=compact] .workspace .surface{border-radius:var(--cam-density-radius)}
+[data-density=compact] .workspace .surface.p-6{padding:var(--cam-density-panel-pad)}
+[data-density=compact] .workspace .surface.p-5{padding:12px}
+[data-density=compact] .workspace .surface.p-4{padding:10px}
+[data-density=compact] .workspace .gap-6{gap:14px}
+[data-density=compact] .workspace .gap-5{gap:12px}
+[data-density=compact] .workspace .gap-4{gap:10px}
+[data-density=compact] .workspace .mb-7{margin-bottom:16px}
+[data-density=compact] .workspace .mb-6{margin-bottom:14px}
+[data-density=compact] .workspace .mt-7{margin-top:16px}
+[data-density=compact] .workspace .mt-6{margin-top:14px}
+[data-density=compact] .workspace .p-8{padding:20px}
+[data-density=comfortable] .workspace .surface.p-6{padding:var(--cam-density-panel-pad)}
+[data-density=comfortable] .workspace .surface.p-5{padding:18px}
+[data-density=comfortable] .workspace .surface.p-4{padding:16px}
+@media(max-width:767px){
+  [data-density=compact] .workspace .surface.p-6{padding:12px}
+  [data-density=compact] .workspace .surface.p-5{padding:10px}
+  [data-density=compact] .workspace .surface.p-4{padding:10px}
+  [data-density=compact] .workspace .gap-6{gap:12px}
+  [data-density=compact] .workspace .gap-5{gap:10px}
+  [data-density=compact] .workspace .gap-4{gap:8px}
+  [data-density=compact] .workspace .p-8{padding:16px}
+}
+
+@media(max-width:767px){
+  [data-density=compact] .workspace input:not([type=range]),
+  [data-density=compact] .workspace select,
+  [data-density=compact] .workspace textarea{min-height:44px}
+}

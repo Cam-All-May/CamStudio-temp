@@ -1,3 +1,13 @@
+## Release candidate 0.1.0-beta.37 — 27 December 2026
+
+- Authored by: OpenAI ChatGPT (GPT-6) for the project owner. Why: independent account-backed take saves, a cross-device Cloud Library entry point, persisted recording provenance and a coherent compact-density layer across the workstation. How: reuse the existing private shared asset bucket and RLS registry; extend local recording journal metadata; add verified per-take upload/download/restore/delete functions and UI; add responsive acceptance and release documentation.
+- Scope: \`src/types/project.ts\`, \`src/lib/audio/captureJournal.ts\`, \`src/lib/audio/recorder.ts\`, \`src/hooks/useSession.tsx\`, \`src/lib/cloud.ts\`, \`src/pages/Record.tsx\`, \`src/pages/Library.tsx\`, \`src/components/features/CloudTakeLibraryPanel.tsx\`, \`src/index.css\`, \`e2e/responsive.spec.ts\`; package version/lockfile and release docs. No database migration, table/bucket creation, service-role key, engine or DSP change.
+- Cloud safety: per-take saves are explicit; downloads verify byte size and SHA-256; cloud deletion is separately confirmed and checks for project-snapshot references; local IndexedDB copies are not deleted.
+- CI budget: one coherent beta.37 release batch is intended to consume one source-main CI run, one exact-SHA mirror transfer and one Cloudflare build after branch acceptance. PR validation is a separate pre-merge gate.
+- PASS (read-only audit): source/mirror main both at \`a3a21bd80957449329a32c70dcaaff2ee205ff41\`; source Actions run #149 succeeded; Supabase project is ACTIVE_HEALTHY; existing owner-scoped shared registry and private bucket are present; Cloudflare Worker deployment \`e466f663-a6a6-46fb-8b05-0093577b41be\` serves Worker version \`c71b22b1-6e9e-4e3b-86cc-a1cca5a1723a\` at 100% traffic.
+- PENDING: app and e2e TypeScript, ESLint, unit tests, Playwright, npm audit, build, smoke, PR CI, main CI, mirror SHA equality, Cloudflare build and live bundle.
+- NOT RUN: real cross-device sign-in/upload/download/delete, physical Android/iOS, real microphones, Windows native scaling, screen readers, processed-variant generation, human audio acceptance.
+
 ## Release candidate 0.1.0-beta.36 — 19 December 2026
 
 - Authored by: Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. Why: the owner approved the menu proposals (merge Studio and Edit, Import & Backup into File) and asked for the Mixer dock, FX Browser and a heavy batch. How: built on the beta.35 registry and dock model, tests per behaviour, full local gate, one push to ClassicBrandCo main.

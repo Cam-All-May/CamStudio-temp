@@ -135,3 +135,15 @@ The piano-roll editor supports direct pointer movement (horizontal beat position
 Playwright simulates pointer gestures at 390×844, 768×900, 1366×900 and 3440×900, then asserts pitch, start-beat and duration values. This is a browser pointer regression only. It does not emulate capacitive touch, stylus pressure, Windows trackpad semantics, native display scaling or device audio behavior.
 
 Manual gates remain NOT RUN until performed: Android/iOS touch and rotation, Windows mouse/trackpad at 100–200% native scaling, tablet orientation, keyboard-only and screen-reader workflows, physical MIDI input, audio output and human listening.
+
+
+## Beta.37 compact density and Cloud Library acceptance — 27 December 2026
+
+- Compact density is the default and now reduces reusable workspace surface padding, common panel gaps and section spacing across phone, tablet and desktop layouts. It must not shrink body copy, hide essential labels or reduce phone touch targets below 44 CSS px.
+- Comfortable density remains a separate setting; switching density must not reset project, transport, dock or editor state.
+- The Library route includes an account-wide Cloud Library panel. At 390×844 it must remain inside the viewport, keep all visible actions at least 44px high and avoid horizontal overflow.
+- Each local recorded take exposes a separate Save to cloud action only after account configuration/sign-in. No upload is initiated by starting or stopping a recording.
+- Cloud download and restore must verify byte size and SHA-256; restore creates a new local source without overwriting the current project. Cloud delete is confirmed, cloud-only and blocked while a cloud project references the same object.
+- Browser tests do not certify Supabase account isolation or cross-device restore. Those require two physical/browser sessions on separate devices and a real authorized test account.
+- NOT RUN until physically performed: Android/iOS touch, rotation, actual microphone input, Windows display scaling, screen reader, keyboard-only full traversal and human audio review.
+

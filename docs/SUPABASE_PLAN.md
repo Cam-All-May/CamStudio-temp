@@ -2,7 +2,7 @@
 
 ## Current integration status
 
-The application now has an optional browser Supabase client, email/password authentication, manual project snapshots, private source-media upload/download, SHA-256 verification and optimistic revision checks.
+The application has an optional browser Supabase client, email/password authentication, manual project snapshots, per-take cloud saves, a private account-wide Cloud Library, verified download/restore, SHA-256 checks and optimistic project revision checks. Local IndexedDB remains the primary working copy.
 
 The intended existing project is the connected CAM Studio database. The inspected project is healthy and already contains the CAM Studio-specific schema and private Storage bucket. **No database migration, table creation, policy change, bucket change or destructive SQL was performed during this code update.**
 
@@ -15,17 +15,30 @@ Project tables:
 - `public.cam_studio_presets`: user-owned preset copies. Factory presets remain immutable application data.
 - `public.profiles`: Auth user profile row referenced by CAM Studio tables.
 
-Private bucket:
-- `cam-studio-media`
-- Private (not public)
-- Maximum object size: 150 MiB
-- Audio MIME allow-list includes WAV, MP3, FLAC, Ogg, Opus, WebM, MP4/M4A, AAC and application/octet-stream.
+Private Storage buckets observed in the live project:
+- creative-shared-assets — the current CAM Studio upload path and shared cross-app registry; private, owner-folder RLS, 150 MiB maximum.
+- cam-studio-media — legacy CAM Studio media bucket with its own pending-asset-row checks; private, 150 MiB maximum.
+- vocal-takes — existing private bucket; it is not the current browser Cloud Library upload target.
 
-The asset storage path is constrained by the database to:
+The current browser cloud upload code writes to creative-shared-assets, not cam-studio-media. The app must not silently switch buckets or create a duplicate storage schema.
+
+The shared asset storage path uses:
 
 `<auth-user-id>/<project-id>/<local-asset-id>/<sha256>`
 
-Storage insert policies require a matching pending asset row. The application inserts the metadata row before uploading, then marks it complete only after the upload is present. The database trigger independently checks object existence and expected byte size.
+The cam_studio_assets project-snapshot path records pending/complete/failed metadata and is protected by owner/project RLS. The independent per-take save uses creative_shared_assets as its owner-scoped registry and the private creative-shared-assets bucket; storage policies require the first path segment to equal auth.uid(). Client uploads are SHA-256 checked before and after transfer. The app never uses a service-role key.
+
+
+## Independent take saves and Cloud Library
+
+- Each recorded take remains a dry original in IndexedDB. The Record workspace exposes an explicit **Save to cloud** action on each take; no recording is uploaded automatically.
+- A successful save writes the original Blob to the private creative-shared-assets bucket and registers it in creative_shared_assets with source_app='camstudio', project/local asset IDs, SHA-256, MIME type, byte size, duration, sample rate, channels, original-variant marker and available capture provenance.
+- The account-wide Cloud Library in the Library workspace lists only CAM Studio take rows. Downloads are checked against both recorded byte size and SHA-256 before a file is offered or restored.
+- Restore-to-local imports a verified file as a new local source; it does not overwrite the current project or insert a timeline clip. The in-app decode/restore limit remains 40 MiB. Larger cloud files can be downloaded unchanged but are not decoded into the current in-app Library.
+- Cloud deletion is a separate, confirmed action and never deletes the local IndexedDB copy. It refuses to remove an object that is still referenced by cam_studio_assets; immutable shared revision paths remain protected by Storage RLS.
+- Capture provenance is optional metadata: capture timestamp, time zone, input label, platform, browser user-agent, app build, actual audio-context sample rate and channel count. No GPS/location or input-device ID is collected.
+- This candidate saves dry originals only. Rendering and uploading processed variants, variant comparison/playback and a complete two-device acceptance pass remain pending; do not claim those are implemented.
+- No database migration is required for this candidate; it reuses the existing registry, bucket and owner-scoped policies.
 
 ## Runtime configuration
 
@@ -80,8 +93,10 @@ Still required before calling cloud production-ready:
 - Build with the actual public environment variables.
 - Test sign-up, email confirmation (if enabled), sign-in, token refresh and sign-out with a real account.
 - Test project insert/update and revision-conflict rejection.
+- Test per-take save, download, restore and cloud-only delete on two separate devices with the same account.
+- Test that a cloud take referenced by a project snapshot cannot be deleted.
 - Test upload and download of each supported source MIME type.
-- Test cross-account denial for project rows and private Storage objects.
+- Test cross-account denial for project rows, shared registry rows and private Storage objects.
 - Test interrupted upload retry and partial cloud-save recovery.
 - Confirm the browser bundle contains no privileged key.
 
