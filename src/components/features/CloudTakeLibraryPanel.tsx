@@ -28,11 +28,13 @@ export function CloudTakeLibraryPanel({onAction}:{onAction:(action:string)=>void
       setSignedIn(!!data.user);
       setChecked(true);
       if(!data.user){setRows([]);return;}
-      setRows(await listCloudTakes());
+      try { setRows(await listCloudTakes()); }
+      catch(error) { setRows([]); toast.error(error instanceof Error?error.message:'Could not load Cloud Library.'); }
     } catch(error) {
       setChecked(true);
       setSignedIn(false);
-      toast.error(error instanceof Error?error.message:'Could not load Cloud Library.');
+      setRows([]);
+      toast.error(error instanceof Error?error.message:'Could not check the cloud account.');
     } finally {setLoading(false);}
   },[]);
 
