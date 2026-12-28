@@ -280,6 +280,7 @@ test('fake microphone capture commits a local dry take', async ({ browser }) => 
     await expect(take).toHaveCount(1);
     await expect(take).toContainText(/\d+\.\d{2} s · [1-9]\d* ch ·/);
     await expect(take).toContainText(/audio\/(webm|ogg|mp4)/);
+    await expect(take.getByRole('button', { name: /Save to cloud|Sign in to save|Saved to cloud/ })).toBeVisible();
   } finally {
     await context.close();
   }
@@ -492,4 +493,25 @@ test('MIDI piano roll creates a note and preserves it after reload', async ({ pa
   const stop = page.getByRole('button', { name: 'Stop Studio arrangement' });
   await stop.click();
   await expect(stop).toBeDisabled();
+});
+
+
+test('Cloud Library is reachable in the Library workspace and compact density preserves phone hit areas', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/library');
+  const cloud = page.getByTestId('cloud-take-library');
+  await expect(cloud).toBeVisible();
+  await expect(cloud.getByRole('heading', { name: 'Cloud Library' })).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-density', 'compact');
+
+  const metrics = await cloud.evaluate(element => ({
+    padding: Number.parseFloat(getComputedStyle(element).paddingLeft),
+    buttonHeights: [...element.querySelectorAll('button')].map(button => button.getBoundingClientRect().height),
+    scrollWidth: element.scrollWidth,
+    clientWidth: element.clientWidth,
+  }));
+  expect(metrics.padding, 'compact library card padding').toBeLessThanOrEqual(12);
+  expect(metrics.buttonHeights.length).toBeGreaterThan(0);
+  expect(metrics.buttonHeights.every(height => height >= 44), 'phone controls retain 44px touch targets').toBe(true);
+  expect(metrics.scrollWidth, 'Cloud Library has no horizontal overflow').toBeLessThanOrEqual(metrics.clientWidth + 1);
 });

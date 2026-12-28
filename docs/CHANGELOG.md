@@ -1,3 +1,25 @@
+## 0.1.0-beta.37 — 27 December 2026 (release candidate; per-take cloud saves and compact workstation density)
+
+**Authored by:** OpenAI ChatGPT (GPT-6) for the project owner. **Why:** make each dry recording independently saveable to the user's account, expose those takes in the Library across devices, preserve capture provenance, and apply compact spacing consistently beyond phone-only CSS. **How:** extend the existing private shared-asset registry and bucket, add SHA-256-verified upload/download and cloud-only delete guards, add capture provenance to the local recording journal, add a Cloud Library panel and shared compact-density tokens. No new database table or bucket.
+
+### What changed
+- **Per-take cloud save:** every recorded original has its own explicit Save to cloud action. Recording itself remains local-first and never auto-uploads.
+- **Account-wide Cloud Library:** the Library workspace lists CAM Studio takes registered to the signed-in account. Download and restore verify both byte size and SHA-256; restore creates a separate local source and never overwrites the active project.
+- **Cloud-only deletion:** requires confirmation, leaves local media untouched and refuses to remove an object still referenced by a cloud project snapshot. Storage RLS continues to enforce owner paths.
+- **Capture provenance:** local recording journal and cloud asset metadata retain timestamp, time zone, input label, platform, browser/OS user-agent, app build, actual audio sample rate and channel count, armed track identity and the monitor processing chain active when recording began. The Cloud Library exposes these details in a collapsible panel. No GPS/location or persistent input-device ID is captured.
+- **Compact workstation density:** shared compact spacing tokens tighten panel padding, gaps and section spacing across workspace routes while preserving readable typography, keyboard focus and 44px phone hit targets. Comfortable density remains available.
+- No new Supabase migration, table, bucket, privileged key, audio engine or DSP change.
+
+### Not done, stated plainly
+- Processed-variant rendering/upload, side-by-side variant playback and a complete two-device live account test are NOT included in this candidate.
+- In-app restore remains limited to 40 MiB because the current audio decoder/import path has a 40 MiB source limit. Larger files can be downloaded unchanged.
+- Physical Android/iOS, real microphones, Windows scaling, screen readers and human audio review are NOT RUN.
+
+### Verification
+- PENDING: branch CI typecheck, ESLint, unit tests, responsive Playwright, npm audit, production build and artifact smoke.
+- PENDING: merge to source main, exact-SHA mirror transfer to Classic4440, Cloudflare Workers Build and live beta.37 bundle verification.
+- No Supabase migration or production database mutation was performed for this candidate.
+
 ## 0.1.0-beta.36 — 19 December 2026 (release candidate; merged Arrange/Edit, menu bar, Mixer and FX Browser docks)
 
 **Authored by:** Claude (Anthropic model `claude-sonnet-5-5`, via a Claude Code session) for the owner, DanielMac. **Why:** the owner approved the menu proposals in `docs/STUDIO_TRANSITION_PLAN.md` (merge Studio and Edit, move Import & Backup into a File menu) and asked for the Mixer dock and FX Browser plus a heavy batch. **How:** panels and menus are built on the beta.35 registry and dock model; each new behaviour has a Playwright or unit test. **CI runs for this batch:** one expected.
