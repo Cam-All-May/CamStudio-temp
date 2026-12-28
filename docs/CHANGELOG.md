@@ -6,7 +6,7 @@
 - **Per-take cloud save:** every recorded original has its own explicit Save to cloud action. Recording itself remains local-first and never auto-uploads.
 - **Account-wide Cloud Library:** the Library workspace lists CAM Studio takes registered to the signed-in account. Download and restore verify both byte size and SHA-256; restore creates a separate local source and never overwrites the active project.
 - **Cloud-only deletion:** requires confirmation, leaves local media untouched and refuses to remove an object still referenced by a cloud project snapshot. Storage RLS continues to enforce owner paths.
-- **Capture provenance:** local recording journal and asset metadata now retain timestamp, time zone, input label, platform, browser, app build, actual audio sample rate and channel count. No location or raw device ID is captured.
+- **Capture provenance:** local recording journal and cloud asset metadata retain timestamp, time zone, input label, platform, browser/OS user-agent, app build, actual audio sample rate and channel count, armed track identity and the monitor processing chain active when recording began. The Cloud Library exposes these details in a collapsible panel. No GPS/location or persistent input-device ID is captured.
 - **Compact workstation density:** shared compact spacing tokens tighten panel padding, gaps and section spacing across workspace routes while preserving readable typography, keyboard focus and 44px phone hit targets. Comfortable density remains available.
 - No new Supabase migration, table, bucket, privileged key, audio engine or DSP change.
 

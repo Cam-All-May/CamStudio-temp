@@ -36,7 +36,7 @@ The cam_studio_assets project-snapshot path records pending/complete/failed meta
 - The account-wide Cloud Library in the Library workspace lists only CAM Studio take rows. Downloads are checked against both recorded byte size and SHA-256 before a file is offered or restored.
 - Restore-to-local imports a verified file as a new local source; it does not overwrite the current project or insert a timeline clip. The in-app decode/restore limit remains 40 MiB. Larger cloud files can be downloaded unchanged but are not decoded into the current in-app Library.
 - Cloud deletion is a separate, confirmed action and never deletes the local IndexedDB copy. It refuses to remove an object that is still referenced by cam_studio_assets; immutable shared revision paths remain protected by Storage RLS.
-- Capture provenance is optional metadata: capture timestamp, time zone, input label, platform, browser user-agent, app build, actual audio-context sample rate and channel count. No GPS/location or input-device ID is collected.
+- Capture provenance is optional metadata: capture timestamp, time zone, input label, platform, browser user-agent, app build, actual audio-context sample rate and channel count, armed track identity and monitor processing chain active when recording began. The Cloud Library displays these details on demand. No GPS/location or persistent input-device ID is collected.
 - This candidate saves dry originals only. Rendering and uploading processed variants, variant comparison/playback and a complete two-device acceptance pass remain pending; do not claim those are implemented.
 - No database migration is required for this candidate; it reuses the existing registry, bucket and owner-scoped policies.
 
